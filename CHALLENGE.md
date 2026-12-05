@@ -106,10 +106,11 @@ GENESIS（主辦）、CityUHK、FUJIFILM、FOTOMAX
 
 | | |
 |---|---|
-| **主力網址（我哋自己 build）** | **https://subtle-muffin-d42cf7.netlify.app**（Netlify Drop；未 claim 前密碼 `My-Drop-Site`，**claim／登入帳戶 drop 後免密碼兼永久**。上一版：`https://astonishing-klepon-6e2a31.netlify.app`） |
-| 後備網址（Buildwise 官方平台） | https://hackbiz.buildwise.diy 上嘅 Parallel build（修正中） |
+| **主力網址（我哋自己 build）** | **https://instax-parallel.vercel.app**（Vercel project `instax-parallel`，免登入、公開、永久） |
+| 後備網址（Netlify Drop，未 claim） | `https://subtle-muffin-d42cf7.netlify.app`（臨時密碼 `My-Drop-Site`，會過期） |
 | 本機離線備份 | `site/index.html`（單檔、零 CDN、離線可開）＋ `bash serve.sh` |
-| 提交渠道 | https://comp.hackbiz.tech/submit |
+| 部署腳本 | `tools/deploy-vercel.py`（Vercel REST API，唔使 node/npm；token 只喺 session 用，唔入 git） |
+| 提交渠道 | **https://comp.hackbiz.tech/submit** |
 
 ## 提交前自查
 
