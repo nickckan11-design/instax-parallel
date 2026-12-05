@@ -156,6 +156,93 @@ for m in re.finditer(r"<(p|li|figcaption|td)[^>]*>(.*?)</\1>", h, re.S):
             break
         seen.add(k)
 
+# ---------- motion: every hidden start state has a matching reveal ----------
+# A rule that hides content (opacity:0 / offscreen) must be matched by a
+# rule that reveals it again. If the reveal rule has lower specificity than
+# the hide rule, the content stays invisible forever.
+css = "\n".join(re.findall(r"<style[^>]*>(.*?)</style>", h, re.S))
+css = re.sub(r"/\*.*?\*/", " ", css, flags=re.S)
+
+
+def strip_print_media(c):
+    """Remove @media print blocks (print-only) and unwrap the rest."""
+    out = c
+    while True:
+        i = out.find("@media")
+        if i < 0:
+            return out
+        j = out.find("{", i)
+        if j < 0:
+            return out
+        prelude = out[i:j]
+        depth = 0
+        k = j
+        while k < len(out):
+            if out[k] == "{":
+                depth += 1
+            elif out[k] == "}":
+                depth -= 1
+                if depth == 0:
+                    break
+            k += 1
+        if k >= len(out):
+            return out
+        body = out[j + 1:k]
+        if "print" in prelude:
+            out = out[:i] + out[k + 1:]
+        else:
+            out = out[:i] + body + out[k + 1:]
+
+
+css = strip_print_media(css)
+
+
+def spec(sel):
+    """(ids, classes, elements) specificity of one selector."""
+    s = sel.strip()
+    ids = len(re.findall(r"#[\w-]+", s))
+    cls = len(re.findall(r"\.[A-Za-z0-9_-]+", s)) + len(re.findall(r"(?<!:):(?!:)[a-z-]+", s))
+    els = len(re.findall(r"(?:^|[\s>+~])([a-zA-Z][\w-]*)", s)) + len(re.findall(r"::[\w-]+", s))
+    return (ids, cls, els)
+
+
+rules = []
+for m in re.finditer(r"([^{}]{1,400}?)\{([^{}]*)\}", css):
+    sels = m.group(1).strip()
+    if sels.startswith("@") or sels.startswith("from") or sels.startswith("to"):
+        continue
+    for s in sels.split(","):
+        s = s.strip()
+        if s:
+            rules.append((s, m.group(2)))
+
+hidden = re.findall(r"html\.motion ([^{}]{1,120}?)\{[^}]*?(?:opacity\s*:\s*0|translateY\(1\d\d%\)|scaleX\(0\))", css)
+for sel in hidden:
+    sel = sel.strip().rstrip(",")
+    if not re.search(r"\.[A-Za-z0-9_-]+", sel):
+        continue
+    hide = "html.motion " + sel          # the full hide selector, for specificity
+    tail = sel[sel.rfind(" "):] if " " in sel else sel      # e.g. ".bt>div"
+    base = sel                             # e.g. ".blink .bt>div"
+    ok = False
+    for s, body in rules:
+        if ".in" not in s:
+            continue
+        if not re.search(r"opacity\s*:\s*1|scaleX\(1\)|translateY\(0\)|scaleY\(1\)", body):
+            continue
+        if tail and tail not in s:
+            continue
+        if spec(s) > spec(hide):
+            ok = True
+            break
+    if not ok:                       # an animation outranks any normal declaration
+        for s, body in rules:
+            if "body.is-ready" in s and base in s and "animation" in body:
+                ok = True
+                break
+    if not ok:
+        add("BUG", "motion", "hidden start state never revealed: \"html.motion %s\"" % sel)
+
 # ---------- required assets ----------
 for m in ["a1-graduation.jpg", "a2-hk-street.jpg", "a3-parallel-wedding.jpg",
           "a4-reunion.jpg", "b1-wall.jpg", "b3-stack.jpg"]:

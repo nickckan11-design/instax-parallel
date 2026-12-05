@@ -448,6 +448,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 .nav__prog{position:absolute;left:0;bottom:0;height:2px;width:100%;transform:scaleX(0);transform-origin:0 50%;
   background:linear-gradient(90deg,var(--accent),#7FC39B);pointer-events:none}
 
+/* ---------- 1b. anchors clear the sticky nav ----------
+   The nav is 58px tall and sticky; without this a nav click parks the
+   section heading underneath it. */
+html{scroll-behavior:smooth}
+section[id]{scroll-margin-top:74px}
+
 /* ---------- 2. masked line reveal (hero only) ----------
    NOTE: do not name this .ln - the SVG line charts already use .ln.
    The hidden start state is scoped to html.motion, which JS adds. If the script
@@ -461,12 +467,18 @@ html.motion .rise{opacity:0}
 @media (prefers-reduced-motion:no-preference){
   body.is-ready .hln>i{animation:mask .82s cubic-bezier(.19,1,.22,1) forwards;animation-delay:calc(var(--d,0)*1ms)}
   body.is-ready .rise{animation:rise .68s cubic-bezier(.22,.61,.36,1) forwards;animation-delay:calc(var(--d,0)*1ms)}
+  body.is-ready .eyebrow::before{animation:draw .55s cubic-bezier(.19,1,.22,1) forwards;animation-delay:calc(var(--d,0)*1ms)}
 }
 
-/* ---------- 3. section label rule draws itself ---------- */
+/* ---------- 3. section label rule draws itself ----------
+   The hidden start state is scoped to html.motion, and the draw is an
+   animation (which outranks a normal declaration), so the dash is visible
+   even if the script never runs. */
 .eyebrow{position:relative;display:inline-block;padding-left:36px}
 .eyebrow::before{content:"";position:absolute;left:0;top:50%;width:26px;height:1.5px;background:var(--accent);
-  transform:scaleX(0);transform-origin:0 50%}
+  transform:scaleX(1);transform-origin:0 50%}
+html.motion .eyebrow::before{transform:scaleX(0)}
+@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 
 /* ---------- 4. button sheen (one pass) ---------- */
 .btn{position:relative;overflow:hidden;isolation:isolate}
@@ -519,12 +531,14 @@ details>summary:hover{background:#FBF9F5;color:var(--ink)}
 .pv__grip{transition:box-shadow .25s ease,transform .25s ease}
 .pv__stage:hover .pv__grip{box-shadow:0 3px 10px rgba(20,18,14,.28)}
 
-/* ---------- 11. the thirty-second band: the one scroll moment ---------- */
+/* ---------- 11. the thirty-second band: the one scroll moment ----------
+   The reveal rule must out-specify the hidden start state, so it carries the
+   same `html.motion` prefix (plus the .in class). */
 html.motion .blink .bt>div{opacity:0;transform:translateY(10px)}
 html.motion .blink .qa li{opacity:0;transform:translateY(8px)}
 .blink .bt>div,.blink .qa li{transition:none}
-.blink.in .bt>div{opacity:1;transform:none;transition:opacity .55s cubic-bezier(.19,1,.22,1) var(--d,0ms),transform .55s cubic-bezier(.19,1,.22,1) var(--d,0ms)}
-.blink.in .qa li{opacity:1;transform:none;transition:opacity .5s ease var(--d,0ms),transform .5s ease var(--d,0ms)}
+html.motion .blink.in .bt>div{opacity:1;transform:none;transition:opacity .55s cubic-bezier(.19,1,.22,1) var(--d,0ms),transform .55s cubic-bezier(.19,1,.22,1) var(--d,0ms)}
+html.motion .blink.in .qa li{opacity:1;transform:none;transition:opacity .5s ease var(--d,0ms),transform .5s ease var(--d,0ms)}
 .blink .bt>div:nth-child(1){--d:0ms}.blink .bt>div:nth-child(2){--d:70ms}
 .blink .bt>div:nth-child(3){--d:140ms}.blink .bt>div:nth-child(4){--d:210ms}
 .blink .bt>div:nth-child(5){--d:280ms}.blink .bt>div:nth-child(6){--d:350ms}
