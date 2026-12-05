@@ -252,6 +252,41 @@ footer{border-top:1px solid var(--rule);padding:clamp(44px,6vw,70px) 0 40px;back
 .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,58px);align-items:start}
 @media (max-width:880px){.split{grid-template-columns:1fr}}
 .stack-lg>*+*{margin-top:clamp(22px,3vw,36px)}
+
+/* ---- product visuals ---- */
+.prod3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,1.8vw,24px);align-items:end}
+@media (max-width:760px){.prod3{grid-template-columns:1fr;gap:26px}}
+.prod3__c{background:var(--paper-2);border:1px solid var(--rule);padding:22px 20px 20px;height:100%}
+.prod3__cap{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:14px}
+.prod3__t{font-family:var(--serif);font-size:19px;line-height:1.2;margin-top:16px}
+.prod3__t span{display:block;font-family:var(--sans);font-size:13.5px;color:var(--ink-2);margin-top:6px;letter-spacing:0}
+.mp{width:104px;aspect-ratio:54/86;background:#fff;border:1px solid #D8D2C6;padding:6px 6px 14px;box-shadow:0 1px 3px rgba(20,18,14,.09);position:relative}
+.mp__i{width:100%;height:100%;background:linear-gradient(160deg,#CFE0D2 0%,#E7E0D2 42%,#7E9174 43%,#3C5340 100%)}
+.mp--r .mp__i{background:linear-gradient(160deg,#F0D3C5 0%,#EFD9C8 42%,#A95842 43%,#5E2116 100%)}
+.mp--stack{margin-left:-38px;transform:rotate(5deg);transform-origin:bottom left}
+.prod3__pair{display:flex;align-items:flex-end;min-height:150px}
+.prod3__pair .mp:first-child{transform:rotate(-4deg)}
+.card-open{width:186px;height:126px;position:relative;margin:0 auto}
+.card-open:before,.card-open:after{content:"";position:absolute;top:0;width:92px;height:126px;background:#F0EDE4;border:1px solid #D8D2C6}
+.card-open:before{left:0;transform:skewY(-9deg);box-shadow:0 1px 3px rgba(20,18,14,.08)}
+.card-open:after{right:0;transform:skewY(9deg);box-shadow:0 1px 3px rgba(20,18,14,.08)}
+.card-open .mp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-4deg) scale(.70);z-index:2}
+.card-open .mp.mp--r{transform:translate(-50%,-50%) rotate(5deg) scale(.70) translateX(62px);z-index:3}
+.card-open .mp.mp--stack{display:none}
+
+/* ---- evidence quotes ---- */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,1.8vw,24px)}
+@media (max-width:880px){.quotes{grid-template-columns:1fr}}
+.quote{background:var(--paper-2);border:1px solid var(--rule);padding:24px 22px;display:flex;flex-direction:column}
+.quote__q{font-family:var(--serif);font-size:19px;line-height:1.38;color:var(--ink);flex:1}
+.quote__q:before{content:"\201C";color:var(--accent);font-size:34px;line-height:0;vertical-align:-8px;margin-right:2px}
+.quote__src{font-size:12px;color:var(--ink-3);margin-top:18px;padding-top:14px;border-top:1px solid var(--rule-2)}
+.quote__src b{color:var(--ink-2);display:block;margin-bottom:3px}
+
+/* ---- dial ---- */
+.dial{display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,2.6vw,34px);align-items:center;background:var(--paper-2);border:1px solid var(--rule);padding:24px}
+@media (max-width:720px){.dial{grid-template-columns:1fr}}
+.dial svg{width:min(230px,62vw);height:auto;margin:0 auto}
 </style>
 </head>
 <body>
@@ -268,6 +303,7 @@ footer{border-top:1px solid var(--rule);padding:clamp(44px,6vw,70px) 0 40px;back
       <a href="#business">Business case</a>
       <a href="#market">Market</a>
       <a href="#risks">Risks</a>
+      <a href="#evidence">Evidence</a>
       <a href="#ask">Ask</a>
     </div>
   </div>
@@ -381,7 +417,48 @@ footer{border-top:1px solid var(--rule);padding:clamp(44px,6vw,70px) 0 40px;back
       <div class="step"><div class="step__n">4</div><h3>Print</h3><p>Two instax mini prints come out together: the reality on one sheet, the possibility on the second, marked POSSIBILITY in the border so it can never be mistaken for a photograph that happened.</p></div>
     </div>
 
-    <h3 style="margin:clamp(28px,4vw,46px) 0 6px">What the output looks like</h3>
+    <h3 style="margin:clamp(30px,4vw,50px) 0 6px">What one press produces</h3>
+    <p class="small" style="margin-bottom:18px;max-width:74ch">The whole product is one object. This is the difference between a photograph and a kept moment, drawn to scale.</p>
+    <div class="prod3">
+      <div class="prod3__c">
+        <div class="prod3__cap">Today</div>
+        <div class="prod3__pair"><div class="mp"><div class="mp__i"></div></div></div>
+        <div class="prod3__t">One press, one print.<span>It ends at the print. No archive, no second use, nothing to hand over.</span></div>
+      </div>
+      <div class="prod3__c">
+        <div class="prod3__cap">instax Parallel</div>
+        <div class="prod3__pair"><div class="mp mp--stack mp--r"><div class="mp__i"></div></div><div class="mp"><div class="mp__i"></div></div></div>
+        <div class="prod3__t">One press, two prints.<span>The reality for the album, the possibility for somebody else. Two standard 54 &times; 86 mm instax prints, ninety seconds.</span></div>
+      </div>
+      <div class="prod3__c">
+        <div class="prod3__cap">The Keep-card</div>
+        <div class="card-open"><div class="mp"><div class="mp__i"></div></div><div class="mp mp--r"><div class="mp__i"></div></div></div>
+        <div class="prod3__t">The pair becomes one object.<span>A folded card that holds both prints. Send it, file it, hang it. A pair you can separate is just two photographs.</span></div>
+      </div>
+    </div>
+
+    <div class="dial" style="margin-top:clamp(22px,3vw,34px)">
+      <svg viewBox="0 0 240 240" role="img" aria-label="Diagram of the What-If dial: a rotary control with four labelled positions, Place, Time, Life and Reunion.">
+        <circle cx="120" cy="120" r="100" fill="#fff" stroke="#DED9CE"/>
+        <circle cx="120" cy="120" r="62" fill="#E8F1EB" stroke="#C6DCCF"/>
+        <g stroke="#DED9CE" stroke-width="1.5"><line x1="120" y1="20" x2="120" y2="38"/><line x1="220" y1="120" x2="202" y2="120"/><line x1="120" y1="220" x2="120" y2="202"/><line x1="20" y1="120" x2="38" y2="120"/></g>
+        <text x="120" y="13" text-anchor="middle" class="dlabel" style="font-weight:700;letter-spacing:.12em;fill:#C0402A">PLACE</text>
+        <text x="228" y="124" text-anchor="end" class="dlabel" style="font-weight:700;letter-spacing:.12em">TIME</text>
+        <text x="120" y="238" text-anchor="middle" class="dlabel" style="font-weight:700;letter-spacing:.12em">LIFE</text>
+        <text x="12" y="124" class="dlabel" style="font-weight:700;letter-spacing:.12em">REUNION</text>
+        <text x="120" y="147" text-anchor="middle" class="dlabel" style="fill:#4B453C">WHAT IF</text>
+        <text x="120" y="160" text-anchor="middle" class="dlabel" style="fill:#4B453C">DIAL</text>
+        <line x1="120" y1="118" x2="120" y2="46" stroke="#C0402A" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="120" cy="120" r="5.5" fill="#15120E"/>
+      </svg>
+      <div>
+        <h3>The What-If dial — the cheapest thing on this page</h3>
+        <p style="font-size:15px;color:var(--ink-2)">Four positions on a physical dial: Place, Time, Life, Reunion. Choosing a counterfactual becomes a turn of the wrist instead of a menu, so it works without looking at a screen and without an app.</p>
+        <p style="font-size:15px;color:var(--ink-2);margin-bottom:0">This is the difference between a software feature and a product. It costs pennies in tooling, and it is the reason the behaviour can become automatic rather than deliberate. It ships on the Parallel edition of the Evo 2 in Phase 2.</p>
+      </div>
+    </div>
+
+    <h3 style="margin:clamp(30px,4vw,50px) 0 6px">What the output looks like</h3>
     <p class="small" style="margin-bottom:16px;max-width:70ch">Four examples from the What-If library. Each is a matched pair: the photograph that happened on top, the parallel you chose underneath, printed on real instax film in the same Fujifilm film simulation.</p>
     <div class="ex">
       <div class="ex__c"><div class="ex__img"><img src="assets/a1-graduation.png" alt="" onerror="this.remove()"></div><div class="ex__t"><div class="ex__q">Dream pack</div><p class="ex__p">What if I had taken the other job? The same face, the same light, two lives.</p></div></div>
@@ -761,7 +838,35 @@ footer{border-top:1px solid var(--rule);padding:clamp(44px,6vw,70px) 0 40px;back
     </div>
     <p class="tnote"><strong>Three-year cumulative: revenue HK$625.9m, gross profit HK$302.8m, EBITDA HK$175.1m.</strong> Cash break-even in month 16. The HK$46m ask is repaid by operating cash flow in month 27. <span class="assump">Assumption</span> 3 Parallel packs per buyer in Year 1 rising to 4 in Year 3; Parallel pack penetration of active instax film buyers of 6%, 11% and 14% by year; 60% of camera owners take the Parallel Pass with an average 8 paid months in Year 1. The Keep-card and City Memory licence revenue are excluded.</p>
 
-    <h3 style="margin:clamp(24px,3vw,38px) 0 16px">Launch plan — three phases, three questions, three kill gates</h3>
+    <h3 style="margin:clamp(24px,3vw,38px) 0 6px">Three phases, three questions, three kill gates</h3>
+    <p class="small" style="margin-bottom:18px;max-width:76ch">A format change and a new behaviour cannot both be proven at scale on day one. Each phase answers one question, and each has a gate that can stop the next one.</p>
+    <div class="chart">
+      <svg viewBox="0 0 900 250" role="img" aria-label="Timeline of three launch phases: Phase 1 Hong Kong pilot, months 1 to 12, 6,000 cameras and 42,000 packs, does the behaviour exist. Phase 2 Hong Kong rollout plus Singapore and Taiwan, months 13 to 24, 26,000 cameras and 357,000 packs, does it scale. Phase 3 plus Malaysia, Philippines and Vietnam, months 25 to 36, 74,000 cameras and 1,512,000 packs, does it become regional.">
+        <line x1="70" y1="118" x2="830" y2="118" stroke="#DED9CE" stroke-width="2"/>
+        <circle cx="150" cy="118" r="9" fill="#0E6B45"/><circle cx="450" cy="118" r="9" fill="#0E6B45"/><circle cx="750" cy="118" r="9" fill="#0E6B45"/>
+        <text x="150" y="30" text-anchor="middle" class="dval" style="font-size:15px">Does the behaviour exist?</text>
+        <text x="150" y="56" text-anchor="middle" class="dlabel" style="font-weight:700;letter-spacing:.12em">PHASE 1</text>
+        <text x="450" y="30" text-anchor="middle" class="dval" style="font-size:15px">Does it scale?</text>
+        <text x="450" y="56" text-anchor="middle" class="dlabel" style="font-weight:700;letter-spacing:.12em">PHASE 2</text>
+        <text x="750" y="30" text-anchor="middle" class="dval" style="font-size:15px">Does it become regional?</text>
+        <text x="750" y="56" text-anchor="middle" class="dlabel" style="font-weight:700;letter-spacing:.12em">PHASE 3</text>
+        <text x="150" y="150" text-anchor="middle" class="dlabel" style="font-weight:700">Months 1–12</text>
+        <text x="150" y="170" text-anchor="middle" class="dlabel">Hong Kong · 6,000 cameras</text>
+        <text x="150" y="186" text-anchor="middle" class="dlabel">42,000 packs · HK$5.2m</text>
+        <text x="150" y="216" text-anchor="middle" class="dlabel" style="fill:#C0402A">Kill gate: pack repeat &lt; 40% → stop</text>
+        <text x="450" y="150" text-anchor="middle" class="dlabel" style="font-weight:700">Months 13–24</text>
+        <text x="450" y="170" text-anchor="middle" class="dlabel">+ Singapore, Taiwan</text>
+        <text x="450" y="186" text-anchor="middle" class="dlabel">26,000 cameras · 357,000 packs</text>
+        <text x="450" y="216" text-anchor="middle" class="dlabel" style="fill:#C0402A">Kill gate: month-18 review</text>
+        <text x="750" y="150" text-anchor="middle" class="dlabel" style="font-weight:700">Months 25–36</text>
+        <text x="750" y="170" text-anchor="middle" class="dlabel">+ Malaysia, Philippines, Vietnam</text>
+        <text x="750" y="186" text-anchor="middle" class="dlabel">74,000 cameras · 1,512,000 packs</text>
+        <text x="750" y="216" text-anchor="middle" class="dlabel" style="fill:#C0402A">Gate: dial uplift decides the body</text>
+      </svg>
+      <p class="tnote">Break-even lands in month 16 and the HK$46m ask is repaid in month 27. Only about HK$8m of the ask is burned in the first six months, and HK$1.5m of camera deposits arrive before a single unit ships.</p>
+    </div>
+
+    <h3 style="margin:clamp(24px,3vw,38px) 0 16px">Launch plan</h3>
     <div class="tblwrap">
       <table>
         <thead><tr><th>Phase</th><th>Question it answers</th><th>Timing</th><th>Channel</th><th class="num">Target</th></tr></thead>
@@ -803,7 +908,7 @@ footer{border-top:1px solid var(--rule);padding:clamp(44px,6vw,70px) 0 40px;back
         <dl>
           <dt>What he wants</dt><dd>A reason to print more than one of anything.</dd>
           <dt>What he does today</dt><dd>Two packs a year, plus a lot of phone photos he never sees again.</dd>
-          <dt>What she pays</dt><dd>About HK$200 a year.</dd>
+          <dt>What he pays</dt><dd>About HK$200 a year.</dd>
           <dt>What he would pay</dt><dd>HK$684 a year on four Parallel Packs, which is 80 prints instead of 20.</dd>
           <dt>Why we win</dt><dd>He will show the possibility print to the people in the reality print. That is the entire growth mechanism and it is free.</dd>
         </dl>
@@ -934,11 +1039,62 @@ footer{border-top:1px solid var(--rule);padding:clamp(44px,6vw,70px) 0 40px;back
   </div>
 </section>
 
-<!-- ============ 10 SOURCES ============ -->
+<!-- ============ 10 EVIDENCE ============ -->
+<section id="evidence">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="eyebrow">10 — Evidence</p>
+      <h2>The behaviour already exists. It is on screens, and screens are the problem.</h2>
+      <p class="lede">We did not invent a demand. We read it in other people's words and their own product launches.</p>
+    </div>
+
+    <div class="quotes">
+      <div class="quote">
+        <div class="quote__q">An AI-generated image on a screen can't replicate that physical print to hold in your hands. There's no replicating the experience of watching the real film develop.</div>
+        <div class="quote__src"><b>Digital Camera World</b>22 September 2025 — on the AI Polaroid trend that made generated prints viral through 2025 and 2026</div>
+      </div>
+      <div class="quote">
+        <div class="quote__q">I tried the new Polaroid Mod instant camera and found a creative analog wonderland that's 1,000 times more fun than AI.</div>
+        <div class="quote__src"><b>TechRadar</b>29 September 2026 — Polaroid's own answer to the same trend was four analog shooting modes, and a retreat from AI</div>
+      </div>
+      <div class="quote">
+        <div class="quote__q">A trend towards consumers wanting to reach out and communicate with others in traditional ways, such as sending hand-written greeting cards and scrap-booking.</div>
+        <div class="quote__src"><b>HKTDC Research</b>Gifts and Premium Industry in Hong Kong, 31 March 2026 — with personalisation named as the growth trend in the trade</div>
+      </div>
+    </div>
+
+    <h3 style="margin:clamp(30px,4vw,50px) 0 16px">What is sourced, and what is our assumption</h3>
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>Claim used in this plan</th><th>Status</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td>Consumer Imaging revenue ¥85.3bn → ¥104.5bn, +22.5%, in Q2 FY2026</td><td><strong>Sourced</strong></td><td>FUJIFILM Holdings results for the half year ended 30 September 2026, 9 Nov 2026</td></tr>
+          <tr><td>instax sales ¥200bn in FY2025, a fifth record year</td><td><strong>Sourced</strong></td><td>Fujifilm FY2025 results and the October 2026 capacity announcement</td></tr>
+          <tr><td>instax is 64% of Imaging revenue; X and GFX fell 5.1%</td><td><strong>Sourced</strong></td><td>Same release and Q2 FY2026 presentation</td></tr>
+          <tr><td>Film capacity ~20% above FY2026 and ~70% above FY2022 after the ¥3bn investment</td><td><strong>Sourced</strong></td><td>Fujifilm, "Fujifilm Reinforces Production Facilities for instax Films", 20 Oct 2026</td></tr>
+          <tr><td>Imaging R&D ¥5.2bn in the quarter, +108% year on year</td><td><strong>Sourced</strong></td><td>FUJIFILM Holdings Q2 FY2026 presentation</td></tr>
+          <tr><td>instax mini Evo 2 has a 4.5-inch LCD touchscreen and launched at US$289.95</td><td><strong>Sourced</strong></td><td>FUJIFILM, instax mini Evo 2 launch, 26 Oct 2026</td></tr>
+          <tr><td>instax UP! scans prints with AI in more than 100 countries; instax Biz runs event experiences in more than 100 countries</td><td><strong>Sourced</strong></td><td>FUJIFILM, instax UP! update 3 Mar 2026 and instax Biz Template Maker, 19 Aug 2026</td></tr>
+          <tr><td>FOTOMAX has 54 stores and about 330,000 members; CHKP is the exclusive FUJIFILM distributor in Hong Kong and Macau since 1968</td><td><strong>Sourced</strong></td><td>CHKP annual reports 2024/25 and 2025/26; SAP Hong Kong, 2 Nov 2026</td></tr>
+          <tr><td>Hong Kong street prices: instax mini 13 HK$890, mini Evo Cinema HK$2,980, film HK$82 a 10-shot pack, Polaroid Now+ Gen 3 HK$1,499</td><td><strong>Sourced</strong></td><td>Fortress and YOHO Hong Kong listings, retrieved 5 Dec 2026</td></tr>
+          <tr><td>Camera unit cost HK$1,420 and net revenue HK$1,180</td><td><span class="assump">Assumption</span></td><td>~30% trade margin and a standard hybrid BOM, plus the dial and the larger screen</td></tr>
+          <tr><td>AI generation cost HK$0.60 per candidate, 30 candidates per pack</td><td><span class="assump">Assumption</span></td><td>Three candidates for each of ten pairs, on a distilled image model at volume</td></tr>
+          <tr><td>4 packs per buyer per year, rising to 4.8 for a Pass subscriber</td><td><span class="assump">Assumption</span></td><td>40 presses per buyer per year today; two sheets per press</td></tr>
+          <tr><td>LTV HK$1,405, CAC HK$560, LTV/CAC 2.5×, payback 4.8 months</td><td><span class="assump">Assumption</span></td><td>Derived from the lines above</td></tr>
+          <tr><td>Parallel pack penetration of active instax film buyers: 6%, 11%, 14%</td><td><span class="assump">Assumption</span></td><td>Our own estimate of the share of existing buyers who switch</td></tr>
+          <tr><td>Residency: 6,000 visitors, 70% completion, 3,400 sign-ups, 60 press hits</td><td><span class="assump">Assumption</span></td><td>Six-week targets, not measurements — they are the thing the pilot exists to test</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tnote">Where a figure is an assumption, the site says so in the same sentence. We would rather show the CEO which numbers we are asking him to believe than hide them inside a model.</p>
+  </div>
+</section>
+
+<!-- ============ 11 SOURCES ============ -->
 <section id="sources" style="background:#EFEBE2;border-top:1px solid var(--rule)">
   <div class="wrap">
     <div class="sec__head" style="margin-bottom:26px">
-      <p class="eyebrow">10 — Sources</p>
+      <p class="eyebrow">11 — Sources</p>
       <h2 style="font-size:clamp(24px,3vw,34px)">Every external figure in this plan, and where it came from.</h2>
     </div>
     <ul class="srcs">
