@@ -1,5 +1,10 @@
 # PITCH — instax Parallel ｜ 台上講稿（5 分鐘）＋ 90 秒版 ＋ Q&A
 
+> **可讀版（螢幕／手機直接睇）**：`notes/presentation-script.html`
+> **PDF 版（11 頁，講稿 + Q&A + 提示卡）**：`notes/instax-parallel-presentation-script.pdf`
+> **一頁紙提示卡（可印出來拎住上台）**：`notes/instax-parallel-cue-card.pdf`
+> 呢份 markdown 係 source of truth；上面兩個 PDF 由 `notes/presentation-script.html` 印出。
+
 > 對住嘅網站：**https://instax-parallel.vercel.app**（英文版；右上角有「中文」掣，現場可以即時切換做中文版做 demo）
 > 講稿按 5 分鐘（300 秒）計。`〔動作〕` 係台上要做嘅嘢，括號內係要講嘅**關鍵句**，唔好照讀。
 > **A** 主講 Solution + AI + Business；**B** 主講 Problem + Evidence + 收尾。
