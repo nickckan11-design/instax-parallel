@@ -103,30 +103,12 @@ em{font-style:italic}
 /* ===================================================================
    3. nav
    =================================================================== */
-@media (max-width:860px){
-  .nav__links{display:none}
-  .burger{display:flex}
-}
-@media (max-width:560px){
-  .nav__in{gap:10px}
-  .nav__mark{font-size:17px}
-  .nav__mark sup{display:none}
-  .langbtn{height:32px;padding:3px}
-  .langbtn>span{padding:0 8px;font-size:11.5px}
-  .burger{width:34px;height:34px}
-}
-@media (max-width:380px){
-  .nav__mark{font-size:15.5px}
-  .langbtn>span{padding:0 6px;font-size:11px}
-  .burger{width:30px;height:30px}
-  .nav__in{gap:8px}
-}
 
 /* language pill */
 /* ===================================================================
    4. buttons
    =================================================================== */
-.btn{display:inline-flex;align-items:center;gap:9px;position:relative;overflow:hidden;isolation:isolate;
+.btn{display:inline-flex;align-items:center;gap:9px;position:relative;overflow:hidden;isolation:isolate;box-sizing:border-box;
   padding:13px 22px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);
   font-size:14px;font-weight:620;text-decoration:none;letter-spacing:-.005em;cursor:pointer;
   transition:transform .22s var(--ease),box-shadow .22s var(--ease),background .22s ease}
@@ -340,7 +322,7 @@ em{font-style:italic}
 /* ===================================================================
    10. tables
    =================================================================== */
-.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl{width:100%;min-width:520px;border-collapse:collapse;font-size:13.5px}
 .tbl th,.tbl td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
 .tbl thead th{font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-3);font-weight:700;
   border-bottom:1px solid var(--rule-2);white-space:nowrap}
@@ -348,7 +330,15 @@ em{font-style:italic}
 .tbl tbody tr:hover{background:#FBF9F4}
 .tbl td:first-child{color:var(--ink-2)}
 .tbl .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.tblwrap{overflow-x:auto;border:1px solid var(--rule);border-radius:14px;background:var(--paper-2)}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--rule);border-radius:14px;
+  background:
+    linear-gradient(to right,var(--paper-2) 40%,rgba(255,255,255,0)) left center,
+    linear-gradient(to left,var(--paper-2) 40%,rgba(255,255,255,0)) right center,
+    radial-gradient(farthest-side at 0 50%,rgba(22,19,14,.16),rgba(22,19,14,0)) left center,
+    radial-gradient(farthest-side at 100% 50%,rgba(22,19,14,.16),rgba(22,19,14,0)) right center;
+  background-repeat:no-repeat;
+  background-size:36px 100%,36px 100%,13px 100%,13px 100%;
+  background-attachment:local,local,scroll,scroll}
 details{background:var(--paper-2);border:1px solid var(--rule);border-radius:14px;overflow:hidden}
 details+details{margin-top:10px}
 details>summary{cursor:pointer;list-style:none;padding:15px 18px;font-size:14px;font-weight:620;
@@ -371,7 +361,7 @@ details .dbody{padding:0 18px 18px}
   padding:20px 24px;font-size:15px;line-height:1.6;color:#0B3D28}
 .callout b{color:#08291B}
 .risk{border:1px solid var(--rule);border-radius:14px;padding:20px;background:var(--paper-2)}
-.risk h4{font-family:var(--serif);font-size:17px;margin-bottom:8px;letter-spacing:-.015em}
+.risk h3,.risk h4{font-family:var(--serif);font-size:17px;margin-bottom:8px;letter-spacing:-.015em}
 .risk p{font-size:13.5px;color:var(--ink-2);line-height:1.6}
 .risk .fix{margin-top:12px;padding-top:12px;border-top:1px solid var(--rule);font-size:13px;color:var(--ink-3)}
 .risk .fix b{color:var(--accent)}
@@ -610,15 +600,35 @@ body.menu-open .drawer{opacity:1;visibility:visible;transform:none}
    13. print
    =================================================================== */
 @media print{
-  :root{--paper:#fff;--paper-2:#fff;--paper-3:#fff;--ink:#000;--ink-2:#222;--ink-3:#555;--rule:#ccc;--rule-2:#ddd}
-  body{background:#fff;font-size:10.5pt;line-height:1.45}
-  .bg,.nav,.drawer,.langbtn,.skip,.live,.cta,.burger{display:none !important}
+  :root{--paper:#fff;--paper-2:#fff;--paper-3:#fff;--ink:#000;--ink-2:#222;--ink-3:#555;
+    --rule:#ccc;--rule-2:#ddd;--accent:#0E6B45;--accent2:#0E6B45;--accentSoft:#fff}
+  body{background:#fff;font-size:10.5pt;line-height:1.45;color:#000}
+  .bg,.nav,.drawer,.langbtn,.skip,.live,.cta,.burger,.scrollcue,.scrolly__rail,.cmp__knob{display:none !important}
   .wrap{max-width:none;padding:0}
   section{padding:12pt 0;break-inside:auto}
   .hln>i,.rev,.rise{transform:none !important;opacity:1 !important}
+  .rev[data-wsplit] .w{transform:none !important;opacity:1 !important}
+  .fig img{clip-path:none !important;transform:none !important}
+  .fig--pair img{transform:none !important}
   .card,.persona,.risk,.step{break-inside:avoid;box-shadow:none;border-color:#ccc}
-  .band,.ask{background:#fff !important;color:#000 !important}
-  .band *,.ask *{color:#000 !important}
+  /* every dark surface becomes white paper, every light-on-dark label becomes black */
+  .hero,.band,.ask{background:#fff !important;color:#000 !important}
+  .hero *,.band *,.ask *{color:#000 !important}
+  .hero .eyebrow,.band .eyebrow,.ask .eyebrow,.hero h1 em{color:#0E6B45 !important;-webkit-text-fill-color:#0E6B45 !important}
+  .hero h1 em{background:none !important;-webkit-background-clip:initial !important;background-clip:initial !important}
+  .hero .btn,.ask .btn{background:#fff !important;color:#000 !important;border:1px solid #000 !important}
+  .hero .stage{border:1px solid #ccc !important;box-shadow:none !important}
+  .stage__tag{background:#fff !important;color:#0E6B45 !important;border:1px solid #ccc !important;box-shadow:none !important}
+  .hero .strip{background:#ccc !important;border-color:#ccc !important}
+  .hero .strip>div{background:#fff !important}
+  .hero .strip .v,.hero .strip .l{color:#000 !important}
+  .hero__proof{border-top-color:#ccc !important}
+  .band .bt>div,.band .qa li{border-color:#ccc !important}
+  /* the sticky scrolly cannot work on paper */
+  .scrolly{height:auto !important;padding:12pt 0 !important}
+  .scrolly__sticky{position:static !important;height:auto !important;padding-top:0 !important}
+  .scrolly__sticky::before{display:none !important}
+  .scrolly .bt>div,.scrolly .qa li{opacity:1 !important;filter:none !important;transform:none !important}
   a[href^="http"]::after{content:" (" attr(href) ")";font-size:7.5pt;color:#666}
 }
 
@@ -629,7 +639,48 @@ body.menu-open .drawer{opacity:1;visibility:visible;transform:none}
   *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;
     transition-duration:.001ms !important;scroll-behavior:auto !important}
   .hln>i,.rev,.rise{opacity:1 !important;transform:none !important}
+  .rev[data-wsplit] .w{opacity:1 !important;transform:none !important}
+  .fig img{clip-path:none !important;transform:none !important}
   .bg__wash,.bg__wash2{animation:none !important}
+}
+
+/* ===================================================================
+   15. responsive overrides — last, so nothing can override them
+   =================================================================== */
+@media (max-width:1000px){
+  /* the summary stacks instead of squeezing the tiles into two narrow columns */
+  .scrolly .band__grid{grid-template-columns:1fr}
+  .scrolly .band__grid .bt{order:1}
+  .scrolly .band__grid .qa{order:2}
+  .scrolly .qa{margin-top:22px}
+}
+@media (max-width:900px){
+  .strip{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:860px){
+  .nav__links{display:none}
+  .burger{display:flex}
+}
+@media (max-width:620px){
+  .nav__in{gap:10px}
+  .nav__mark{font-size:17px}
+  .nav__mark sup{display:none}
+  .langbtn{height:32px;padding:3px}
+  .langbtn>span{padding:0 8px;font-size:11.5px}
+  .burger{width:34px;height:34px}
+}
+@media (max-width:430px){
+  .hero__cta{flex-direction:column;align-items:stretch}
+  .hero__cta .btn{width:100%;justify-content:center}
+  .cta__act .btn,.btn--lg{width:100%}
+  .dbody::after{content:"\2190 swipe \2192";display:block;margin-top:12px;max-width:100%;overflow:hidden;
+    font-size:11px;color:var(--ink-3);text-align:center;letter-spacing:.02em;white-space:nowrap}
+}
+@media (max-width:380px){
+  .nav__in{gap:8px}
+  .nav__mark{font-size:15.5px}
+  .langbtn>span{padding:0 6px;font-size:11px}
+  .burger{width:30px;height:30px}
 }
 
 </style>
@@ -1114,22 +1165,22 @@ body.menu-open .drawer{opacity:1;visibility:visible;transform:none}
     <h2 class="sect wide rev" data-d="1" data-zh="會讓這件事失敗的四個地方，以及我們的處理方式。" data-wsplit>The four things that would kill this, and what we do about each.</h2>
     <div class="four rev" data-d="2" style="margin-top:clamp(26px,3.2vw,44px)">
       <div class="risk">
-        <h4 data-zh="沒有人想再看到「沒走的那條路」">Nobody wants to be reminded of the road not taken</h4>
+        <h3 data-zh="沒有人想再看到「沒走的那條路」">Nobody wants to be reminded of the road not taken</h4>
         <p data-zh="一張寫著「我本來可以」的照片，沒有人想貼在書房。">A print saying "what if" is not what anyone pins up.</p>
         <div class="fix"><b data-zh="點處理：">Our answer:</b> <span data-zh="提示永遠指向未來，不是過去——「你十一月的 What-If 準備好了：當時如果答應了，會怎樣？」而 Parallel Annual 是一件值得收藏的東西，不是一張 regret 清單。">Prompts are always forward-looking — "your November What-If is ready: what if you had said yes?" — and the quarterly Annual is a collectable, not a regret list.</span></div>
       </div>
       <div class="risk">
-        <h4 data-zh="AI 生成的影像不夠真實">The AI image looks wrong</h4>
+        <h3 data-zh="AI 生成的影像不夠真實">The AI image looks wrong</h4>
         <p data-zh="如果可能那一張不夠真實，整個想法就會失敗。">If the possibility does not look real enough, the idea dies.</p>
         <div class="fix"><b data-zh="點處理：">Our answer:</b> <span data-zh="每個 pack 都是一個 style pack，不是通用 AI：它有自己的鏡頭語言、光線與膠片配方。這一層技術 Fujifilm 已經掌握。">Each pack is a style pack, not generic AI: its own lens language, light and film recipe. Fujifilm already owns that layer of the stack.</span></div>
       </div>
       <div class="risk">
-        <h4 data-zh="一年後有人抄">A competitor copies it in a year</h4>
+        <h3 data-zh="一年後有人抄">A competitor copies it in a year</h4>
         <p data-zh="一塊塑膠好容易做。">A plastic box is easy to copy.</p>
         <div class="fix"><b data-zh="點處理：">Our answer:</b> <span data-zh="外殼可以抄，三樣東西抄不到：第一期的韌體、每季的 What-If library，以及已經建立的 residency 社群。">The shell is copyable; three things are not: the Phase 1 firmware, the quarterly What-If library, and the residency community already in place.</span></div>
       </div>
       <div class="risk">
-        <h4 data-zh="私隱，同埋一張全家福">Privacy, and a photograph of someone's family</h4>
+        <h3 data-zh="私隱，同埋一張全家福">Privacy, and a photograph of someone's family</h4>
         <p data-zh="一張未經授權的合成全家福，等於品牌即時失信。">An unauthorised composite of a family is an instant brand failure.</p>
         <div class="fix"><b data-zh="點處理：">Our answer:</b> <span data-zh="每一張照片、每一位人物、每一次按鍵都需要 opt-in；未經當事人對該張、該次、該次快門的授權，不生成任何人的 likeness；不使用客人照片訓練模型；任何 Parallel 照片都不能作為任何證據。">Opt-in per person, per print, per press; no likeness generated without it; no training on customer photographs; no Parallel print usable as evidence of anything.</span></div>
       </div>
