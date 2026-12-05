@@ -359,11 +359,14 @@ CSS_LANG += """
 @media (max-width:640px){table{min-width:560px}}
 /* the Keep-card visual must never stick out of its column
    (transform does not change the layout box, so the scrollable overflow area
-    still counts the unscaled print - clip it) */
-.card-open{width:226px;overflow:hidden}
+    still counts the unscaled print - clip it, and let the card shrink) */
+.card-open{width:min(226px,100%);overflow:hidden}
 .card-open:before,.card-open:after{width:110px}
 .card-open .mp{transform:translate(-50%,-50%) rotate(-4deg) scale(.62)}
 .card-open .mp.mp--r{transform:translate(-50%,-50%) rotate(5deg) scale(.62) translateX(44px)}
+/* the Chinese hero stacks: the cloned 3-up product diagram needs the full width */
+.zh .zh-hero{grid-template-columns:1fr}
+.zh .zh-hero>div:last-child{margin-top:8px}
 """
 h = h.replace(".split{display:grid", CSS_LANG + "\n.split{display:grid", 1)
 

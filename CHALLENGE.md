@@ -108,7 +108,7 @@ GENESIS（主辦）、CityUHK、FUJIFILM、FOTOMAX
 |---|---|
 | **主力網址（我哋自己 build）** | **https://instax-parallel.vercel.app**（Vercel project `instax-parallel`，免登入、公開、永久；已用 API 關咗 project 級 deployment protection） |
 | 原始碼 | **https://github.com/nickckan11-design/instax-parallel**（public；已 push 成個 project；`git push` 直接通，憑證喺 macOS Keychain） |
-| git → Vercel 自動 deploy | Project 已用 API link 落 `main`，git push 會觸發 deployment。**但你個 Vercel account 仲開住 account 級 deployment protection，所以 git 出嚟嘅 deployment 會係 BLOCKED** → Vercel dashboard → Settings → **Deployment Protection** → 關咗佢。喺呢之前，我用 `tools/deploy-vercel.py` 直接重新 deploy（一樣即時上線、URL 不變） |
+| 部署方式 | **每次部署都會將 production alias 明確釘去新嗰個 deployment**（`tools/deploy-vercel.py` 自動做）。⚠️ **git link 已解除** —— 因為你個 Vercel account 仲開住 account 級 deployment protection，令每個 git push 產生嘅 deployment 都係 BLOCKED（空嘅），並且會搶走 production alias，令公開網址 404。修法已做：剷走 3 個 BLOCKED deployment ＋ 解除 link。想恢復 git 自動 deploy → Vercel dashboard → Settings → **Deployment Protection** → 關咗 → 我再 link 返 |
 | 後備網址（Netlify Drop，未 claim） | `https://subtle-muffin-d42cf7.netlify.app`（臨時密碼 `My-Drop-Site`，會過期） |
 | 本機離線備份 | `site/index.html`（單檔、零 CDN、離線可開）＋ `bash serve.sh` |
 | 部署腳本 | `tools/deploy-vercel.py`（Vercel REST API，唔使 node/npm；token 只喺 session 用，唔入 git） |
