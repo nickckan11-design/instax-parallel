@@ -106,7 +106,7 @@ GENESIS（主辦）、CityUHK、FUJIFILM、FOTOMAX
 
 | | |
 |---|---|
-| **主力網址（我哋自己 build）** | **https://astonishing-klepon-6e2a31.netlify.app**（Netlify Drop；未 claim 前密碼 `My-Drop-Site`，**claim 後免密碼兼永久**） |
+| **主力網址（我哋自己 build）** | **https://subtle-muffin-d42cf7.netlify.app**（Netlify Drop；未 claim 前密碼 `My-Drop-Site`，**claim／登入帳戶 drop 後免密碼兼永久**。上一版：`https://astonishing-klepon-6e2a31.netlify.app`） |
 | 後備網址（Buildwise 官方平台） | https://hackbiz.buildwise.diy 上嘅 Parallel build（修正中） |
 | 本機離線備份 | `site/index.html`（單檔、零 CDN、離線可開）＋ `bash serve.sh` |
 | 提交渠道 | https://comp.hackbiz.tech/submit |

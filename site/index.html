@@ -156,6 +156,19 @@ td.num,th.num{font-variant-numeric:tabular-nums;white-space:nowrap}
 .legend i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px;border-radius:1px}
 
 /* ---- flow ---- */
+.ex{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.4vw,18px)}
+@media (max-width:880px){.ex{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.ex{grid-template-columns:1fr}}
+.ex__c{background:var(--paper-2);border:1px solid var(--rule)}
+.ex__img{position:relative;aspect-ratio:4/3;overflow:hidden;background:linear-gradient(160deg,#DCE6DA,#8FA894)}
+.ex__c:nth-child(2) .ex__img{background:linear-gradient(160deg,#EDE7DC,#8E8377)}
+.ex__c:nth-child(3) .ex__img{background:linear-gradient(160deg,#E8D2C6,#A95842)}
+.ex__c:nth-child(4) .ex__img{background:linear-gradient(160deg,#E2E2E2,#6E6E6E)}
+.ex__img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ex__t{padding:14px 15px 16px}
+.ex__q{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.ex__p{font-size:13.5px;color:var(--ink-2);line-height:1.45;margin:0}
+
 .flow{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--rule);background:var(--paper-2)}
 @media (max-width:860px){.flow{grid-template-columns:1fr 1fr}}
 @media (max-width:540px){.flow{grid-template-columns:1fr}}
@@ -366,6 +379,15 @@ footer{border-top:1px solid var(--rule);padding:clamp(44px,6vw,70px) 0 40px;back
       <div class="step"><div class="step__n">2</div><h3>Ask</h3><p>Pick one question from the What-If library: What if this had happened in 2050? What if we had met as children? What if I had taken the other job? What if this place had never changed?</p></div>
       <div class="step"><div class="step__n">3</div><h3>Generate</h3><p>The system produces three possibilities, drawn from the pack you chose. You choose one. The three-candidate limit is deliberate: it caps the compute, it makes the choice yours, and it is what makes the print a keepsake rather than a filter.</p></div>
       <div class="step"><div class="step__n">4</div><h3>Print</h3><p>Two instax mini prints come out together: the reality on one sheet, the possibility on the second, marked POSSIBILITY in the border so it can never be mistaken for a photograph that happened.</p></div>
+    </div>
+
+    <h3 style="margin:clamp(28px,4vw,46px) 0 6px">What the output looks like</h3>
+    <p class="small" style="margin-bottom:16px;max-width:70ch">Four examples from the What-If library. Each is a matched pair: the photograph that happened on top, the parallel you chose underneath, printed on real instax film in the same Fujifilm film simulation.</p>
+    <div class="ex">
+      <div class="ex__c"><div class="ex__img"><img src="assets/a1-graduation.png" alt="" onerror="this.remove()"></div><div class="ex__t"><div class="ex__q">Dream pack</div><p class="ex__p">What if I had taken the other job? The same face, the same light, two lives.</p></div></div>
+      <div class="ex__c"><div class="ex__img"><img src="assets/a2-hk-street.png" alt="" onerror="this.remove()"></div><div class="ex__t"><div class="ex__q">City Memory pack</div><p class="ex__p">What if this place had never changed? No likeness needed — the place is the subject.</p></div></div>
+      <div class="ex__c"><div class="ex__img"><img src="assets/a3-parallel-wedding.png" alt="" onerror="this.remove()"></div><div class="ex__t"><div class="ex__q">Time pack</div><p class="ex__p">What if we lived in another universe? Same two people, a different ending.</p></div></div>
+      <div class="ex__c"><div class="ex__img"><img src="assets/a4-reunion.png" alt="" onerror="this.remove()"></div><div class="ex__t"><div class="ex__q">Reunion pack</div><p class="ex__p">What if we had met as children? The most shareable print in the range.</p></div></div>
     </div>
 
     <div class="split" style="margin-top:clamp(30px,4vw,52px)">
