@@ -2052,6 +2052,7 @@ html.motion .blink .qa li{opacity:0;transform:translateY(8px)}
   /* ---------- reading progress ---------- */
   var prog = document.querySelector('.nav__prog');
   var secs = [].slice.call(document.querySelectorAll('#layer-en > main section[id], #layer-en > section[id]'));
+  var zhSecs = [].slice.call(document.querySelectorAll('#layer-zh section[id]'));
   var navLinks = [].slice.call(document.querySelectorAll('.nav__links a'));
 
   function onScroll() {
@@ -2059,15 +2060,19 @@ html.motion .blink .qa li{opacity:0;transform:translateY(8px)}
     var max = doc.scrollHeight - window.innerHeight;
     if (prog) prog.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ')';
 
-    /* current section in the nav (English layer only) */
-    if (document.body.getAttribute('data-lang') === 'en') {
-      var best = null, bd = 1e9;
-      secs.forEach(function (s) {
-        var d = Math.abs(s.getBoundingClientRect().top - 150);
-        if (d < bd) { bd = d; best = s.id; }
-      });
+    /* current section in the nav, in whichever language is showing */
+    var zh = document.body.getAttribute('data-lang') === 'zh';
+    var list = zh ? zhSecs : secs;
+    var best = null, bd = 1e9;
+    list.forEach(function (s) {
+      var d = Math.abs(s.getBoundingClientRect().top - 150);
+      if (d < bd) { bd = d; best = s.id; }
+    });
+    if (best) {
+      var want = zh ? best.replace(/^zh-/, '') : best;
       navLinks.forEach(function (a) {
-        if (a.getAttribute('href') === '#' + best) a.setAttribute('aria-current', 'true');
+        var href = a.getAttribute('href') || '';
+        if (href.replace(/^#zh-/, '') === '#' + want) a.setAttribute('aria-current', 'true');
         else a.removeAttribute('aria-current');
       });
     }

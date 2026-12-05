@@ -33,7 +33,7 @@ def req(method, path, body=None, ctype="application/json"):
     if data is not None:
         r.add_header("Content-Type", ctype)
     try:
-        with urllib.request.urlopen(r, timeout=90) as resp:
+        with urllib.request.urlopen(r, timeout=180) as resp:
             return json.loads(resp.read().decode() or "{}")
     except urllib.error.HTTPError as e:
         return {"error": {"message": e.read().decode()[:400], "code": e.code}}
@@ -74,14 +74,25 @@ def main():
             print("  upload:", rel, len(raw), "bytes")
 
     # 4. deploy
-    dep = req("POST", "/v13/deployments", {
-        "name": NAME,
-        "target": "production",
-        "files": files,
-        "projectSettings": {"framework": None, "outputDirectory": None},
-    })
-    if "error" in dep:
-        sys.exit("deploy error: " + json.dumps(dep["error"]))
+    dep = {}
+    for attempt in range(4):
+        try:
+            dep = req("POST", "/v13/deployments", {
+                "name": NAME,
+                "target": "production",
+                "files": files,
+                "projectSettings": {"framework": None, "outputDirectory": None},
+            })
+        except Exception as e:
+            print("deploy attempt %d failed: %s" % (attempt + 1, str(e)[:90]))
+            time.sleep(4)
+            continue
+        if "error" not in dep:
+            break
+        print("deploy attempt %d: %s" % (attempt + 1, json.dumps(dep["error"])[:140]))
+        time.sleep(4)
+    if not dep or "error" in dep:
+        sys.exit("deploy error: " + json.dumps(dep.get("error", {"message": "no response"})))
     print("deploy  :", dep.get("id"), "|", dep.get("readyState") or dep.get("state"))
     print("URL     : https://" + (dep.get("url") or "?"))
     print("ALIAS   : https://" + NAME + ".vercel.app")

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Static audit of site/index.html — bugs, a11y, structure, consistency."""
-import re, sys, collections
+import re, sys, os, collections
 from html.parser import HTMLParser
 
 P = "/Users/Nick/Documents/hackbiz-2026/site/index.html"
