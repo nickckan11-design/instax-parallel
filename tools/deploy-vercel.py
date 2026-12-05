@@ -89,6 +89,18 @@ def main():
     # 5. pin the production alias to THIS deployment.
     #    Without this, any other deployment (e.g. a blocked git one) can steal the
     #    alias and the public URL starts returning 404.
+    #    Wait for READY first, otherwise the API refuses the pin.
+    import time
+    state = dep.get("readyState") or dep.get("state")
+    tries = 0
+    while state not in ("READY", "ERROR") and tries < 20:
+        time.sleep(3)
+        tries += 1
+        cur = req("GET", "/v13/deployments/" + dep["id"])
+        state = cur.get("readyState") or cur.get("state")
+        if cur.get("error"):
+            break
+    print("ready  :", state, "(%ds)" % (tries * 3))
     al = req("POST", "/v13/deployments/%s/aliases" % dep["id"], {"alias": NAME + ".vercel.app"})
     if "error" in al:
         print("alias   : WARNING " + json.dumps(al["error"])[:160])

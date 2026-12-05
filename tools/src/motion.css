@@ -111,6 +111,13 @@ html.motion .blink .qa li{opacity:0;transform:translateY(8px)}
 .blink .qa li:nth-child(1){--d:300ms}.blink .qa li:nth-child(2){--d:370ms}
 .blink .qa li:nth-child(3){--d:440ms}.blink .qa li:nth-child(4){--d:510ms}
 
+
+/* ---- figures ---- */
+.fig{margin:clamp(24px,3.2vw,40px) 0}
+.fig img{width:100%;height:auto;display:block;box-shadow:0 2px 16px rgba(20,18,14,.12)}
+.fig figcaption{font-size:12.5px;color:var(--ink-3);margin-top:11px;line-height:1.55;max-width:74ch}
+.fig figcaption b{color:var(--ink-2)}
+
 /* ---------- 12. CTA band ---------- */
 .cta{background:#EFEBE2;border-top:1px solid var(--rule)}
 .cta__in{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(24px,4vw,54px);align-items:center;

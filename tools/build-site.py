@@ -403,14 +403,17 @@ h = h.replace('<g stroke="#DED9CE" stroke-width="1.5">', '<g class="d-tick" stro
 
 # images: real alt text + intrinsic size (no layout shift)
 ALTS = {
-    "a1-graduation.png": "Example output: the same young woman at her graduation in 2026, and the same woman ten years later holding a clapperboard on a film set.",
-    "a2-hk-street.png": "Example output: one Hong Kong street corner in 2026 with neon signage and a tram, and the same corner in 2126 as a planted, solar-canopied block.",
-    "a3-parallel-wedding.png": "Example output: two friends laughing over milk tea in a Hong Kong cafe, and the same two friends walking out of a small church as a couple.",
-    "a4-reunion.png": "Example output: the same family in the same Hong Kong flat in 1998 and in 2026, the children now grown with children of their own.",
+    "a1-graduation": "The same woman at her graduation outside the University of Hong Kong, and in the parallel holding a clapperboard on a night film set.",
+    "a2-hk-street": "The same Hong Kong street corner in the rain, with neon signage and a green minibus, and in 2126 with solar canopies and planting.",
+    "a3-parallel-wedding": "The same two friends over milk tea in a Hong Kong cafe, and in the parallel as a bride and a groom leaving a church.",
+    "a4-reunion": "The same family on the same sofa in the 1990s and in 2026, the children grown up and a baby in arms.",
 }
 for name, alt in ALTS.items():
-    h = h.replace('<img src="assets/%s" alt="" onerror="this.remove()">' % name,
-                  '<img src="assets/%s" alt="%s" width="1200" height="900" loading="lazy" onerror="this.remove()">' % (name, alt), 1)
+    h = h.replace('<img src="assets/%s.png" alt="" onerror="this.remove()">' % name,
+                  '<img src="assets/%s.jpg" alt="%s" width="1500" height="1000" loading="lazy" onerror="this.remove()">' % (name, alt), 1)
+# every layer: point the four example cards at the real .jpg files
+for name in ALTS:
+    h = h.replace('assets/%s.png' % name, 'assets/%s.jpg' % name)
 
 # tables: scope on headers
 h = re.sub(r"<th class=\"num\">", '<th class="num" scope="col">', h)
@@ -481,6 +484,9 @@ for name, alt in ALTS.items():
     h = h.replace('<img src="assets/%s" alt="" onerror="this.remove()">' % name,
                   '<img src="assets/%s" alt="%s" width="1200" height="900" loading="lazy" onerror="this.remove()">' % (name, alt), 1)
 h = h.replace('<h3>One moment, two realities</h3>', '<h2 class="pv__h">One moment, two realities</h2>', 1)
+# every layer: point the four example cards at the real .jpg files
+for name in ALTS:
+    h = h.replace('assets/%s.png' % name, 'assets/%s.jpg' % name)
 
 # ---- no placeholders on the deliverable -----------------------------------
 h = h.replace("team@example.com", "nickckan11@gmail.com")

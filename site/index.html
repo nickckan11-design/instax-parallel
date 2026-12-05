@@ -531,6 +531,13 @@ html.motion .blink .qa li{opacity:0;transform:translateY(8px)}
 .blink .qa li:nth-child(1){--d:300ms}.blink .qa li:nth-child(2){--d:370ms}
 .blink .qa li:nth-child(3){--d:440ms}.blink .qa li:nth-child(4){--d:510ms}
 
+
+/* ---- figures ---- */
+.fig{margin:clamp(24px,3.2vw,40px) 0}
+.fig img{width:100%;height:auto;display:block;box-shadow:0 2px 16px rgba(20,18,14,.12)}
+.fig figcaption{font-size:12.5px;color:var(--ink-3);margin-top:11px;line-height:1.55;max-width:74ch}
+.fig figcaption b{color:var(--ink-2)}
+
 /* ---------- 12. CTA band ---------- */
 .cta{background:#EFEBE2;border-top:1px solid var(--rule)}
 .cta__in{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(24px,4vw,54px);align-items:center;
@@ -689,7 +696,12 @@ html.motion .blink .qa li{opacity:0;transform:translateY(8px)}
       </div>
     </div>
 
-    <div class="callout">
+    
+    <figure class="fig">
+      <img src="assets/b3-stack.jpg" alt="A cafe table with a stack of instax prints, an open box of instax mini film and a half-finished milk tea, a phone face down beside them." width="1500" height="1000" loading="lazy">
+      <figcaption><b>Today's reality.</b> One pack, ten prints, and a drawer. Every frame is a record of something that already happened, and there is no reason to print the tenth one.</figcaption>
+    </figure>
+<div class="callout">
       <p class="eyebrow">The structural gap</p>
       <p>instax is now <strong>64%</strong> of all Fujifilm Imaging revenue and Consumer Imaging grew <strong>+22.5%</strong> last quarter — and every revenue point in the brand is still a one-time camera sale plus consumables. There is no service, no subscription and no recurring relationship. Meanwhile the AI image trend has handed Fujifilm the first genuinely new consumer behaviour in a decade: people are asking what their life could have been. <strong>instax Parallel is how Fujifilm captures that behaviour in the one medium the world cannot copy.</strong></p>
     </div>
@@ -780,10 +792,10 @@ html.motion .blink .qa li{opacity:0;transform:translateY(8px)}
     <h3 style="margin:clamp(30px,4vw,50px) 0 6px">What the output looks like</h3>
     <p class="small" style="margin-bottom:16px;max-width:70ch">Four examples from the What-If library. Each is a matched pair: the photograph that happened on top, the parallel you chose underneath, printed on real instax film in the same Fujifilm film simulation.</p>
     <div class="ex">
-      <div class="ex__c"><div class="ex__img"><img src="assets/a1-graduation.png" alt="Example output: the same young woman at her graduation in 2026, and the same woman ten years later holding a clapperboard on a film set." width="1200" height="900" loading="lazy" onerror="this.remove()"></div><div class="ex__t"><div class="ex__q">Dream pack</div><p class="ex__p">What if I had taken the other job? The same face, the same light, two lives.</p></div></div>
-      <div class="ex__c"><div class="ex__img"><img src="assets/a2-hk-street.png" alt="Example output: one Hong Kong street corner in 2026 with neon signage and a tram, and the same corner in 2126 as a planted, solar-canopied block." width="1200" height="900" loading="lazy" onerror="this.remove()"></div><div class="ex__t"><div class="ex__q">City Memory pack</div><p class="ex__p">What if this place had never changed? No likeness needed — the place is the subject.</p></div></div>
-      <div class="ex__c"><div class="ex__img"><img src="assets/a3-parallel-wedding.png" alt="Example output: two friends laughing over milk tea in a Hong Kong cafe, and the same two friends walking out of a small church as a couple." width="1200" height="900" loading="lazy" onerror="this.remove()"></div><div class="ex__t"><div class="ex__q">Time pack</div><p class="ex__p">What if we lived in another universe? Same two people, a different ending.</p></div></div>
-      <div class="ex__c"><div class="ex__img"><img src="assets/a4-reunion.png" alt="Example output: the same family in the same Hong Kong flat in 1998 and in 2026, the children now grown with children of their own." width="1200" height="900" loading="lazy" onerror="this.remove()"></div><div class="ex__t"><div class="ex__q">Reunion pack</div><p class="ex__p">What if we had met as children? The most shareable print in the range.</p></div></div>
+      <div class="ex__c"><div class="ex__img"><img src="assets/a1-graduation.jpg" alt="The same woman at her graduation outside the University of Hong Kong, and in the parallel holding a clapperboard on a night film set." width="1500" height="1000" loading="lazy" onerror="this.remove()"></div><div class="ex__t"><div class="ex__q">Dream pack</div><p class="ex__p">What if I had taken the other job? The same face, the same light, two lives.</p></div></div>
+      <div class="ex__c"><div class="ex__img"><img src="assets/a2-hk-street.jpg" alt="The same Hong Kong street corner in the rain, with neon signage and a green minibus, and in 2126 with solar canopies and planting." width="1500" height="1000" loading="lazy" onerror="this.remove()"></div><div class="ex__t"><div class="ex__q">City Memory pack</div><p class="ex__p">What if this place had never changed? No likeness needed — the place is the subject.</p></div></div>
+      <div class="ex__c"><div class="ex__img"><img src="assets/a3-parallel-wedding.jpg" alt="The same two friends over milk tea in a Hong Kong cafe, and in the parallel as a bride and a groom leaving a church." width="1500" height="1000" loading="lazy" onerror="this.remove()"></div><div class="ex__t"><div class="ex__q">Time pack</div><p class="ex__p">What if we lived in another universe? Same two people, a different ending.</p></div></div>
+      <div class="ex__c"><div class="ex__img"><img src="assets/a4-reunion.jpg" alt="The same family on the same sofa in the 1990s and in 2026, the children grown up and a baby in arms." width="1500" height="1000" loading="lazy" onerror="this.remove()"></div><div class="ex__t"><div class="ex__q">Reunion pack</div><p class="ex__p">What if we had met as children? The most shareable print in the range.</p></div></div>
     </div>
 
     <div class="split" style="margin-top:clamp(30px,4vw,52px)">
@@ -915,6 +927,11 @@ html.motion .blink .qa li{opacity:0;transform:translateY(8px)}
       <p class="eyebrow">05 — How we get customers</p>
       <h2>Nobody buys a pair of reality and possibility from a web page. They buy it after they have held one.</h2>
       <p class="lede">A new behaviour needs a room, not a banner. Our acquisition plan is built as four layers, and the first one is a place, not a campaign.</p>
+    <figure class="fig">
+      <img src="assets/b1-wall.jpg" alt="A gallery wall in Hong Kong covered with instax prints pinned in a grid under handwritten headings reading Reality, Possibility, People and Hong Kong, with visitors standing in front of it." width="1500" height="1000" loading="lazy">
+      <figcaption><b>The residency, in Hong Kong.</b> Every print on this wall is somebody's reality next to somebody's possibility. The wall is the campaign, the press release and the proof, in one object.</figcaption>
+    </figure>
+
     </div>
 
     <div class="g2" style="margin-bottom:clamp(22px,3vw,34px)">
@@ -1493,6 +1510,11 @@ html.motion .blink .qa li{opacity:0;transform:translateY(8px)}
     <p class="eyebrow">01 — 問題</p>
     <h2>手機可以畀你一百萬個版本嘅人生，但冇一個係一張相。</h2>
     <p class="zh-lede">而家消費影像最 viral 嘅行為，就係問一部手機「我本來可以點」。佢會被 share、被討論、被收藏 —— 但佢永遠停喺屏幕上。<b>而 instax 係全球唯一一個可以將「未發生過嘅一刻」變成實物嘅品牌，因為只有佢有菲林。</b></p>
+    <figure class="fig">
+      <img src="assets/b3-stack.jpg" alt="茶記枱面：一疊 instax 印相、一盒開咗蓋嘅 instax mini 菲林、一杯飲一半嘅奶茶、倒扣嘅手機。" width="1500" height="1000" loading="lazy">
+      <figcaption><b>而家嘅現實。</b>一盒相，十張印，抽屜裡。每張都係已經發生咗嘅事嘅紀錄 —— 而且你冇理由去印第十張。</figcaption>
+    </figure>
+
     <div class="zh-two" style="margin-top:26px">
       <div>
         <h3>而家 instax 全部產品都「影完就完」</h3>
@@ -1554,10 +1576,10 @@ html.motion .blink .qa li{opacity:0;transform:translateY(8px)}
     <h3 style="margin:clamp(28px,4vw,46px) 0 6px;font-family:var(--sans)">輸出會係咩樣</h3>
     <p class="zh-note" style="margin:0 0 16px;max-width:70ch">四張示例，全部係「一對相」：上面係發生咗嘅，下面係你揀嘅另一個現實，同一套 Fujifilm film simulation 印出嚟。</p>
     <div class="zh-tiles" style="grid-template-columns:repeat(4,1fr)">
-      <div class="zh-tile" style="padding:0;overflow:hidden"><img src="assets/a1-graduation.png" alt="示例輸出：同一位女仔 2026 年畢業，與十年後喺片場做導演嘅同一個人。" width="1200" height="900" loading="lazy" onerror="this.remove()" style="width:100%;height:auto;aspect-ratio:4/3;object-fit:cover"><div style="padding:14px 16px 16px"><div class="l" style="font-size:12.5px;font-weight:700">Dream pack</div><div class="s" style="font-size:12px;color:var(--ink-3);margin-top:4px">如果我揀咗另一份工？</div></div></div>
-      <div class="zh-tile" style="padding:0;overflow:hidden"><img src="assets/a2-hk-street.png" alt="示例輸出：同一個香港街角 2026 年同 2126 年。" width="1200" height="900" loading="lazy" onerror="this.remove()" style="width:100%;height:auto;aspect-ratio:4/3;object-fit:cover"><div style="padding:14px 16px 16px"><div class="l" style="font-size:12.5px;font-weight:700">City Memory pack</div><div class="s" style="font-size:12px;color:var(--ink-3);margin-top:4px">如果呢度從來冇變過？</div></div></div>
-      <div class="zh-tile" style="padding:0;overflow:hidden"><img src="assets/a3-parallel-wedding.png" alt="示例輸出：同一對朋友喺咖啡室，同另一個宇宙的婚禮。" width="1200" height="900" loading="lazy" onerror="this.remove()" style="width:100%;height:auto;aspect-ratio:4/3;object-fit:cover"><div style="padding:14px 16px 16px"><div class="l" style="font-size:12.5px;font-weight:700">Time pack</div><div class="s" style="font-size:12px;color:var(--ink-3);margin-top:4px">如果我哋住喺另一個宇宙？</div></div></div>
-      <div class="zh-tile" style="padding:0;overflow:hidden"><img src="assets/a4-reunion.png" alt="示例輸出：同一個家庭 1998 年同 2026 年，喺同一個單位。" width="1200" height="900" loading="lazy" onerror="this.remove()" style="width:100%;height:auto;aspect-ratio:4/3;object-fit:cover"><div style="padding:14px 16px 16px"><div class="l" style="font-size:12.5px;font-weight:700">Reunion pack</div><div class="s" style="font-size:12px;color:var(--ink-3);margin-top:4px">如果我哋細個就認識？</div></div></div>
+      <div class="zh-tile" style="padding:0;overflow:hidden"><img src="assets/a1-graduation.jpg" alt="示例輸出：同一位女仔 2026 年畢業，與十年後喺片場做導演嘅同一個人。" width="1200" height="900" loading="lazy" onerror="this.remove()" style="width:100%;height:auto;aspect-ratio:4/3;object-fit:cover"><div style="padding:14px 16px 16px"><div class="l" style="font-size:12.5px;font-weight:700">Dream pack</div><div class="s" style="font-size:12px;color:var(--ink-3);margin-top:4px">如果我揀咗另一份工？</div></div></div>
+      <div class="zh-tile" style="padding:0;overflow:hidden"><img src="assets/a2-hk-street.jpg" alt="示例輸出：同一個香港街角 2026 年同 2126 年。" width="1200" height="900" loading="lazy" onerror="this.remove()" style="width:100%;height:auto;aspect-ratio:4/3;object-fit:cover"><div style="padding:14px 16px 16px"><div class="l" style="font-size:12.5px;font-weight:700">City Memory pack</div><div class="s" style="font-size:12px;color:var(--ink-3);margin-top:4px">如果呢度從來冇變過？</div></div></div>
+      <div class="zh-tile" style="padding:0;overflow:hidden"><img src="assets/a3-parallel-wedding.jpg" alt="示例輸出：同一對朋友喺咖啡室，同另一個宇宙的婚禮。" width="1200" height="900" loading="lazy" onerror="this.remove()" style="width:100%;height:auto;aspect-ratio:4/3;object-fit:cover"><div style="padding:14px 16px 16px"><div class="l" style="font-size:12.5px;font-weight:700">Time pack</div><div class="s" style="font-size:12px;color:var(--ink-3);margin-top:4px">如果我哋住喺另一個宇宙？</div></div></div>
+      <div class="zh-tile" style="padding:0;overflow:hidden"><img src="assets/a4-reunion.jpg" alt="示例輸出：同一個家庭 1998 年同 2026 年，喺同一個單位。" width="1200" height="900" loading="lazy" onerror="this.remove()" style="width:100%;height:auto;aspect-ratio:4/3;object-fit:cover"><div style="padding:14px 16px 16px"><div class="l" style="font-size:12.5px;font-weight:700">Reunion pack</div><div class="s" style="font-size:12px;color:var(--ink-3);margin-top:4px">如果我哋細個就認識？</div></div></div>
     </div>
     <div class="zh-call zh-call--warm" style="margin-top:26px">
       <p><b>我哋劃嘅界線 —— 而家寫喺第一頁，唔係喺細則入面。</b>我哋唔生成「真相」：現實嗰半永遠先印、永远係主角；每張 possibility 印嘅邊位永久印住 POSSIBILITY；唔生成任何未經該次 press、該人 opt-in 嘅 likeness；唔用用戶相片訓練；任何 Parallel 印都唔可以當證據。<b>Fujifilm 個品牌建基於「相係真」，所以呢個係產品條件，唔係免責條款。</b></p>
@@ -1613,6 +1635,11 @@ html.motion .blink .qa li{opacity:0;transform:translateY(8px)}
     <p class="eyebrow">05 — 客戶</p>
     <h2>冇人會因為一個網頁買一對「現實同可能」。佢哋要攞過先會買。</h2>
     <p class="zh-lede">一個新行為需要嘅係一間房，唔係一個 banner。我哋嘅獲客計劃係四層，而第一層係一個地方，唔係一個 campaign。</p>
+    <figure class="fig">
+      <img src="assets/b1-wall.jpg" alt="香港一間展廳嘅白牆，密密麻麻貼住 instax 印相，上面用手寫標題「Reality」「Possibility」「People」「Hong Kong」，前面有觀眾在睇。" width="1500" height="1000" loading="lazy">
+      <figcaption><b>香港嘅 residency。</b>牆上每一張，都係某個人嘅現實，隔住某個人嘅可能。呢面牆就係整個 campaign、整篇新聞稿，同埋整份證據。</figcaption>
+    </figure>
+
     <div class="zh-two" style="margin-top:24px">
       <div class="zh-card">
         <h3>第一層：The Life You Didn't Live</h3>

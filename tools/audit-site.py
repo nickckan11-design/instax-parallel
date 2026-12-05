@@ -137,8 +137,15 @@ for needle, why in pairs:
         if n == 0: add("WARN", "content", "expected figure \"%s\" not found (%s)" % (needle, why))
 
 # ---------- required assets ----------
-for m in ["a1-graduation.png", "a2-hk-street.png", "a3-parallel-wedding.png", "a4-reunion.png"]:
+for m in ["a1-graduation.jpg", "a2-hk-street.jpg", "a3-parallel-wedding.jpg",
+          "a4-reunion.jpg", "b1-wall.jpg", "b3-stack.jpg"]:
     if m not in h: add("BUG", "assets", "image slot missing: %s" % m)
+for m in ["a1-graduation.jpg", "a2-hk-street.jpg", "a3-parallel-wedding.jpg",
+          "a4-reunion.jpg", "b1-wall.jpg", "b3-stack.jpg"]:
+    if not os.path.exists(os.path.join(os.path.dirname(P), "assets", m)):
+        add("BUG", "assets", "image file missing on disk: %s" % m)
+    if 'alt=""' in h and 'src="assets/%s"' % m in h:
+        add("WARN", "a11y", "content image with empty alt: %s" % m)
 
 # ---------- print / motion / a11y affordances ----------
 if "@media print" not in h: add("WARN", "print", "no print stylesheet")
