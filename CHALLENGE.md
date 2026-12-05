@@ -110,6 +110,7 @@ GENESIS（主辦）、CityUHK、FUJIFILM、FOTOMAX
 | 後備網址（Netlify Drop，未 claim） | `https://subtle-muffin-d42cf7.netlify.app`（臨時密碼 `My-Drop-Site`，會過期） |
 | 本機離線備份 | `site/index.html`（單檔、零 CDN、離線可開）＋ `bash serve.sh` |
 | 部署腳本 | `tools/deploy-vercel.py`（Vercel REST API，唔使 node/npm；token 只喺 session 用，唔入 git） |
+| 原始碼 | **https://github.com/nickckan11-design/instax-parallel**（public；Vercel project 已用 git link 落 `main`，每次 push 自動 deploy） |
 | 提交渠道 | **https://comp.hackbiz.tech/submit** |
 
 ## 提交前自查
