@@ -4,7 +4,7 @@
 |---|---|
 | Team number | 11 |
 | Team name | **Parallel**（或 Two Realities） |
-| Student names | Nick Kan, Linda Huang |
+| Student names | Nick Kan, Linda Huang, Leo Kei |
 | Project title | **instax Parallel** |
 | Website link | https://instax-parallel.vercel.app/ |
 | Project description | 見下面 A 版（143 words） |
