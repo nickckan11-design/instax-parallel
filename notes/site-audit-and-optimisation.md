@@ -175,3 +175,24 @@ VERCEL_TOKEN=… python3 tools/deploy-vercel.py instax-parallel
 - `prefers-reduced-motion: reduce`：所有 reveal 關閉、0 個隱藏元素、hero 可見
 - 鍵盤：`focus-visible` 2px 描邊正常
 - Console：0 錯誤、0 警告
+
+### 7.5 第四輪：三十秒摘要改成 sticky scrollytelling
+
+**做法**：`#seconds` 由一個普通深色帶改成 250vh 嘅高區段，入面嘅面板 `position:sticky` 固定喺畫面上。滾動經過嗰段時，一條進度線由 0 填到 1，同時十個項目（六個數字 + 四條答案）逐個「點亮」—— 數字係由 0 count up 到目標值，答案係由 16% 透明度淡入。點亮次序 0–9 寫喺 `data-step` 入面。
+
+**自動降級（重要）**
+| 情況 | 行為 |
+|---|---|
+| 面板內容高過 `100vh − 120px`（手機、中文版、部分平板） | 加 `.scrolly--static`：取消 sticky，變成普通段落，十個項目一次過顯示 |
+| `prefers-reduced-motion: reduce` | 同上，直接靜態顯示 |
+| 視窗改大細 | 即時重算 fit，必要時喺 sticky / static 之間切換 |
+
+**呢一輪捉到嘅 bug**
+
+1. **sticky 完全失效，畫面變全黑** —— `.band{overflow:hidden}` 係 sticky 嘅祖先，`overflow` 唔等於 `visible` 會令 `position:sticky` 失效（元素只會喺嗰個容器內「黏」，而嗰個容器唔會捲動）。修：`.scrolly{overflow:visible}`。
+2. **`data-step` 掛咗去錯嘅地方** —— hero 嘅 stat strip 同三十秒帶嘅六個數字卡係同一段 markup，機械式取代令四個 `data-step` 掛咗落 hero（而且重複咗 step 2、漏咗 step 4）。修：改為逐行精準重編號，並清走 hero 嘅殘留屬性。
+3. **中文版面板內容被裁切** —— 中文 Q&A 較長，行尾貼死內容邊界。修：欄位比例由 1.06/0.94 改成 0.9/1.1，`li` 加 `padding-right:8px`、行高 1.6。
+4. **光暈 pseudo-element 令整頁橫向溢出 86px** —— `inset:-10vh -6vw` 嘅負水平 inset 撐闊咗文件。修：改成 `inset:-14vh 0`，並移除令文字被裁的 `overflow:hidden`。
+5. **手機版靜態降級仍然佔住 300vh 空位** —— media query 寫喺 `.scrolly--static` 之後，把 `height:auto` 蓋返。修：改成 `.scrolly:not(.scrolly--static){height:300vh}`。
+
+**覆核**：桌面（1440）sticky 模式、十個項目按 0→10 逐個點亮、進度線同步；中文版同樣；375 / 320px 自動靜態降級；七個闓度橫向溢出全部 0；Console 0 錯誤。

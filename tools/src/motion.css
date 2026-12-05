@@ -535,6 +535,49 @@ body.menu-open .drawer{opacity:1;visibility:visible;transform:none}
 .cmp::after{content:"";position:absolute;inset:0;border-radius:16px;pointer-events:none;z-index:6;
   box-shadow:inset 0 0 0 1px rgba(247,245,240,.14),0 0 60px -24px rgba(14,107,69,.55)}
 
+
+/* ===================================================================
+   14. the thirty seconds, told by scrolling
+   =================================================================== */
+.scrolly{position:relative;height:250vh;padding:0;border-top:0;overflow:visible}
+.scrolly::before{display:none}
+.scrolly__track{position:relative;height:100%}
+.scrolly__sticky{position:sticky;top:80px;height:calc(100vh - 96px);display:flex;align-items:center;
+  isolation:isolate}
+.scrolly__panel{width:100%;position:relative;z-index:1}
+.scrolly .band h2{font-size:clamp(24px,2.9vw,36px);margin-bottom:6px}
+.scrolly .sub{margin-top:8px;font-size:14px}
+.scrolly .band__grid{margin-top:16px;gap:clamp(20px,3vw,44px);
+  grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.scrolly .bt{grid-template-columns:repeat(3,1fr);gap:10px}
+.scrolly .bt>div{padding:13px 13px 14px}
+.scrolly .bt .v{font-size:clamp(19px,2.1vw,26px)}
+.scrolly .bt .l{font-size:11px;margin-top:5px}
+.scrolly .qa li{padding:9px 8px 9px 34px;font-size:13px;line-height:1.6}
+.scrolly .qa li:before{width:21px;height:21px;top:9px;font-size:11px}
+.scrolly__sticky::before{content:"";position:absolute;inset:-14vh 0;z-index:0;pointer-events:none;
+  max-width:100%;
+  background:radial-gradient(66% 84% at 78% 4%,rgba(14,107,69,.34),transparent 62%),
+             radial-gradient(52% 62% at 6% 100%,rgba(127,195,155,.15),transparent 66%)}
+.scrolly__rail{height:2px;border-radius:2px;background:rgba(247,245,240,.13);margin:20px 0 26px;overflow:hidden}
+.scrolly__rail i{display:block;height:100%;transform:scaleX(0);transform-origin:0 50%;
+  background:linear-gradient(90deg,#8FD1AE,#C9E6D6)}
+/* the numbers and the answers stay dim until the scroll reaches them */
+.scrolly .bt>div{opacity:.22;filter:saturate(.25) brightness(.9);transform:translateY(6px) scale(.985);
+  transition:opacity .55s var(--ease),filter .55s var(--ease),transform .55s var(--ease)}
+.scrolly .bt>div.on{opacity:1;filter:none;transform:none}
+.scrolly .bt>div.on .v{text-shadow:0 0 26px rgba(127,195,155,.35)}
+.scrolly .qa li{opacity:.16;transform:translateX(16px);
+  transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.scrolly .qa li.on{opacity:1;transform:none}
+/* fallback: not enough room, or the visitor asked for less motion */
+.scrolly--static{height:auto;padding:clamp(56px,6.4vw,96px) 0}
+.scrolly--static .scrolly__track{height:auto}
+.scrolly--static .scrolly__sticky{position:static;height:auto;display:block;padding:0}
+.scrolly--static .scrolly__rail{display:none}
+.scrolly--static .bt>div,.scrolly--static .qa li{opacity:1;filter:none;transform:none}
+@media (max-width:900px){.scrolly:not(.scrolly--static){height:300vh}}
+
 /* ===================================================================
    13. print
    =================================================================== */

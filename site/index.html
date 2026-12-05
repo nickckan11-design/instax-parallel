@@ -551,6 +551,49 @@ body.menu-open .drawer{opacity:1;visibility:visible;transform:none}
 .cmp::after{content:"";position:absolute;inset:0;border-radius:16px;pointer-events:none;z-index:6;
   box-shadow:inset 0 0 0 1px rgba(247,245,240,.14),0 0 60px -24px rgba(14,107,69,.55)}
 
+
+/* ===================================================================
+   14. the thirty seconds, told by scrolling
+   =================================================================== */
+.scrolly{position:relative;height:250vh;padding:0;border-top:0;overflow:visible}
+.scrolly::before{display:none}
+.scrolly__track{position:relative;height:100%}
+.scrolly__sticky{position:sticky;top:80px;height:calc(100vh - 96px);display:flex;align-items:center;
+  isolation:isolate}
+.scrolly__panel{width:100%;position:relative;z-index:1}
+.scrolly .band h2{font-size:clamp(24px,2.9vw,36px);margin-bottom:6px}
+.scrolly .sub{margin-top:8px;font-size:14px}
+.scrolly .band__grid{margin-top:16px;gap:clamp(20px,3vw,44px);
+  grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.scrolly .bt{grid-template-columns:repeat(3,1fr);gap:10px}
+.scrolly .bt>div{padding:13px 13px 14px}
+.scrolly .bt .v{font-size:clamp(19px,2.1vw,26px)}
+.scrolly .bt .l{font-size:11px;margin-top:5px}
+.scrolly .qa li{padding:9px 8px 9px 34px;font-size:13px;line-height:1.6}
+.scrolly .qa li:before{width:21px;height:21px;top:9px;font-size:11px}
+.scrolly__sticky::before{content:"";position:absolute;inset:-14vh 0;z-index:0;pointer-events:none;
+  max-width:100%;
+  background:radial-gradient(66% 84% at 78% 4%,rgba(14,107,69,.34),transparent 62%),
+             radial-gradient(52% 62% at 6% 100%,rgba(127,195,155,.15),transparent 66%)}
+.scrolly__rail{height:2px;border-radius:2px;background:rgba(247,245,240,.13);margin:20px 0 26px;overflow:hidden}
+.scrolly__rail i{display:block;height:100%;transform:scaleX(0);transform-origin:0 50%;
+  background:linear-gradient(90deg,#8FD1AE,#C9E6D6)}
+/* the numbers and the answers stay dim until the scroll reaches them */
+.scrolly .bt>div{opacity:.22;filter:saturate(.25) brightness(.9);transform:translateY(6px) scale(.985);
+  transition:opacity .55s var(--ease),filter .55s var(--ease),transform .55s var(--ease)}
+.scrolly .bt>div.on{opacity:1;filter:none;transform:none}
+.scrolly .bt>div.on .v{text-shadow:0 0 26px rgba(127,195,155,.35)}
+.scrolly .qa li{opacity:.16;transform:translateX(16px);
+  transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.scrolly .qa li.on{opacity:1;transform:none}
+/* fallback: not enough room, or the visitor asked for less motion */
+.scrolly--static{height:auto;padding:clamp(56px,6.4vw,96px) 0}
+.scrolly--static .scrolly__track{height:auto}
+.scrolly--static .scrolly__sticky{position:static;height:auto;display:block;padding:0}
+.scrolly--static .scrolly__rail{display:none}
+.scrolly--static .bt>div,.scrolly--static .qa li{opacity:1;filter:none;transform:none}
+@media (max-width:900px){.scrolly:not(.scrolly--static){height:300vh}}
+
 /* ===================================================================
    13. print
    =================================================================== */
@@ -663,27 +706,32 @@ body.menu-open .drawer{opacity:1;visibility:visible;transform:none}
 </section>
 
 <!-- ============================== 30 SECONDS ============================== -->
-<section class="band" id="seconds">
-  <div class="wrap">
+<section class="band scrolly" id="seconds">
+  <div class="scrolly__track">
+  <div class="wrap scrolly__sticky">
+   <div class="scrolly__panel">
     <p class="eyebrow rev" style="color:var(--accent-2)" data-zh="00 · 摘要">00 — Summary</p>
     <h2 class="rev" data-d="1" data-zh="三十秒摘要" data-wsplit>The proposal in thirty seconds</h2>
     <p class="sub rev" data-d="1" data-zh="如果只讀一節，讀這節。下面的每個數字、每條答案都有出處。">If you read one section, read this one. Every number and every answer below has a source.</p>
+    <div class="scrolly__rail" aria-hidden="true"><i></i></div>
     <div class="band__grid">
       <div class="bt rev" data-d="1">
-        <div><div class="v" data-count="46" data-prefix="HK$" data-suffix="M" data-count-final="HK$46M">HK$46M</div><div class="l" data-zh="24 個月的投資額">the ask, over 24 months</div></div>
-        <div><div class="v" data-count="626" data-prefix="HK$" data-suffix="M" data-count-final="HK$626M">HK$626M</div><div class="l" data-zh="三年累計收入">three-year cumulative revenue</div></div>
-        <div><div class="v" data-count="303" data-prefix="HK$" data-suffix="M" data-count-final="HK$303M">HK$303M</div><div class="l" data-zh="三年累計毛利">three-year cumulative gross profit</div></div>
-        <div><div class="v" data-count="16" data-prefix="Month " data-suffix="" data-count-final="Month 16">Month 16</div><div class="l" data-zh="現金打和">cash break-even</div></div>
-        <div><div class="v" data-count="548" data-prefix="" data-suffix="k" data-count-final="548k">548k</div><div class="l" data-zh="第三年 Parallel 相紙買家">Parallel pack buyers by Year 3</div></div>
-        <div><div class="v" data-count="13" data-prefix="+" data-suffix="%" data-count-final="+13%">+13%</div><div class="l" data-zh="每單位相紙收入提升；每位買家多印出 50–100% 相紙">revenue per unit of film, and 50–100% more film per buyer</div></div>
+        <div data-step="0"><div class="v" data-count="46" data-prefix="HK$" data-suffix="M" data-count-final="HK$46M">HK$46M</div><div class="l" data-zh="24 個月的投資額">the ask, over 24 months</div></div>
+        <div data-step="1"><div class="v" data-count="626" data-prefix="HK$" data-suffix="M" data-count-final="HK$626M">HK$626M</div><div class="l" data-zh="三年累計收入">three-year cumulative revenue</div></div>
+        <div data-step="2"><div class="v" data-count="303" data-prefix="HK$" data-suffix="M" data-count-final="HK$303M">HK$303M</div><div class="l" data-zh="三年累計毛利">three-year cumulative gross profit</div></div>
+        <div data-step="3"><div class="v" data-count="16" data-prefix="Month " data-suffix="" data-count-final="Month 16">Month 16</div><div class="l" data-zh="現金打和">cash break-even</div></div>
+        <div data-step="4"><div class="v" data-count="548" data-prefix="" data-suffix="k" data-count-final="548k">548k</div><div class="l" data-zh="第三年 Parallel 相紙買家">Parallel pack buyers by Year 3</div></div>
+        <div data-step="5"><div class="v" data-count="13" data-prefix="+" data-suffix="%" data-count-final="+13%">+13%</div><div class="l" data-zh="每單位相紙收入提升；每位買家多印出 50–100% 相紙">revenue per unit of film, and 50–100% more film per buyer</div></div>
       </div>
       <ul class="qa rev" data-d="2">
-        <li><b data-zh="這是什麼？">What is it?</b> <span data-zh="一部新的 instax 相機和一盒新的相紙。一次快門印出兩張真正的 instax 照片：你拍下的那一張，和你差一點就會拍下的那一張。">A new instax camera and film pack. One press prints two real instax prints: the one you took, and the one you almost took.</span></li>
-        <li><b data-zh="有何不同？">How is it different?</b> <span data-zh="世上沒有任何相機能在一次快門中印出兩張實體照片。相紙與藥水不變，改變的是你多印一張，再加一張 Keep-card，把兩張照片收在一起。">No camera on earth prints two physical photographs from one press. The sheet and the chemistry do not change; you get a second print and a Keep-card that holds the pair as one object.</span></li>
-        <li><b data-zh="如何賺錢？">How does it make money?</b> <span data-zh="一款溢價 13% 的新相紙 SKU，讓每位買家多印出一倍的相；一條 94% 毛利的訂閱；以及一個新的相機級別。">A premium film SKU at a 13% price premium that doubles the film each customer burns, a 94%-margin subscription, and a new camera tier.</span></li>
-        <li><b data-zh="還有誰做得到？">Who else does this?</b> <span data-zh="第三年 548,000 位 pack 買家、210,800 位訂閱者。競爭對手包括 Polaroid Mod（模擬、排斥 AI）、手機 AI 生圖（只停留在屏幕），以及 instax 自家的 UP! 與 Biz（工具，而非產品）。">548,000 pack buyers and 210,800 subscribers by Year 3. The rivals are Polaroid Mod (analog, anti-AI), phone AI generators (screen only), and instax's own UP! and Biz (tools, not products).</span></li>
+        <li data-step="6"><b data-zh="這是什麼？">What is it?</b> <span data-zh="一部新的 instax 相機和一盒新的相紙。一次快門印出兩張真正的 instax 照片：你拍下的那一張，和你差一點就會拍下的那一張。">A new instax camera and film pack. One press prints two real instax prints: the one you took, and the one you almost took.</span></li>
+        <li data-step="7"><b data-zh="有何不同？">How is it different?</b> <span data-zh="世上沒有任何相機能在一次快門中印出兩張實體照片。相紙與藥水不變，改變的是你多印一張，再加一張 Keep-card，把兩張照片收在一起。">No camera on earth prints two physical photographs from one press. The sheet and the chemistry do not change; you get a second print and a Keep-card that holds the pair as one object.</span></li>
+        <li data-step="8"><b data-zh="如何賺錢？">How does it make money?</b> <span data-zh="一款溢價 13% 的新相紙 SKU，讓每位買家多印出一倍的相；一條 94% 毛利的訂閱；以及一個新的相機級別。">A premium film SKU at a 13% price premium that doubles the film each customer burns, a 94%-margin subscription, and a new camera tier.</span></li>
+        <li data-step="9"><b data-zh="還有誰做得到？">Who else does this?</b> <span data-zh="第三年 548,000 位 pack 買家、210,800 位訂閱者。競爭對手包括 Polaroid Mod（模擬、排斥 AI）、手機 AI 生圖（只停留在屏幕），以及 instax 自家的 UP! 與 Biz（工具，而非產品）。">548,000 pack buyers and 210,800 subscribers by Year 3. The rivals are Polaroid Mod (analog, anti-AI), phone AI generators (screen only), and instax's own UP! and Biz (tools, not products).</span></li>
       </ul>
     </div>
+   </div>
+  </div>
   </div>
 </section>
 
@@ -1479,7 +1527,8 @@ window.__PAIRS__ = {
     };
     requestAnimationFrame(step);
   }
-  var counters = document.querySelectorAll('[data-count]');
+  var counters = [].slice.call(document.querySelectorAll('[data-count]'))
+    .filter(function (n) { return !n.closest('.scrolly'); });
   if ('IntersectionObserver' in window) {
     var cio = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
@@ -1491,6 +1540,67 @@ window.__PAIRS__ = {
     for (var c = 0; c < counters.length; c++) cio.observe(counters[c]);
   } else {
     for (var c2 = 0; c2 < counters.length; c2++) counters[c2].textContent = counters[c2].getAttribute('data-count-final') || counters[c2].textContent;
+  }
+
+  /* ------------------------------------------------------------------
+     8. THE THIRTY SECONDS, TOLD BY SCROLLING
+     A sticky summary: each number and each answer lights up as the
+     section scrolls past, and every number counts up on its way in.
+     If the panel does not fit the viewport, or the visitor asked for
+     less motion, it falls back to a plain static block.
+     ------------------------------------------------------------------ */
+  var scrolly = document.querySelector('.scrolly');
+  if (scrolly) {
+    var sticky = scrolly.querySelector('.scrolly__sticky');
+    var steps = [].slice.call(scrolly.querySelectorAll('[data-step]'))
+      .sort(function (a, b) {
+        return parseInt(a.getAttribute('data-step'), 10) - parseInt(b.getAttribute('data-step'), 10);
+      });
+    var rail = scrolly.querySelector('.scrolly__rail i');
+    var scrollyReady = false;
+
+    function activate(step) {
+      if (step.classList.contains('on')) return;
+      step.classList.add('on');
+      var n = step.querySelector('[data-count]');
+      if (n) countUp(n);
+    }
+    function activateAll() {
+      for (var i = 0; i < steps.length; i++) activate(steps[i]);
+    }
+    function scrollyProgress() {
+      var rect = scrolly.getBoundingClientRect();
+      var span = scrolly.offsetHeight - window.innerHeight;
+      if (span <= 0) return 1;
+      return Math.min(1, Math.max(0, -rect.top / span));
+    }
+    function paint() {
+      if (!scrollyReady) return;
+      var p = scrollyProgress();
+      if (rail) rail.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+      for (var i = 0; i < steps.length; i++) {
+        if (p >= i / steps.length) activate(steps[i]);
+      }
+    }
+    function scrollyFit() {
+      /* does the sticky panel fit on screen? if not, do not make it sticky */
+      var panel = scrolly.querySelector('.scrolly__panel');
+      var need = panel ? panel.scrollHeight : sticky.scrollHeight;
+      var fits = need <= window.innerHeight - 120;
+      if (fits && !reduce) {
+        scrolly.classList.remove('scrolly--static');
+        scrollyReady = true;
+        paint();
+      } else {
+        scrolly.classList.add('scrolly--static');
+        scrollyReady = false;
+        activateAll();
+      }
+    }
+    window.addEventListener('scroll', paint, { passive: true });
+    window.addEventListener('resize', scrollyFit);
+    scrollyFit();
+    window.__scrollyPaint = paint;
   }
 
   /* ------------------------------------------------------------------

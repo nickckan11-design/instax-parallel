@@ -267,7 +267,8 @@
     };
     requestAnimationFrame(step);
   }
-  var counters = document.querySelectorAll('[data-count]');
+  var counters = [].slice.call(document.querySelectorAll('[data-count]'))
+    .filter(function (n) { return !n.closest('.scrolly'); });
   if ('IntersectionObserver' in window) {
     var cio = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
@@ -279,6 +280,67 @@
     for (var c = 0; c < counters.length; c++) cio.observe(counters[c]);
   } else {
     for (var c2 = 0; c2 < counters.length; c2++) counters[c2].textContent = counters[c2].getAttribute('data-count-final') || counters[c2].textContent;
+  }
+
+  /* ------------------------------------------------------------------
+     8. THE THIRTY SECONDS, TOLD BY SCROLLING
+     A sticky summary: each number and each answer lights up as the
+     section scrolls past, and every number counts up on its way in.
+     If the panel does not fit the viewport, or the visitor asked for
+     less motion, it falls back to a plain static block.
+     ------------------------------------------------------------------ */
+  var scrolly = document.querySelector('.scrolly');
+  if (scrolly) {
+    var sticky = scrolly.querySelector('.scrolly__sticky');
+    var steps = [].slice.call(scrolly.querySelectorAll('[data-step]'))
+      .sort(function (a, b) {
+        return parseInt(a.getAttribute('data-step'), 10) - parseInt(b.getAttribute('data-step'), 10);
+      });
+    var rail = scrolly.querySelector('.scrolly__rail i');
+    var scrollyReady = false;
+
+    function activate(step) {
+      if (step.classList.contains('on')) return;
+      step.classList.add('on');
+      var n = step.querySelector('[data-count]');
+      if (n) countUp(n);
+    }
+    function activateAll() {
+      for (var i = 0; i < steps.length; i++) activate(steps[i]);
+    }
+    function scrollyProgress() {
+      var rect = scrolly.getBoundingClientRect();
+      var span = scrolly.offsetHeight - window.innerHeight;
+      if (span <= 0) return 1;
+      return Math.min(1, Math.max(0, -rect.top / span));
+    }
+    function paint() {
+      if (!scrollyReady) return;
+      var p = scrollyProgress();
+      if (rail) rail.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+      for (var i = 0; i < steps.length; i++) {
+        if (p >= i / steps.length) activate(steps[i]);
+      }
+    }
+    function scrollyFit() {
+      /* does the sticky panel fit on screen? if not, do not make it sticky */
+      var panel = scrolly.querySelector('.scrolly__panel');
+      var need = panel ? panel.scrollHeight : sticky.scrollHeight;
+      var fits = need <= window.innerHeight - 120;
+      if (fits && !reduce) {
+        scrolly.classList.remove('scrolly--static');
+        scrollyReady = true;
+        paint();
+      } else {
+        scrolly.classList.add('scrolly--static');
+        scrollyReady = false;
+        activateAll();
+      }
+    }
+    window.addEventListener('scroll', paint, { passive: true });
+    window.addEventListener('resize', scrollyFit);
+    scrollyFit();
+    window.__scrollyPaint = paint;
   }
 
   /* ------------------------------------------------------------------
