@@ -1,0 +1,167 @@
+Build a single-page marketing website: a business plan I present to the CEO of Fujifilm about a new instax product line called instax Parallel. Audience: the Fujifilm CEO and the Consumer Imaging product team. Tone: confident, premium, emotional but business-first. English throughout. Visual style: clean modern product-launch, near-white background #F6F4EF, near-black text #15120E, deep green accent #0E6B45, warm red accent #C0402A, hairline rules #DED9CE, generous whitespace, serif display headings (Georgia or Times) with system sans body. No external fonts, no CDN, no hotlinked images. It must look like a real corporate pitch deck in website form and work at 390px wide.
+
+Use exactly these eight sections in this order: HERO, THE PROBLEM, THE OPPORTUNITY, THE PRODUCT, THE BUSINESS CASE, THE MARKET, RISKS AND MITIGATION, ASK / CLOSE. Add a slim sticky top nav with the section names, and a footer with the product name, a team line and a contact line.
+
+Use the copy and the numbers below verbatim. Do not invent, round differently, or add any figure that is not given here. Where I write [Assumption], keep the word "Assumption" visible next to that number.
+
+THE SIGNATURE INTERACTIVE MOMENT - build this, it is the point of the page
+In the PRODUCT section, build an interactive "Reality vs Possibility" comparison: a single instax mini print frame (the classic instax shape with the white border and wider bottom margin) split into two stacked landscape halves, TOP labelled REALITY and BOTTOM labelled POSSIBILITY, and a draggable vertical divider that wipes between two versions of the image. Use pure CSS and vanilla JavaScript, no library. It must work with mouse drag and with touch. Put it near the top of the PRODUCT section, above the explanation, and make it obviously interactive. The two images can be abstract CSS gradients in green and red so no photographs are needed, but the instax frame shape, the white border and the REALITY / POSSIBILITY labels must read clearly. Default the divider to the middle. Add a one-line caption under it: "One moment. Two realities. The reality is the one you keep; the possibility is the one you did not."
+
+1. HERO
+H1: One moment. Two realities.
+Subheading: instax Parallel is a new instax camera and a new film pack that print the photograph you took - and the photograph that almost happened. Both on real instax film. Both in ninety seconds.
+Proof line: instax sales reached 200 billion yen in FY2025, a fifth record year in a row, and Consumer Imaging grew +22.5% in Q2 FY2026. The trend to see your own future is already viral on screens. Fujifilm is the only company that can put it in your hand.
+Two buttons: "See the product" and "See the business case", primary and secondary styling.
+Hero visual: draw it in inline SVG and CSS, never an image file - an instax mini print with the white border and wider bottom margin, split into a top half and a bottom half, the top half green-toned and the bottom half red-toned, with the words REALITY and POSSIBILITY set small in the border area.
+Also show three small "What If?" prompt chips near the hero: "What if this had happened in 2050?", "What if we had met as children?", "What if I had taken the other job?".
+
+2. THE PROBLEM
+H2: A phone can show you a million versions of your life. None of them is a photograph.
+Lede: The most viral thing in consumer imaging right now is asking a phone what your life could have looked like. It is shared, it is discussed, it is saved - and it stays on a screen. The physical half of that moment does not exist, and instax is the only brand on earth that can print it.
+Body: The behaviour is already there. People are generating Polaroid-style images and time-travel images of themselves on their phones. Digital Camera World put the commercial problem plainly in September 2025: an AI-generated image on a screen cannot replicate that physical print to hold in your hands. And Polaroid answered the same trend by retreating from it - its new Polaroid Mod, launched in October 2026, was reviewed by TechRadar as a creative analog wonderland a thousand times more fun than AI.
+Second paragraph: Meanwhile Fujifilm's own answer has been utility, not product. instax UP! scans prints and organises them. instax Biz builds event templates with AI. instax AiR Studio adds AR scenes. All of it makes the existing photograph easier to share. None of it gives the customer a reason to print more, and every print it produces is a record of something that already happened.
+Callout box: The structural gap. instax is now 64% of all Fujifilm Imaging revenue and Consumer Imaging grew +22.5% last quarter - and every revenue point in the brand is still a one-time camera sale plus consumables. There is no service, no subscription and no recurring relationship. Meanwhile the AI image trend has given Fujifilm the first genuinely new consumer behaviour in a decade: people are asking what their life could have been. instax Parallel is how Fujifilm captures that behaviour in the one medium the world cannot copy.
+
+3. THE OPPORTUNITY
+H2: The demand is already viral. It just has nowhere to go.
+Lede: We are not inventing a behaviour. We are taking an existing, viral, emotional behaviour and putting it in the one medium that cannot be screenshotted, reposted or deleted.
+Four large stat tiles:
+- 200 billion yen | instax sales, FY2025 | A fifth consecutive record year. FY2023 was 150 billion yen.
+- +22.5% | Consumer Imaging revenue, Q2 FY2026 | 85.3bn to 104.5bn yen.
+- 64% | instax share of Imaging revenue | Up from 58%. X and GFX fell 5.1% to 57.7bn yen.
+- 100+ | countries where instax sells | Cumulative units sold have passed 100 million.
+Three cards:
+- The trend is already here. AI image generators made "time travel images of your younger self" and Polaroid-style prints viral through 2025 and 2026. The behaviour is emotional, shareable and free. It is also currently trapped on a screen.
+- The medium is the moat. Digital Camera World, September 2025: an AI-generated image on a screen cannot replicate that physical print to hold in your hands. A physical print cannot be screenshotted, reposted, or deleted.
+- The channel is already built. instax UP! has shipped in more than 100 countries since March 2023 and already scans prints with AI. instax Biz already runs event experiences in more than 100 countries. Parallel is a mode and a film pack inside both, not a new app.
+
+4. THE PRODUCT - instax Parallel
+H2: A camera that prints the moment you lived, and the moment you almost lived.
+Lede: Press the shutter once and instax Parallel prints two real instax mini photographs on real instax film: the REALITY, which is what your camera saw, and the POSSIBILITY, which is the parallel you chose from three. Ninety seconds. Two prints. One of them is a life you did not live.
+Then the interactive Reality versus Possibility comparison described above.
+Four-step flow with numbered circles:
+1 Capture - The camera takes the shot as normal. It stores your What-If library choices on the device, and never sends a photograph anywhere until you press Print.
+2 Ask - Pick one question from the What-If library: What if this had happened in 2050? What if we had met as children? What if I had taken the other job? What if this place had never changed? What if we lived in another universe?
+3 Generate - The system produces three possibilities, drawn from the pack you chose. You choose one. The three-candidate limit is deliberate: it caps the compute, it makes the choice yours, and it is what makes the print a keepsake rather than a filter.
+4 Print - Two instax mini prints come out together: the reality on one sheet, the possibility on the second, marked POSSIBILITY in the border so it can never be mistaken for a photograph that happened.
+Then a sub-heading "The What-If library, in two families" with a two-column table:
+PLACE packs - City Memory, Time - Re-imagine the place, not the person. No likeness is needed, so no consent is needed and nothing of yours leaves the device except the frame itself. Ships first. Lowest technical risk, highest shareability.
+LIFE packs - Dream, Reunion - Put the people in the picture into the parallel: yourself in 2050, people from two different decades in the same photograph. Needs likeness, so it needs explicit per-shot and per-person consent. Ships second.
+Then a sub-heading "Film Simulation packs - the tier only Fujifilm can make" with a table: Pack | What it does
+- Classic Chrome Pack | The possibility rendered in Fujifilm's nostalgic colour science
+- Acros Pack | A monochrome parallel, and the first black-and-white instax film in years
+- Velvia Pack | The saturated parallel
+- Nova / Superia Pack | The neutral parallel
+Then this line under it: We do not need a licensing deal to make this tier. Film simulation is Fujifilm's own most-loved property, and it is the reason an instax Parallel looks like an instax and not like a phone filter. Creator and licensing packs - anime, film, games, music - are a Phase 3 extension once there is a distribution partner.
+Then a sub-heading "The Parallel Memory Book" with this paragraph: Every parallel you print is filed into a timeline of the life you did not live: the pack it came from, the question you asked, the date, the people. Once a quarter the camera prints a Parallel Annual - a physical summary of the road not taken. It is the collectible, it is the reason to keep the camera, and it uses a capability Fujifilm already has, because photobooks and personalised printing are already a growing part of the FOTOMAX business.
+Then a card titled "Where we draw the line - and why it is on this page" with this text: We do not generate the photograph. The reality half is always printed first and is always the hero. Every possibility print is permanently marked POSSIBILITY in the border and is never presented as something that happened. We do not generate likenesses of anyone who has not opted in, for that print, on that press. We do not train on customer photographs. And no Parallel print is ever usable as evidence of anything. Fujifilm's brand is built on photographs being true, so this is the condition of the product, not a footnote.
+Then a small table comparing what exists today: Competitor or incumbent | What they do | Where Parallel is different
+- Phone AI image generators | Produce unlimited "what if" images on a screen | Parallel is the only version you can hold, and the only one that develops in 90 seconds
+- Polaroid Mod (October 2026) | Four analog creative shooting modes, explicitly anti-AI | Parallel takes the opposite lane and owns it: the camera that prints what did not happen
+- instax UP! (Fujifilm, since 2023) | AI-scans prints and organises collections | Parallel is what the camera prints, not what the app scans
+- instax Biz (Fujifilm, 100+ countries) | AI event templates and QR codes | Parallel packs plug straight into instax Biz as an event template
+- instax AiR Studio (November 2026) | AR scenes printed on instax | Parallel changes the event, not the surface
+
+5. THE BUSINESS CASE
+H2: The same customer, spending the same money on film, prints twice as many photographs.
+Lede: Parallel is not a subscription dressed up as a product. It is a new film SKU at a 13% premium per print, and it doubles how much film the average buyer burns - which is exactly what Fujifilm needs, because film capacity is the binding constraint on the whole business.
+CHART 1, a real drawn chart: title "Prints per active instax buyer per year", caption "The same customer prints more, because the second print is the one they talk about." Three bars: "Today, standard instax" 40, "Parallel, Year 1" 60, "Parallel, Year 3" 80. Annotate "+50%" on the second bar and "+100%" on the third.
+CHART 2, a real drawn chart: title "Total revenue, Year 1 to Year 3", caption "Cameras, Parallel packs and the Parallel Pass." A line chart with three labelled points: Year 1 HK$20.3m, Year 2 HK$130.4m, Year 3 HK$475.2m. X labels: "Year 1 - Hong Kong pilot", "Year 2 - plus Singapore, Taiwan", "Year 3 - plus Malaysia, Philippines, Vietnam".
+CHART 3, a real drawn chart: title "Year 3 revenue mix", caption "HK$475.2m." A donut chart: Parallel film packs HK$209.6m, cameras HK$154.4m, Parallel Pass HK$111.3m.
+CHART 4, a real drawn chart: title "Cumulative customers", caption "Cameras sold, Parallel pack buyers, Parallel Pass subscribers." Three lines with labelled endpoints: Cameras sold 6,000 then 32,000 then 106,000; Parallel pack buyers 14,000 then 116,000 then 494,000; Parallel Pass subscribers 3,600 then 47,200 then 210,800.
+CHART 5, a real drawn chart: title "Year 1 marketing split - HK$5.2m", caption "A new behaviour needs a room, not a banner." Horizontal bars: "The Life You Didn't Live residency, Hong Kong" HK$1.2m, 23%; "Creator and UGC partnerships" HK$1.6m, 31%; "Retail demonstration and FOTOMAX pilots" HK$1.4m, 27%; "Performance digital and social" HK$1.0m, 19%. Footnote: CAC per camera buyer HK$560, LTV/CAC 2.5x, payback 4.8 months.
+Unit economics table, headers: Item | Value | Note
+- instax Parallel camera, retail | HK$2,980 | A Parallel edition of instax mini Evo 2, launched October 2026 with a 4.5-inch LCD touchscreen at US$289.95, plus a dedicated What-If dial
+- Net revenue to Fujifilm | HK$2,086 | [Assumption] about 30% trade and distribution margin to reach Hong Kong retail
+- Unit cost | HK$1,420 | [Assumption] BOM with the larger touchscreen and dial, assembly, packaging, freight, warranty provision
+- Gross profit per camera | HK$666 (32%) | A camera tier, not a film tier
+- Parallel Pack, retail | HK$198 | 20 standard instax mini sheets, printed as 10 reality and possibility pairs. HK$9.90 a print against HK$8.80 for an ordinary pack, a 13% premium
+- Pack net revenue | HK$138.60 | [Assumption] 30% trade margin
+- Material and manufacturing | HK$68.00 | [Assumption] 20 sheets at HK$3.40 internal cost each. The sheet size and the chemistry are unchanged, so there is no new tooling and no new format
+- AI generation | HK$18.00 | [Assumption] 30 generations per pack at HK$0.60 each - three candidates for each of ten pairs, on a distilled image model at volume
+- Gross profit per pack | HK$52.60 (38%) | Lower than the standard line by design: the difference funds the AI, and the pack sells two sheets per press
+- Parallel Pass | HK$68 per month | The What-If library, unlimited saved generations, the Parallel Memory Book and the quarterly Parallel Annual
+- Pass gross profit | HK$64 per month (94%) | [Assumption] HK$4 per month of compute and storage. The first software revenue line in Consumer Imaging
+- Blended LTV per customer | HK$1,405 | [Assumption] camera gross profit HK$666 plus film and subscription
+- CAC, Year 1 | HK$560 | HK$5.2m marketing over 6,000 camera buyers plus film acquisition
+- LTV / CAC and payback | 2.5x, 4.8 months | Break-even on a customer reached in under five months
+Forecast table, headers: (blank) | Year 1 | Year 2 | Year 3
+- Markets | Hong Kong | plus Singapore, Taiwan | plus Malaysia, Philippines, Vietnam
+- Parallel cameras sold | 6,000 | 26,000 | 74,000
+- Parallel pack buyers | 14,000 | 102,000 | 378,000
+- Parallel packs sold | 42,000 | 357,000 | 1,512,000
+- Parallel Pass subscribers | 3,600 | 43,600 | 163,600
+- Camera revenue, net | HK$12.52m | HK$54.24m | HK$154.36m
+- Parallel pack revenue, net | HK$5.82m | HK$49.48m | HK$209.60m
+- Parallel Pass revenue | HK$1.96m | HK$26.68m | HK$111.25m
+- Total revenue | HK$20.30m | HK$130.40m | HK$475.21m
+- Gross profit | HK$8.05m | HK$61.21m | HK$233.52m
+- Marketing | HK$5.20m | HK$13.04m | HK$47.52m
+- Operating expenses | HK$9.00m | HK$18.00m | HK$35.00m
+- EBITDA | -HK$6.15m | +HK$30.21m | HK$151.02m
+Note under the forecast table: Three-year cumulative: revenue HK$625.9m, gross profit HK$302.8m, EBITDA HK$175.1m. Cash break-even in month 16. The HK$46m ask is repaid by operating cash flow in month 27. [Assumption] 3 Parallel packs per buyer in Year 1 rising to 4 in Year 3; Parallel pack penetration of active instax film buyers of 6%, 11% and 14% by year; 60% of camera owners take the Parallel Pass with an average 8 paid months in Year 1.
+Launch plan table, headers: Phase | Timing | Channel | Target
+- Phase 1 - Hong Kong pilot and the residency | Months 1-12 | The Life You Didn't Live residency, FUJIFILM HOUSE OF PHOTOGRAPHY at The Mills, five partner retail chains, twelve event pilots through instax Biz, FOTOMAX corporate accounts | 6,000 cameras; 42,000 packs
+- Phase 2 - HK rollout, Singapore, Taiwan | Months 13-24 | FOTOMAX's 54-store network, Fortress and AV Life, brand-led direct, the Parallel Pass as the subscription entry point | 26,000 cameras; 357,000 packs
+- Phase 3 - plus Malaysia, Philippines, Vietnam | Months 25-36 | FOTOMAX and CHKP corporate and school services, mall and event operators, creator licensing packs | 74,000 cameras; 1,512,000 packs
+Then this note: FOTOMAX is part of China-Hongkong Photo Products Holdings, the exclusive FUJIFILM distributor in Hong Kong and Macau since 1968, with 54 stores and about 330,000 members. instax Biz is Fujifilm's own event solution app and already operates in more than 100 countries, so the residency and every event pilot run on infrastructure Fujifilm already owns.
+Then the launch marketing block, headed "The Life You Didn't Live - a six-week residency in Hong Kong":
+Paragraph: Visitors hand in a photograph, choose one What-If from the library, watch three possibilities appear, and choose one. They leave with a Parallel print and decide which half goes on the wall. The wall is divided into four categories, and these words are written on the wall exactly: The job I almost chose. The city I almost left. The person I wanted to become. The future I still have time to create.
+Paragraph: Every print on the wall carries a QR code. Scanning it opens that person's parallel and lets them add the next parallel in the story, so the wall writes itself. At the end of the residency the entire wall is photographed and printed as one single giant Parallel sheet and installed in the space. The exhibit's own artefact is the last thing it makes.
+Paragraph: The exhibit is marketing, and we will not pretend otherwise. It costs about HK$1.2m for six weeks and its measurable output is press, a permission-based list and the sell-through of the first 42,000 packs - not profit. It is the cheapest way we know to make an entirely new behaviour feel obvious.
+
+6. THE MARKET
+H2: Two hundred and fifty million people have already asked a phone what their life could have been. Nobody has given them the print.
+Lede: Parallel is not a niche. The behaviour it monetises is mainstream among 18 to 34 year olds in exactly the six markets instax already sells film into.
+Three persona cards. Card one: name "Ada, 26", role "Architecture graduate, first job in Central". Rows: What she wants: To see the life she did not take, on something that stays. What she does today: Prints about four instax packs a year from her phone on the mini Link 3 in a cafe, and keeps every print in a drawer. What she pays: About HK$400 a year on film. What she would pay: HK$198 for a Parallel Pack, because that is twenty prints instead of ten, and HK$68 a month for the Pass. Why we win: She is making a decision this year about which life to start. Parallel is the only product in her life that helps her keep the alternative.
+Card two: name "Kai, 34", role "Product designer, shoots on weekends with friends". Rows: What he wants: A reason to print more than one of anything. What he does today: Two packs a year, plus a lot of phone photos he never sees again. What he pays: About HK$200 a year. What he would pay: HK$684 a year on four Parallel Packs, which is 80 prints instead of 20. Why we win: He will show the possibility print to the people in the reality print. That is the entire growth mechanism and it is free.
+Card three: name "Mei, 58", role "Mother of two, photographs every family occasion". Rows: What she wants: The family she would have had if one thing had gone differently. What she does today: Buys instax film at festivals, gives one print to each child, keeps none. What she pays: About HK$500 a year. What she would pay: HK$198 a pack, and the Reunion pack, where a photograph from 1998 appears beside the family in 2026. Why we win: The Reunion pack is the single most shareable print Fujifilm has ever made, and it is the one she will buy twice.
+Market sizing table, headers: Market | Population aged 18-34 | Estimated instax usage rate | Active instax film buyers per year
+- Hong Kong | 1.90m | 22% | 236,000
+- Singapore | 1.50m | 25% | 225,000
+- Taiwan | 5.20m | 18% | 468,000
+- Malaysia | 9.30m | 12% | 502,000
+- Philippines | 31.00m | 5% | 620,000
+- Vietnam | 27.00m | 6% | 648,000
+- Total launch markets | 75.9m | - | 2,699,000
+Note: Population from the Hong Kong Census and Statistics Department and UN World Population Prospects 2024. [Assumption] The instax usage rate and the share of users who bought film in the last twelve months are our own estimates, anchored to Fujifilm's disclosure that instax sells in more than 100 countries, that about 90% of sales are outside Japan, and that cumulative unit sales have passed 100 million.
+Callout titled "The penetration we are asking for": By Year 3, Parallel sells 1.512 million packs, reaches 494,000 pack buyers and 210,800 paying subscribers - 14% of the active instax film buyers in six markets, and 106,000 cameras sold, or 3.9% of that same base. We are not asking for a new customer. We are asking the customers Fujifilm already sells film to to buy the same money of film twice over.
+Numbered list titled "Where we are weaker", five items:
+1. Fujifilm's brand is built on photographs being true, and this prints something that did not happen. This is the single hardest problem and it is a brand problem, not a technology problem. Our answer is that the reality half is always printed first and always the hero, every possibility print is permanently marked POSSIBILITY in the border, the app never presents a parallel as a photograph, no parallel is ever usable as evidence, and likeness generation is opt-in per shot and per person. We are putting this on the first page of this document rather than in the terms of service.
+2. Taste is the hard part, not the model. A "what if" only lands if the question and the art direction are good. Our answer is that the What-If library is art-directed in-house by Fujifilm's film-simulation team, the three-candidate limit means the model filters a curated idea instead of answering an open prompt box, and every pack ships with a named art director.
+3. A phone app can copy the look in a quarter. Our answer is that an app can copy the effect in a fortnight but cannot copy the print architecture - two real instax photographs from one shutter press, developing in ninety seconds - the Parallel border design, the Parallel Memory Book, or a century of colour science. We are not defending a filter.
+4. Likeness is the hardest technical problem and the hardest consent problem. Our answer is that PLACE packs - City Memory and Time - need no likeness at all, so they ship first with no consent surface; LIFE packs need explicit per-shot and per-person consent, the likeness model stays on the device, and the compute is covered by the Pass at 94% gross margin.
+5. Film supply doubles per user, and film capacity is already the binding constraint on the whole business. Our answer is that this is the launch Fujifilm's 3 billion yen capacity expansion was built for - capacity about 20% above FY2026 and about 70% above FY2022, fully operational by spring 2028 - and that Year 1 is deliberately sized at 42,000 packs, which existing capacity absorbs. Parallel is volume-positive for Fujifilm, which is exactly why it and the capacity expansion reinforce each other.
+
+7. RISKS AND MITIGATION
+H2: The four things that would kill this, and what we do about each.
+Lede: We would rather bring you the failure modes than have you find them in the quarterly review.
+Four cards, each with a "Why it matters" paragraph and a "Mitigation" paragraph:
+1. Nobody wants to be reminded of the road not taken. Why it matters: Parallel asks people to pay more money to look at the life they did not live. If the emotion is regret rather than curiosity, the whole product is wrong. Mitigation: The framing is curiosity, not regret, and the four residency categories are deliberately led by forward-looking ones - The future I still have time to create is the category we grow into, and we do not lead with the job or the city. The pilot has a hard kill criterion: if the Parallel Pack six-month repeat rate falls below 40% in Hong Kong, we stop, we keep the standard line unchanged, and we take the lesson. We will publish that number internally at month 6, before the Year 2 budget is committed.
+2. The AI image looks wrong. Why it matters: A generated photograph that looks uncanny is worse than no photograph, and instax prints are forgiving in a way that AI images are not - people expect grain, softness and imperfection. Mitigation: Every possibility print is generated in a Fujifilm film simulation and rendered with the print's own grain and colour response, so the possibility has the same imperfections as the reality rather than the clean look of a screen. The three-candidate rule means a bad generation is one tap away from being discarded, and the reality print is always available regardless.
+3. A competitor copies it in a year. Why it matters: The idea is visible and Polaroid, Kodak and LOMO could all attempt it. Mitigation: Copying it requires new print architecture and a real film business, not an app. In the meantime our defensible position is the instax film itself, the Parallel border and pack design, the art-directed What-If library built on Fujifilm's own film simulations, the Parallel Memory Book, and the installed base of more than 100 million cameras. Polaroid has chosen to go the other way - its October 2026 Mod was reviewed as a thousand times more fun than AI - so the category is not crowded on this lane.
+4. Privacy, and a photograph of someone's family. Why it matters: Parallel puts people's faces - possibly children - into scenes that never happened, and puts them on a physical object that travels. Mitigation: Face detection and likeness modelling run on the device and stay there. Nothing is transmitted until you press Print, and then only to Fujifilm's own print network. Likeness generation is opt-in per shot and per person, and never applies to anyone who has not opted in for that print. Place packs need no likeness at all. Every possibility print is marked POSSIBILITY in the border. We have reviewed the design against Hong Kong's PDPO and the EU GDPR, since instax sells in more than 100 countries.
+
+8. ASK AND CLOSE
+H2: HK$46m over 24 months for a Hong Kong pilot, a residency, and a new film pack.
+Show HK$46m very large. Lede: This is not a software project. It is a new consumable SKU, a subscription layer and a film business - and it can be proven in one market for HK$46m.
+Use of funds table, headers: Use of funds | Amount
+- Product development - Parallel generation pipeline and the art-directed What-If library, instax UP! and instax Biz integration, camera firmware and the What-If dial, the Parallel Annual service, the Parallel pack and border design | HK$22m
+- Go-to-market - the six-week residency at HK$1.2m, Year 1 Hong Kong pilot and Year 2 regional expansion | HK$18m
+- Working capital - film pre-commitment against the capacity expansion, launch stock, receivables | HK$6m
+Bullets titled "What Fujifilm gets back":
+- HK$625.9m cumulative revenue and HK$302.8m cumulative gross profit over three years, from a franchise that already sells 200 billion yen a year with more than 100 million units installed.
+- HK$175.1m cumulative EBITDA, cash break-even in month 16, and the HK$46m ask repaid by operating cash flow in month 27.
+- +13% revenue per unit of film on the Parallel Pack, and 50% to 100% more film volume per active buyer - Parallel is the product that monetises the 3 billion yen capacity expansion Fujifilm is already building.
+- A software and subscription revenue layer in Consumer Imaging at 94% gross margin, on a franchise that currently converts customers only into film buyers.
+- A brand position nobody else can take. Polaroid is now selling analog creativity against AI. instax Parallel takes the opposite lane and owns it: the only camera that prints the moment that did not happen.
+Callout titled "The decision we are asking for": 1. Approve a 90-day Hong Kong pilot - 6,000 cameras, 42,000 packs, HK$5.2m - gated on a month-6 review of pack repeat rate and generation acceptance rate. 2. Approve the six-week residency and its HK$1.2m. 3. Name a sponsor in Consumer Imaging and one in Fujifilm Hong Kong, so the FOTOMAX and CHKP conversation is real. 4. Pilot design signed off within 30 days; first 500 units in market by month 4.
+
+FINAL REQUIREMENTS
+- Add a small Sources block near the bottom listing the external sources in small text: FUJIFILM Holdings results for the half year ended 30 September 2026, 9 Nov 2026; Fujifilm production-facility announcement, 20 Oct 2026; FUJIFILM Holdings FY2025 results; FUJIFILM instax UP! app update, 3 Mar 2026; FUJIFILM instax Biz Template Maker, 19 Aug 2026; FUJIFILM instax mini Evo 2 launch, 26 Oct 2026; FUJIFILM instax mini Link 3 and AiR Studio, 2 Nov 2026; Digital Camera World on the AI Polaroid trend, 22 Sep 2025; TechRadar review of the Polaroid Mod, 29 Sep 2026; Polaroid Newsroom, Introducing Polaroid Mod; Fortress and YOHO Hong Kong retail listings, 5 Dec 2026; China-Hongkong Photo Products Holdings annual reports and SAP Hong Kong press release, Nov 2026; Hong Kong Census and Statistics Department; UN World Population Prospects 2024.
+- Every [Assumption] must stay visible next to its number.
+- Do not invent extra statistics, awards, quotes, customer names or logos. Never write TBD, placeholder or lorem ipsum.
+- Tables must be real HTML tables that scroll horizontally on a phone instead of squashing. Buttons at least 44px tall. No horizontal page overflow at 390px.
+- Charts must be real drawn charts using inline SVG or a chart library already available, never images.
+- The interactive Reality versus Possibility comparison in the PRODUCT section is the single most important element on the page. Build it with plain CSS and vanilla JavaScript, make it draggable with both mouse and touch, and make sure it is legible on a phone.
+- Footer: product name "instax Parallel", a team line "Genesis HackBiz 2026, CityUHK" and a contact line "team@example.com".
