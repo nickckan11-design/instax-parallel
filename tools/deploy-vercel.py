@@ -86,6 +86,15 @@ def main():
     print("URL     : https://" + (dep.get("url") or "?"))
     print("ALIAS   : https://" + NAME + ".vercel.app")
 
+    # 5. pin the production alias to THIS deployment.
+    #    Without this, any other deployment (e.g. a blocked git one) can steal the
+    #    alias and the public URL starts returning 404.
+    al = req("POST", "/v13/deployments/%s/aliases" % dep["id"], {"alias": NAME + ".vercel.app"})
+    if "error" in al:
+        print("alias   : WARNING " + json.dumps(al["error"])[:160])
+    else:
+        print("alias   : pinned to this deployment")
+
 
 if __name__ == "__main__":
     main()
