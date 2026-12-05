@@ -23,12 +23,32 @@ def must(c, m):
         log.append("FAIL: " + m)
 
 
+def _plain(t):
+    t = re.sub(r"<[^>]+>", "", t)
+    return re.sub(r"\s+", " ", t).strip()
+
+
 def shorten(h, anchor, new):
+    """Replace a paragraph's body with a shorter version of the same text.
+
+    The anchor may contain inline tags. If the anchor is the whole paragraph,
+    the paragraph body is swapped wholesale; otherwise only the anchor range
+    is replaced (extended to the surrounding tag boundaries so that no
+    half-paragraph is left behind).
+    """
     i = h.find(anchor)
     if i < 0:
         log.append("MISS shorten: " + anchor[:50]); return h
+    ps = h.rfind("<p>", 0, i)
+    pe = h.find("</p>", i)
+    if ps >= 0 and pe > ps:
+        inner = h[ps + 3:pe]
+        if _plain(inner) == _plain(anchor):
+            return h[:ps + 3] + new + h[pe:]
     s = h.rfind(">", 0, i) + 1
-    e = h.find("<", i)
+    e = h.find("<", i + len(anchor))
+    if e < 0:
+        e = len(h)
     return h[:s] + new + h[e:]
 
 

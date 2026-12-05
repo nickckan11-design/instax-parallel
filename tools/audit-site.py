@@ -136,6 +136,26 @@ for needle, why in pairs:
     else:
         if n == 0: add("WARN", "content", "expected figure \"%s\" not found (%s)" % (needle, why))
 
+# ---------- repeated text inside a paragraph ----------
+# A text transform that rewrites a paragraph can leave the original behind,
+# which reads as a stutter. Catch any 45-character run that appears twice.
+def _plain(t):
+    t = re.sub(r"<[^>]+>", "", t)
+    return re.sub(r"\s+", " ", t).strip()
+
+
+for m in re.finditer(r"<(p|li|figcaption|td)[^>]*>(.*?)</\1>", h, re.S):
+    t = _plain(m.group(2))
+    if len(t) < 80:
+        continue
+    seen = set()
+    for i in range(0, len(t) - 45, 10):
+        k = t[i:i + 45]
+        if k in seen:
+            add("BUG", "content", "repeated text inside a <%s>: \"%s\"" % (m.group(1), k[:60]))
+            break
+        seen.add(k)
+
 # ---------- required assets ----------
 for m in ["a1-graduation.jpg", "a2-hk-street.jpg", "a3-parallel-wedding.jpg",
           "a4-reunion.jpg", "b1-wall.jpg", "b3-stack.jpg"]:
