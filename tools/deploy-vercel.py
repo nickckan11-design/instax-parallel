@@ -16,6 +16,7 @@ import hashlib
 import json
 import os
 import sys
+import time
 import urllib.error
 import urllib.request
 
@@ -101,7 +102,6 @@ def main():
     #    Without this, any other deployment (e.g. a blocked git one) can steal the
     #    alias and the public URL starts returning 404.
     #    Wait for READY first, otherwise the API refuses the pin.
-    import time
     state = dep.get("readyState") or dep.get("state")
     tries = 0
     while state not in ("READY", "ERROR") and tries < 20:
