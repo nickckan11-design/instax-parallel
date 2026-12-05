@@ -1,5 +1,12 @@
 # PITCH — instax Parallel ｜ 台上講稿（5 分鐘）＋ 90 秒版 ＋ Q&A
 
+> **英文係主稿**（現場用英文 present），中文版保留喺後面做後備同參考。
+> **可讀版（螢幕／手機直接睇）**：`notes/presentation-script.html`
+> **PDF 版（19 頁：英文稿 + 截圖對照 + Q&A + 中文後備稿 + 提示卡）**：`notes/instax-parallel-presentation-script.pdf`
+> **一頁紙提示卡（英文 + 中文，可印出來拎住上台）**：`notes/instax-parallel-cue-card.pdf`
+> 呢份 markdown 係 source of truth；上面兩個 PDF 由 `notes/presentation-script.html` 印出。
+> **三位講者分工**：A 開場 + 產品、B 商業 + 市場、C 執行 + 風險 + The Ask。
+
 > **可讀版（螢幕／手機直接睇）**：`notes/presentation-script.html`
 > **PDF 版（11 頁，講稿 + Q&A + 提示卡）**：`notes/instax-parallel-presentation-script.pdf`
 > **一頁紙提示卡（可印出來拎住上台）**：`notes/instax-parallel-cue-card.pdf`

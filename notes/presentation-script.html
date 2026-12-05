@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>instax Parallel — 講稿與 Q&amp;A（上台用）</title>
+<title>instax Parallel — Presentation Script (EN) + 中文後備稿</title>
 <style>
 :root{
   --paper:#FBFAF7; --paper2:#fff; --ink:#191610; --ink2:#4A443B; --ink3:#7A7266;
@@ -11,98 +11,111 @@
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{
-  margin:0;background:#EFECE5;color:var(--ink);
+body{margin:0;background:#EFECE5;color:var(--ink);
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang HK","Hiragino Sans","Noto Sans HK","Microsoft JhengHei",sans-serif;
-  font-size:15px;line-height:1.72;letter-spacing:-.004em;
-}
+  font-size:15px;line-height:1.72;letter-spacing:-.004em}
 .doc{width:210mm;max-width:100%;margin:24px auto;padding:16mm 15mm;background:var(--paper);
   box-shadow:0 30px 70px -40px rgba(25,22,16,.5);border-radius:3px}
 h1,h2,h3,h4{font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Songti SC","Noto Serif HK",Georgia,serif;
-  font-weight:600;letter-spacing:-.02em;line-height:1.15;margin:0}
+  font-weight:600;letter-spacing:-.02em;line-height:1.16;margin:0}
 p{margin:0 0 10px}
-a{color:var(--accent)}
 b,strong{font-weight:650}
 hr{border:0;border-top:1px solid var(--rule);margin:26px 0}
 
-/* ---------- cover ---------- */
-.cover{border-bottom:2px solid var(--ink);padding-bottom:22px;margin-bottom:26px}
-.cover .kicker{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
-.cover h1{font-size:38px;margin-bottom:10px}
-.cover .sub{font-size:17px;color:var(--ink2);max-width:60ch}
-.cover .meta{margin-top:16px;font-size:12.5px;color:var(--ink3);display:flex;gap:18px;flex-wrap:wrap}
+.cover{border-bottom:2px solid var(--ink);padding-bottom:20px;margin-bottom:22px}
+.cover .kicker{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.cover h1{font-size:34px;margin-bottom:8px}
+.cover .sub{font-size:16px;color:var(--ink2);max-width:64ch}
+.cover .meta{margin-top:14px;font-size:12.5px;color:var(--ink3);display:flex;gap:16px;flex-wrap:wrap}
 .cover .meta a{font-weight:600}
 
-/* ---------- structure ---------- */
-h2.sec{font-size:24px;margin:34px 0 4px;padding-top:18px;border-top:1px solid var(--rule)}
+h2.sec{font-size:23px;margin:30px 0 3px;padding-top:16px;border-top:1px solid var(--rule)}
 h2.sec:first-of-type{border-top:0;padding-top:0}
-.secnote{color:var(--ink3);font-size:13.5px;margin-bottom:18px}
-h3.beat{font-size:18px;margin:24px 0 2px;color:var(--ink)}
-.beatmeta{font-size:12px;color:var(--ink3);margin-bottom:10px;display:flex;flex-wrap:wrap;gap:6px 14px}
-.beatmeta b{color:var(--accent);font-family:ui-monospace,"SF Mono",Menlo,monospace;font-weight:600}
-.say{font-size:15.5px;line-height:1.78;color:var(--ink);background:var(--paper2);
-  border-left:3px solid var(--accent);padding:14px 18px;border-radius:0 8px 8px 0;margin:0 0 10px}
-.say p{margin:0 0 9px}.say p:last-child{margin-bottom:0}
-.say q{quotes:none}
-.cue{font-size:13.5px;color:var(--ink2);background:var(--accentSoft);border-radius:8px;
-  padding:10px 14px;margin:0 0 10px}
-.cue b{color:var(--accent)}
-.note{font-size:13px;color:var(--ink3);margin:0 0 10px;padding-left:2px}
-.note b{color:var(--ink2)}
+.secnote{color:var(--ink3);font-size:13.5px;margin-bottom:16px}
+h3.beat{font-size:17.5px;margin:20px 0 7px;display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+h3.beat .time{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12px;font-weight:700;color:#fff;
+  background:var(--accent);border-radius:4px;padding:2px 7px;letter-spacing:.02em}
+h3.beat .who{font-family:-apple-system,sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--warm);border:1px solid #E8CFC7;border-radius:999px;padding:2px 9px}
 
-/* ---------- lists & tables ---------- */
+.beatgrid{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:18px;align-items:start}
+@media (max-width:700px){.beatgrid{grid-template-columns:1fr}}
+.shot{margin:0 0 12px}
+.shot img{width:100%;display:block;border-radius:8px;border:1px solid var(--rule);
+  box-shadow:0 14px 30px -22px rgba(25,22,16,.55)}
+.shot figcaption{font-size:11.5px;color:var(--ink3);margin-top:7px;line-height:1.45}
+.shot figcaption b{color:var(--ink2)}
+
+.say{font-size:15px;line-height:1.76;color:var(--ink);background:var(--paper2);
+  border-left:3px solid var(--accent);padding:13px 16px;border-radius:0 8px 8px 0;margin:0 0 10px}
+.say p{margin:0 0 9px}.say p:last-child{margin-bottom:0}
+.say.en{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:15.5px;line-height:1.72}
+.who-in{font-family:-apple-system,sans-serif;font-weight:700;font-size:11px;letter-spacing:.1em;
+  color:var(--warm);text-transform:uppercase;margin-right:5px}
+.cue{font-size:12.5px;color:var(--ink2);background:var(--accentSoft);border-radius:8px;padding:9px 13px;margin:0 0 10px}
+.cue b{color:var(--accent)}
+.note{font-size:12.5px;color:var(--ink3);margin:0 0 10px;padding-left:2px}
+.note b{color:var(--ink2)}
+.optional{font-size:12px;color:var(--warm);background:#FBEFEC;border-radius:6px;padding:7px 11px;margin:0 0 10px}
+
 ul.clean,ol.clean{list-style:none;margin:0 0 12px;padding:0}
 ul.clean li,ol.clean li{position:relative;padding-left:20px;margin-bottom:6px}
 ul.clean li::before{content:"";position:absolute;left:0;top:9px;width:9px;height:1.5px;background:var(--accent)}
 ol.clean{counter-reset:c}
 ol.clean li::before{content:counter(c) ".";counter-increment:c;position:absolute;left:0;top:0;
   width:18px;font-weight:700;color:var(--accent);font-family:ui-monospace,Menlo,monospace;font-size:12.5px}
-table{width:100%;border-collapse:collapse;font-size:13.5px;margin:0 0 16px}
-th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:0 0:0 14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
 th{font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink3);font-weight:700;border-bottom:1px solid #CFC8B9}
 td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 
-.check{list-style:none;margin:0 0 14px;padding:0;font-size:14px}
+.check{list-style:none;margin:0 0 12px;padding:0;font-size:13.5px}
 .check li{padding-left:26px;position:relative;margin-bottom:5px}
 .check li::before{content:"";position:absolute;left:0;top:5px;width:14px;height:14px;border:1.5px solid #B9B2A2;border-radius:3px}
 
-.qa{border-top:1px solid var(--rule);padding-top:16px;margin-top:16px;page-break-inside:avoid}
-.qa h4{font-size:16px;margin-bottom:4px}
-.qa .q{font-weight:650;margin-bottom:8px}
-.qa .a{font-size:14.5px;color:var(--ink2)}
-.qa .fact{margin-top:8px;font-size:12.5px;color:var(--ink3);border-left:2px solid var(--rule);padding-left:12px}
+.qa{border-top:1px solid var(--rule);padding-top:13px;margin-top:13px;page-break-inside:avoid}
+.qa h4{font-size:15px;margin-bottom:4px}
+.qa .a{font-size:13.5px;color:var(--ink2)}
+.qa .a.en{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:14.5px}
+.qa .fact{margin-top:7px;font-size:12px;color:var(--ink3);border-left:2px solid var(--rule);padding-left:11px}
 
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.box{border:1px solid var(--rule);background:var(--paper2);border-radius:8px;padding:16px 18px}
+.box{border:1px solid var(--rule);background:var(--paper2);border-radius:8px;padding:15px 17px}
 .box h4{margin-bottom:6px;font-size:15px}
 .box p{font-size:13.5px;color:var(--ink2);margin:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:700px){.grid2{grid-template-columns:1fr}}
 
-.cuecard{border:2px solid var(--ink);border-radius:10px;padding:22px 24px;background:var(--paper2);
+.cuecard{border:2px solid var(--ink);border-radius:10px;padding:19px 21px;background:var(--paper2);
   font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Songti SC","Noto Serif HK",Georgia,serif;
-  font-size:15.5px;line-height:1.85;page-break-inside:avoid}
-.cuecard p{margin:0 0 6px}
+  font-size:14.5px;line-height:1.78;page-break-inside:avoid}
+.cuecard p{margin:0 0 5px}
 .cuecard p:last-child{margin-bottom:0}
-.cuecard .who{font-family:-apple-system,sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;
-  color:var(--accent);text-transform:uppercase;margin-right:8px}
+.cuecard .who{font-family:-apple-system,sans-serif;font-size:11px;font-weight:700;letter-spacing:.12em;
+  color:var(--warm);text-transform:uppercase;margin-right:7px}
 
 .sheet{page-break-after:always;page-break-inside:avoid}
 .sheet:last-child{page-break-after:auto}
-.tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
-  color:var(--accent);background:var(--accentSoft);border-radius:999px;padding:3px 9px;margin-bottom:8px}
-.warn{border-left:3px solid var(--warm);background:#FBEFEC;border-radius:0 8px 8px 0;padding:12px 16px;font-size:13.5px}
-.big{font-size:19px;line-height:1.6;font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Songti SC","Noto Serif HK",Georgia,serif}
+.part{background:var(--stage);color:#F7F5F0;border-radius:10px;padding:16px 22px;margin:0 0 18px}
+.part h2{color:#F7F5F0;font-size:22px;margin-bottom:4px}
+.part p{color:#B7B1A4;font-size:13px;margin:0}
+.warn{border-left:3px solid var(--warm);background:#FBEFEC;border-radius:0 8px 8px 0;padding:12px 15px;font-size:13px}
+.big{font-size:17.5px;line-height:1.62;font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Songti SC","Noto Serif HK",Georgia,serif}
 
 @page{size:A4;margin:15mm 14mm}
 @media print{
-  body{background:#fff;font-size:10.6pt;line-height:1.6}
+  body{background:#fff;font-size:10.4pt;line-height:1.58}
   .doc{width:auto;max-width:none;margin:0;padding:0;box-shadow:none;background:#fff}
   .sheet{page-break-after:always}
+  .beatgrid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:14px}
+  .say{font-size:10.4pt;padding:9px 12px}
+  .say.en{font-size:10.8pt}
+  .cue,.note,.optional{font-size:8.8pt}
+  .shot figcaption{font-size:8.4pt}
   .qa{page-break-inside:avoid}
-  .cover h1{font-size:30pt}
-  h2.sec{font-size:17pt}
-  .say{font-size:11pt;padding:10px 13px}
-  .cue,.note{font-size:9.4pt}
-  .cuecard{font-size:12.5pt;padding:16px 18px}
+  .qa .a.en{font-size:10.2pt}
+  .cover h1{font-size:28pt}h2.sec{font-size:16pt}
+  .part{padding:10px 14px}
+  .cuecard{font-size:11.4pt;padding:13px 15px}
   a{text-decoration:none}
 }
 </style>
@@ -110,311 +123,527 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <body>
 <div class="doc">
 
-<!-- ======================= 封面 ======================= -->
+<!-- ======================= COVER ======================= -->
 <section class="cover sheet">
   <div class="kicker">Genesis HackBiz 2026 · instax Parallel</div>
-  <h1>講稿與 Q&amp;A</h1>
-  <p class="sub">instax Parallel —— 一部新相機同一款新相紙，一次快門印出兩張真實 instax 相：<b>一張係現實，一張係你揀咗嘅「另一個可能」</b>。</p>
+  <h1>Presentation Script &amp; Q&amp;A</h1>
+  <p class="sub"><b>English is the primary script.</b> A full Chinese version is kept behind it as backup and for reading. Three presenters, five minutes, one live demo.</p>
   <div class="meta">
-    <span>Team 11 · Nick Kan, Linda Huang</span>
-    <span>5 分鐘講稿 + 90 秒版</span>
-    <span>網站：<a href="https://instax-parallel.vercel.app">instax-parallel.vercel.app</a></span>
-    <span>頁面右上角有「中文」掣，可即場切換</span>
+    <span>Team 11 · Nick Kan, Linda Huang, <b>(third name: fill in)</b></span>
+    <span>5 min + 90-sec version</span>
+    <span>Site: <a href="https://instax-parallel.vercel.app">instax-parallel.vercel.app</a></span>
   </div>
 
-  <h2 class="sec" style="margin-top:30px">開場前 60 秒檢查</h2>
+  <h2 class="sec">Who says what</h2>
+  <table>
+    <thead><tr><th>Person</th><th>Owns</th><th>Time</th></tr></thead>
+    <tbody>
+      <tr><td><b>A</b> (fill in)</td><td>Opens: the behaviour → the product: one press, two prints (<b>drag the comparison</b>)</td><td>0:00 – 1:40</td></tr>
+      <tr><td><b>B</b> (fill in)</td><td>How it makes money: pricing, unit economics, three-year forecast, how it sells, the market</td><td>1:40 – 3:10</td></tr>
+      <tr><td><b>C</b> (fill in)</td><td>Whether we can actually build it, the ethics, the four risks, and what we're asking for</td><td>3:10 – 5:00</td></tr>
+    </tbody>
+  </table>
+  <p class="note">A opens, B takes the middle, C closes. It should sound like one argument told by three people, not three separate reports. Hand over with a half-second pause so the next person stands up.</p>
+
+  <h2 class="sec">Before you start — 60 second checklist</h2>
   <ul class="check">
-    <li>網站已開在<strong>第一屏</strong>，字體放大到 110–125%（F11 全螢幕，Ctrl + 滾輪）</li>
-    <li><strong>切去英文版</strong>（右上角 EN）</li>
-    <li>試一次<strong>三十秒摘要的滾動</strong>：撳「Thirty-second version」，畫面會鎖住，六個數字逐個點亮 —— 這是我們最好用的開場武器</li>
-    <li>另一部手機／電腦開同一條網址做<strong>備用</strong>（現場 wifi 死就即刻切）</li>
-    <li>試一次<strong>對比器的拖曳</strong>（第二屏，拖中間的把手）</li>
-    <li>關通知、鎖屏、勿擾；<strong>不要</strong>開 DevTools</li>
-    <li>A 站台中間偏右，B 站左邊，<strong>不要</strong>背對評審</li>
+    <li>Site open on <strong>the first screen</strong>, browser zoom at 110–125% (F11, then Ctrl + scroll)</li>
+    <li><strong>English version selected</strong> (EN, top right)</li>
+    <li>Try the <strong>thirty-second scroll</strong> once (press “Thirty-second version”, the numbers light up)</li>
+    <li>Try <strong>dragging the comparison</strong> once (the handle in the middle)</li>
+    <li>Second laptop / phone open on the same URL as a <strong>backup</strong></li>
+    <li>Notifications off, screen locked, do not disturb; <strong>no DevTools</strong></li>
+    <li>Standing: A on the right, B centre, C left — never with your back to the judges</li>
   </ul>
 
-  <h2 class="sec">一句話版本（被追問「一句話講晒」時用）</h2>
-  <p class="big">「instax Parallel 是一次快門印出兩張真實 instax 相：一張是你拍了的那張，一張是你本來可以拍的那張。相紙尺寸同藥水完全不變，第一期零新硬件；而每一張相貴 13%，因為每個客人會因此多印一半相紙。」</p>
+  <h2 class="sec">The one-line version</h2>
+  <p class="big">“instax Parallel prints two real instax photos from one press: the one you took, and the one you almost took. Same sheet, same chemistry, ninety seconds. Phase one needs no new hardware — and every photo costs 13% more, because every customer shoots twice as much.”</p>
 </section>
 
-<!-- ======================= 90 秒 ======================= -->
+<!-- ======================= PART 1 : ENGLISH ======================= -->
 <section class="sheet">
-  <h2 class="sec">90 秒版（時間被壓短的時候用）</h2>
-  <p class="secnote">全文照讀都可以。括號內是動作。</p>
-  <div class="say">
-    <p><b>A：</b>Fujifilm 的 Consumer Imaging 上一季升了 22.5%，但每一蚊收入仍然只是「賣一部機、賣一盒菲林」。</p>
-    <p>而現在全世界最 viral 的相片行為，是用手機問「我本來可以點」。Digital Camera World 今年 9 月講得很直白：<b>屏幕上的 AI 圖，代替不到手上那張實物印。</b></p>
-    <p>我們的提案叫 <b>instax Parallel</b> —— <b>一次快門，印兩張真實 instax 相：一張是現實，一張是你選的「另一個可能」。</b>同一張相紙、同一種藥水、同樣九十秒顯影。</p>
-    <p>商業上很簡單：<b>每個 moment 燒兩張紙，每張相貴 13%，每個客人每年多印 50–100%。</b>這正好就是 Fujifilm 那個 ¥3bn 產能擴建要的貨。</p>
-    <p><b>HK$46M，24 個月。三年 HK$626M 收入，第 16 個月打和。</b></p>
-  </div>
-  <div class="cue"><b>〔動作〕</b>撳「Thirty-second version」，讓數字逐個點亮 —— 一邊講，一邊讓畫面自己走。</div>
-</section>
-
-<!-- ======================= 5 分鐘講稿 ======================= -->
-<section class="sheet">
-  <h2 class="sec">五分鐘完整講稿</h2>
-  <p class="secnote">跟住網站的順序行。A 主講 Solution + AI + Business；B 主講 Problem + Evidence + 收尾。關鍵句用英文講，技術名詞保留英文。</p>
-
-  <h3 class="beat">0:00–0:45 · A · Hero —— 講一個行為，不是講一個功能</h3>
-  <div class="beatmeta"><span><b>畫面</b> 第一屏「One moment. Two realities.」</span><span><b>動作</b> 指向標題</span></div>
-  <div class="say">
-    <p><b>A：</b>多謝各位。我先不講產品，我先講一個行為。</p>
-    <p>2025 到 2026 年，最 viral 的相片不是 filter，是<b>用手機問 AI：「我本來可以點」</b> —— 自己年輕時的自己、同一個街口的另一個年代、同一對人的另一個結局。</p>
-    <p>但全部都停在屏幕上。Digital Camera World 今年 9 月 22 嗰句，我們整份 proposal 都在引用它：<b>「An AI-generated image on a screen can't replicate that physical print to hold in your hands.」</b></p>
-    <p>所以問題不是「AI 夠不夠好」。問題是：<b>全世界只有一間公司有能力把「未發生過的一刻」變成一件實物 —— 因為只有它有菲林。</b></p>
-    <p>我們叫它 <b>instax Parallel</b>。Tagline 就在這裡：<b>One moment. Two realities.</b></p>
+  <div class="part">
+    <h2>Part one — English script</h2>
+    <p>This is the script you present from. Read it out loud once before you go up.</p>
   </div>
 
-  <h3 class="beat">0:45–1:30 · B · Problem —— 那個缺口</h3>
-  <div class="beatmeta"><span><b>畫面</b> 01 · 問題</span><span><b>動作</b> 指右邊茶記枱面那張相</span></div>
-  <div class="say">
-    <p><b>B：</b>今日 instax 的全部產品線 —— mini 13、SQUARE 2、Evo、Evo Cinema、Link 3 ——<b>全部都是「影完就完」</b>。</p>
-    <p>24 歲的香港人一年影大約 40 張印，燒 HK$350 菲林，<b>廢了五分之一</b>，而<b>一張都沒有送過人</b>。</p>
-    <p>而 Fujifilm 自己的 AI 全部都是<b>工具</b>：instax UP! 掃描、instax Biz 做 template、AiR Studio 做 AR。<b>沒有一個令客戶多印一張相。</b>instax 已經佔了 Imaging 收入 64%，但每一個收入點仍然是「一部機、一張 sheet、一張相」。</p>
-    <p><b>〔動作〕</b>而現在的現實是：一盒相，十張印，一個抽屜。<b>你沒有理由去印第十張。</b></p>
+  <h2 class="sec">The 90-second version</h2>
+  <p class="secnote">If the clock gets squeezed. A opens, C closes.</p>
+  <div class="say en">
+    <p><span class="who-in">A</span>Hi. Fujifilm's Consumer Imaging grew 22.5% last quarter, and almost none of that revenue comes from anything new. It's still a camera, a sheet of film, a photo.</p>
+    <p>Meanwhile the most viral thing in photography is people asking their phone “what if”. Digital Camera World put it bluntly in September: <b>an AI image on a screen can't replicate that print in your hand</b>.</p>
+    <p>Our proposal is <b>instax Parallel</b> — <b>one press, two real instax prints: the one you took, and the one you picked.</b> Same sheet, same chemistry, same ninety seconds.</p>
+    <p>The business is simple. <b>Every moment burns two sheets, every photo costs 13% more, and every customer shoots 50 to 100% more.</b> That is exactly the demand Fujifilm's three-billion-yen capacity expansion is being built for.</p>
+    <p><b>HK$46 million, 24 months. HK$626 million of revenue over three years, break-even in month 16.</b></p>
+    <p><span class="who-in">C</span>Phase one needs no new hardware at all — one firmware mode and one new film pack. Only about HK$8 million gets burned in the first six months, and if repeat purchase is under 40% in month six, we stop ourselves. <b>All we want is approval of a ninety-day pilot in Hong Kong, and six weeks later we'll come back with an answer.</b></p>
   </div>
+  <div class="cue"><b>[Action]</b> As you say “one press, two real instax prints”, press “Thirty-second version” and let the numbers light up while you keep talking. Let the screen do the work.</div>
 </section>
 
 <section class="sheet">
-  <h3 class="beat">1:30–2:20 · A · Product —— 講清楚是一件甚麼物件</h3>
-  <div class="beatmeta"><span><b>畫面</b> 02 · 產品</span><span><b>動作</b> <strong>拖動對比器中間的把手</strong></span></div>
-  <div class="say">
-    <p><b>A：</b>Parallel 是<b>一部新相機同一款新相紙</b>。撳一次快門，你得到<b>兩張標準 54 × 86 mm 的 instax 相</b>：第一張是現實，第二張是 AI 生成的三個「可能」裡你選的那個 —— 邊框永久印住 <b>POSSIBILITY</b>。</p>
-    <p><b>〔動作〕</b>拖動把手：左手是現實，右手是可能。這個位可以拖，拖到哪裡都可以。</p>
-    <p>三個設計決定：</p>
-    <p>1. <b>格式不變</b> —— 跟你現在買的 mini sheet 一模一樣。<b>零新開模、零新相紙尺寸。</b></p>
-    <p>2. <b>三選一，不是無限生成</b> —— 封住 compute 成本，令它變成收藏品而不是 filter。</p>
-    <p>3. <b>Keep-card</b> —— 一張對摺卡裝住一對印。<b>一對可以分開的印，只是兩張相。</b></p>
-    <p>而且我們<b>不生成真相</b>：現實那一半永遠先印；每張 possibility 的邊框永久印住 POSSIBILITY；likeness 要逐張逐人 opt-in。<b>Fujifilm 的品牌建基於「相是真的」，所以這是產品條件，不是免責條款。</b></p>
+  <h2 class="sec">Five-minute script</h2>
+  <p class="secnote">Left column is what you say. Right column is what should be on screen. Everything in brackets is an action — don't read it out.</p>
+
+  <h3 class="beat"><span class="time">0:00</span><span class="who">A</span>Open on the behaviour, not the product</h3>
+  <div class="beatgrid">
+    <div>
+      <div class="say en">
+        <p><span class="who-in">A</span>Thanks everyone. Before I talk about the product, I want to talk about something all of us have been doing.</p>
+        <p>For the last year and a half, the most viral photos online haven't been filters. They're people asking an AI: <b>“what if I'd done this differently?”</b> A different decade. A different ending. A different life.</p>
+        <p>There's one line from Digital Camera World that we kept coming back to — it's in the whole proposal: <b>“An AI-generated image on a screen can't replicate that physical print to hold in your hands.”</b></p>
+        <p>So this isn't an AI quality problem. It's a physical one. All of these images live on a screen. And there's exactly one company on earth that can print an alternative life onto a piece of film — because they own the film, the chemistry and the ninety seconds.</p>
+      </div>
+      <div class="cue"><b>[Action]</b> Stand at the first screen, point at “One moment. Two realities.”</div>
+      <p class="optional">[If any of you actually went out and shot these — add one line here: “We tried it ourselves in Central, and here's what we found…” A real thing you did beats a statistic every time.]</p>
+    </div>
+    <figure class="shot">
+      <img src="shots/01-hero.jpg" alt="The site's first screen: dark background, the headline One moment. Two realities. on the left, the instax Parallel camera product shot on the right, four numbers below.">
+      <figcaption><b>Screen:</b> the first screen. “中文” top right switches the whole site into Chinese on the spot.</figcaption>
+    </figure>
   </div>
 
-  <h3 class="beat">2:20–2:40 · A · Hardware —— 講「最便宜的那樣東西」</h3>
-  <div class="beatmeta"><span><b>畫面</b> 同一屏，向下少少，「第一期，零新增硬件」</span></div>
-  <div class="say">
-    <p><b>A：</b><b>第一期零新硬件。</b>instax mini Evo 2 本身已有 4.5 吋觸控屏（2026 年 10 月推出，US$289.95），加一個 Parallel 韌體模式就可以；mini Link 3 配 instax UP! 一樣可以。</p>
-    <p>第二期才出 Parallel 版 Evo 2，加一樣東西：<b>一個四格 What-If 轉盤</b>（Place／Time／Life／Reunion）。</p>
-    <p><b>揀邊個平行世界，變成扭一下手腕，不是開一個 menu。</b>成本只有幾毫，但它令一個 app 功能變成一件產品。</p>
-  </div>
-</section>
-
-<section class="sheet">
-  <h3 class="beat">2:40–3:40 · B · Business case —— 數字</h3>
-  <div class="beatmeta"><span><b>畫面</b> 03 · 商業案（三張定價卡 → 收入圖）</span></div>
-  <div class="say">
-    <p><b>B：</b>三個價錢。</p>
-    <p><b>相機 HK$2,980</b>（毛利 32%）；<b>相紙 HK$198 —— 一盒 20 張，印成 10 對現實／可能，每張 HK$9.90，比普通 pack 貴 13%</b>；<b>訂閱 HK$68 一個月，毛利 94%</b>。</p>
-    <p>商業邏輯一句講完：<b>相紙令每位買家多印一倍的相；機身與訂閱，就是在這個習慣之上收錢。</b></p>
-    <p><b>〔動作〕</b>指收入圖：第一年 HK$20.3M、第二年 HK$130.4M、第三年 HK$475.2M，<b>三年累計 HK$626M</b>，第三年 EBITDA HK$151M，<b>第 16 個月現金打和</b>。</p>
-    <p>Unit economics：LTV HK$1,405、CAC HK$560、<b>LTV／CAC 2.5 倍，4.8 個月回本</b>。</p>
+  <h3 class="beat"><span class="time">0:50</span><span class="who">A</span>Let the numbers say it</h3>
+  <div class="beatgrid">
+    <div>
+      <div class="say en">
+        <p><span class="who-in">A</span>We didn't want to just tell you the numbers, so we built them into the site. As you scroll, six of them light up one by one, each counting up from zero.</p>
+        <p>Those six numbers are the whole proposal on one screen: <b>HK$46M to ask for, HK$626M of revenue over three years, HK$303M of gross profit, break-even in month 16, 548 thousand pack buyers by year three, and plus 13% revenue per sheet of film.</b></p>
+      </div>
+      <div class="cue"><b>[Action]</b> Press “Thirty-second version” and scroll slowly. Don't talk over it — the numbers appearing is more convincing than you reading them.</div>
+    </div>
+    <figure class="shot">
+      <img src="shots/02-thirty.jpg" alt="The thirty-second summary: dark panel, six number tiles on the left with the first four lit, four questions on the right, a progress line along the top.">
+      <figcaption><b>Screen:</b> the thirty-second summary. The line at the top is the progress — it fills as the numbers light up.</figcaption>
+    </figure>
   </div>
 
-  <h3 class="beat">3:40–4:10 · B · 點樣賣 + 市場</h3>
-  <div class="beatmeta"><span><b>畫面</b> 「銷售路徑：四層」 → residency 展牆那張相</span></div>
-  <div class="say">
-    <p><b>B：</b>四層銷售，全部建基於已經存在的事物：</p>
-    <p><b>第一層，The Life You Didn't Live</b> —— 六星期香港 residency，6,000 人訪、4,200 完成、<b>3,400 個取得授權的登記</b>、60 篇媒體報道。<b>這面牆同時是 campaign、新聞稿和證據。</b></p>
-    <p><b>第二層，訂金</b> —— 首批 6,000 部收 HK$300 可退訂金，<b>HK$1.5M 在出貨之前入帳</b>。</p>
-    <p><b>第三層，渠道</b> —— FOTOMAX，Fujifilm 自 1968 年起港澳獨家代理，54 間門市、33 萬會員，每間擺體驗站六星期。</p>
-    <p><b>第四層，推薦</b> —— 每位機主介紹一位，送一對，成本約 HK$12，<b>零廣告費</b>。</p>
-    <p>市場：六個市場 18–34 歲 75.9M 人，活躍買相紙的 269 萬。<b>我們不是找新客 —— 我們要 Fujifilm 現在已經在賣相紙的客，買多一倍相紙。</b></p>
+  <h3 class="beat"><span class="time">1:25</span><span class="who">A</span>The product: one press, two prints</h3>
+  <div class="beatgrid">
+    <div>
+      <div class="say en">
+        <p><span class="who-in">A</span>The product is called <b>instax Parallel</b>. A new camera, and a new pack of film. One press of the shutter gives you <b>two real instax prints</b>, in the standard 54 by 86 millimetre size.</p>
+        <p>The first one is what actually happened. The second one is the “what if” you picked out of three options — and it comes out with the word <b>POSSIBILITY</b> printed on the border. Permanently. It isn't an app screen; it's a print.</p>
+        <p><b>[Action]</b> Drag the handle. Left is reality, right is possibility.</p>
+        <p>Three decisions we made, and why:</p>
+        <p>One, <b>the format doesn't change</b>. It's the same sheet you buy today. No new mould, no new film size, no new supply chain.</p>
+        <p>Two, <b>three choices, not infinite</b>. That caps our compute cost. It also, honestly, makes it something you'd keep instead of something you'd scroll past.</p>
+        <p>Three, a <b>Keep-card</b> — one folded card that holds both prints. Because two prints you can separate are just two photos. The card is what turns them into one object.</p>
+      </div>
+      <div class="cue"><b>[Action]</b> The four pack tabs are clickable. If you have time, switch two of them. Don't go through all four.</div>
+    </div>
+    <figure class="shot">
+      <img src="shots/04-product.jpg" alt="The comparison slider: left shows reality (a girl on a street), right shows possibility (the same girl on a film set), a draggable handle in the middle, four pack tabs above.">
+      <figcaption><b>Screen:</b> reality / possibility. This is the frame worth stopping on.</figcaption>
+    </figure>
   </div>
 </section>
 
 <section class="sheet">
-  <h3 class="beat">4:10–4:40 · A · Risks —— 主動交底，不要等他們問</h3>
-  <div class="beatmeta"><span><b>畫面</b> 05 · 風險</span><span><b>動作</b> 在這裡停久一點</span></div>
-  <div class="say">
-    <p><b>A：</b>我們自己列了四個會整死這件事的地方，和處理方法：</p>
-    <p><b>沒有人想再見到「沒走的路」</b> → 提示永遠向前，Parallel Annual 是收藏品，不是 regret 清單。</p>
-    <p><b>AI 生得出來不似</b> → 每個 pack 都是一個 style pack，不是通用 AI，<b>Fujifilm 自己就擁有這一層技術</b>。</p>
-    <p><b>一年後有人抄</b> → 外殼抄得到，<b>Phase 1 的韌體、每季的 What-If library、已建立的 residency 社群抄不到</b>。</p>
-    <p><b>私隱</b> → 逐人逐張逐次 press opt-in，不用客人相片做訓練，<b>任何 Parallel 印都不能當作物證</b>。</p>
+  <h3 class="beat"><span class="time">1:55</span><span class="who">A</span>Why nobody has done this</h3>
+  <div class="beatgrid">
+    <div>
+      <div class="say en">
+        <p><span class="who-in">A</span>You might ask — why not just an app? Why not phone AI?</p>
+        <p>Because <b>no app can print</b>. Phone AI can give you “what if”. It can't give you “what if, in my hand”. And Fujifilm's strength was never AI. It's the film, the chemistry, the ninety seconds.</p>
+        <p>We kept it deliberately narrow: take the thing they're already best at — printing — and add one new question to it.</p>
+      </div>
+      <p class="optional">[Optional line, if it feels like yours: “We think this fits Fujifilm not because it's the coolest thing, but because it's the thing they already know how to do.”]</p>
+    </div>
+    <figure class="shot">
+      <img src="shots/03-problem.jpg" alt="The problem section: headline A phone can show you a million versions of your life. None of them is a photograph. with a cafe table photo on the right.">
+      <figcaption><b>Screen:</b> 01 · The problem. The cafe photo is “today's reality”: one pack, ten prints, a drawer.</figcaption>
+    </figure>
   </div>
 
-  <h3 class="beat">4:40–5:00 · A · The Ask —— 收尾，講清楚要甚麼</h3>
-  <div class="beatmeta"><span><b>畫面</b> 06 · 投資額 → 撳「批准一個 90 日的香港 pilot」</span></div>
-  <div class="say">
-    <p><b>A：</b>我們要 <b>HK$46M，24 個月</b>，買四樣東西：<b>一個香港 pilot、一場 residency、一款新相紙、一個訂閱層。</b></p>
-    <p>頭 6 個月只燒約 HK$8M，而 <b>HK$1.5M 訂金在出貨之前已經入帳</b>。<b>這不是一個要燒三年才知道有沒有人要的軟件項目。</b></p>
-    <p><b>〔動作〕</b>指住右邊「三個叫停閘門」。如果第 6 個月 repeat 低於 40%，<b>我們自己停</b>；第 12 個月未到 6,000 部機，<b>我們自己停</b>。</p>
-    <p>我們不是來求資助開一間公司。<b>我們是想拿一紙批准，去印一些人已經想要留住的東西。</b></p>
-    <p>多謝各位。</p>
+  <h3 class="beat"><span class="time">2:10</span><span class="who">B</span>Hand over → the money</h3>
+  <div class="beatgrid">
+    <div>
+      <div class="say en">
+        <p><span class="who-in">B</span>Thanks A. I'll take the money.</p>
+        <p>Three prices: <b>camera HK$2,980</b>, <b>film pack HK$198</b>, <b>subscription HK$68 a month</b>.</p>
+        <p>The film pack needs one more sentence. A pack is 20 sheets printed as ten reality-and-possibility pairs, so that's HK$9.90 a photograph — 13% more than a normal pack.</p>
+        <p>Why are we comfortable charging that? Because <b>the price goes up 13%, but the number of photos people take goes up 50 to 100%</b>. The film makes everybody shoot twice as much. The camera and the subscription are how we get paid for that habit.</p>
+        <p><b>[Action]</b> Point at the chart. Year one HK$20.3 million, year two HK$130.4 million, year three HK$475.2 million. <b>HK$626 million over three years, EBITDA of HK$151 million in year three, and we're cash break-even in month 16.</b></p>
+        <p>Unit economics: LTV of HK$1,405 against CAC of HK$560 — <b>2.5 times, payback in under five months.</b></p>
+      </div>
+      <div class="cue"><b>[Action]</b> Pricing cards → the revenue chart. Don't read every number out; pick three.</div>
+    </div>
+    <figure class="shot">
+      <img src="shots/05-business.jpg" alt="The business case section: three pricing cards (HK$2,980 camera, HK$198 film, HK$68/mo subscription) above a three-year revenue bar chart.">
+      <figcaption><b>Screen:</b> 03 · Business case. The three cards are the three revenue lines; the full forecast table opens underneath.</figcaption>
+    </figure>
+  </div>
+
+  <h3 class="beat"><span class="time">2:45</span><span class="who">B</span>How it sells, and who buys</h3>
+  <div class="beatgrid">
+    <div>
+      <div class="say en">
+        <p><span class="who-in">B</span>How do we sell it? Four layers, and every one of them is built on something that already exists.</p>
+        <p><b>Layer one: “The Life You Didn't Live”</b> — a six-week residency in Hong Kong. 6,000 visitors, 4,200 completions, <b>3,400 permission-based sign-ups</b>, 60 press hits. HK$1.2 million.</p>
+        <p><b>Layer two: the deposit.</b> Of the first 6,000 cameras, 5,000 carry a refundable HK$300 deposit — so <b>HK$1.5 million lands before we ship a single unit</b>.</p>
+        <p><b>Layer three: the channel.</b> FOTOMAX — exclusive FUJIFILM distributor in Hong Kong and Macau since 1968, 54 stores, 330,000 members. A demonstration station in each, for six weeks. Event pilots run on instax Biz.</p>
+        <p><b>Layer four: referrals.</b> Every owner who brings in a buyer gets a free pair. Material cost, HK$12. No advertising spend.</p>
+        <p>And who's it for? <b>We're not looking for new customers.</b> There are 2.69 million active film buyers in six markets across our age range. What we want is <b>the people Fujifilm already sells film to, buying twice as much.</b></p>
+      </div>
+    </div>
+    <figure class="shot">
+      <img src="shots/06-market.jpg" alt="A gallery wall covered with instax prints under handwritten headings Reality, Possibility, People and Hong Kong, with visitors looking at it.">
+      <figcaption><b>Screen:</b> the residency wall. Every print on it is one person's reality next to another person's possibility — the wall is the whole campaign.</figcaption>
+    </figure>
   </div>
 </section>
 
-<!-- ======================= 台上備忘 ======================= -->
 <section class="sheet">
-  <h2 class="sec">台上備忘</h2>
-  <p class="secnote">唔使講出口，但每一格都要記得。</p>
+  <h3 class="beat"><span class="time">3:20</span><span class="who">C</span>Hand over → can we build it, and what kills it</h3>
+  <div class="beatgrid">
+    <div>
+      <div class="say en">
+        <p><span class="who-in">C</span>Thanks B. I'll take the part that decides whether this is real — can we actually build it, and what could kill it.</p>
+        <p>First, hardware. <b>Phase one needs zero new hardware.</b> The instax mini Evo 2 already has a 4.5-inch touchscreen — launched October 2026, US$289.95. We add one Parallel firmware mode. mini Link 3 with instax UP! and we're done. No mould, no new film size, no new supply chain.</p>
+        <p>Phase two is a Parallel edition of the Evo 2 with one addition: <b>a four-position What-If dial.</b> Place, Time, Life, Reunion. Because choosing which parallel life you want should be a turn of the wrist, not a menu. It costs almost nothing, and it's the difference between a feature and a product.</p>
+        <p>Then the four things we think could kill this. We wrote them down ourselves so that you don't have to ask:</p>
+        <p><b>Nobody wants to be reminded of the road not taken.</b> So every prompt points forward, and the yearly Parallel Annual is a book worth keeping, not a list of regrets.</p>
+        <p><b>The AI image might not look right.</b> So every pack is a style pack with its own lens language and film recipe — and <b>Fujifilm already owns that layer</b>. We're not here to compete with their AI.</p>
+        <p><b>Someone copies us within a year.</b> They can copy the shell. They can't copy the firmware, the library that updates every quarter, or the residency community we've already built.</p>
+        <p><b>And privacy</b> — a family photo nobody consented to. So opt-in is per person, per print, per press. We don't train on customer photos. And no Parallel print can ever be used as evidence of anything.</p>
+        <p>We'd rather make less money than print a photo that's almost real. <b>That's our choice, not a clause in a contract.</b></p>
+      </div>
+    </div>
+    <figure class="shot">
+      <img src="shots/07-ask.jpg" alt="The ask section: dark panel, HK$46m over 24 months on the left, two cards on the right — what Fujifilm gets back, and three kill gates.">
+      <figcaption><b>Screen:</b> 06 · The ask. Left is the number; the two cards on the right are C's part — the return and the gates.</figcaption>
+    </figure>
+  </div>
+
+  <h3 class="beat"><span class="time">4:25</span><span class="who">C</span>Close — what we're asking for</h3>
+  <div class="beatgrid">
+    <div>
+      <div class="say en">
+        <p><span class="who-in">C</span>To wrap up. We want <b>HK$46 million over 24 months</b>, for four things: <b>a Hong Kong pilot, a residency, a new film pack, and a subscription layer.</b></p>
+        <p>Only about HK$8 million of that gets burned in the first six months, and <b>HK$1.5 million of deposits lands before we ship anything</b>. This isn't a software project you fund for three years to find out whether anyone wants it.</p>
+        <p>And the part we care most about: <b>three kill gates. Month six, if repeat purchase is under 40%, we stop. Month twelve, if we haven't hit 6,000 cameras, we stop.</b> That's not a slide, that's in the contract.</p>
+        <p>So we're not here asking you to fund a new company. What we want is much smaller: <b>approve a ninety-day pilot in Hong Kong, and six weeks later we'll come back with an answer.</b></p>
+        <p>Thank you.</p>
+      </div>
+      <div class="cue"><b>[Action]</b> Stop on “approve a ninety-day pilot… and come back with an answer”. Then say nothing. Let them ask.</div>
+    </div>
+    <figure class="shot">
+      <img src="shots/08-hero-zh.jpg" alt="The Chinese version of the first screen: the same layout, headline 一刻。兩個現實。, camera product shot on the right.">
+      <figcaption><b>Screen:</b> the Chinese version. If a judge wants to see it, press 中文 in the top right — same layout, whole site switches.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sheet">
+  <h2 class="sec">Stage notes</h2>
+  <p class="secnote">Don't read this out. Just remember it.</p>
   <table>
-    <thead><tr><th>時間</th><th>畫面</th><th>一句話記憶點</th></tr></thead>
+    <thead><tr><th>Time</th><th>Who</th><th>Screen</th><th>Line to keep</th></tr></thead>
     <tbody>
-      <tr><td>0:00</td><td>Hero</td><td>「全世界只有一間公司有能力把未發生過的一刻變成實物」</td></tr>
-      <tr><td>0:45</td><td>問題</td><td>「instax 的全部產品線都是影完就完」</td></tr>
-      <tr><td>1:30</td><td>產品 / 對比器</td><td><b>拖一次把手</b> —— 一次快門，兩張相</td></tr>
-      <tr><td>2:20</td><td>Hardware</td><td>「第一期零新硬件」</td></tr>
-      <tr><td>2:40</td><td>商業案</td><td>「相紙令它多印一倍，其餘三條線在之上收錢」</td></tr>
-      <tr><td>3:40</td><td>銷售 / 市場</td><td>「我們要現有的客買多一倍相紙」</td></tr>
-      <tr><td>4:10</td><td>風險</td><td>「這四個會整死我們，我們自己寫了出來」</td></tr>
-      <tr><td>4:40</td><td>The Ask</td><td>「我們想拿一紙批准，去印一些人想留下的東西」</td></tr>
+      <tr><td>0:00</td><td>A</td><td>First screen</td><td>“There's exactly one company on earth that can print an alternative life”</td></tr>
+      <tr><td>0:50</td><td>A</td><td>Thirty seconds</td><td><b>Press and scroll</b> — let the numbers speak</td></tr>
+      <tr><td>1:25</td><td>A</td><td>Comparison</td><td><b>Drag once</b> — one press, two prints</td></tr>
+      <tr><td>1:55</td><td>A</td><td>Problem</td><td>“No app can print”</td></tr>
+      <tr><td>2:10</td><td>B</td><td>Business case</td><td>“Price up 13%, but they shoot twice as much”</td></tr>
+      <tr><td>2:45</td><td>B</td><td>Sales / market</td><td>“We're not looking for new customers”</td></tr>
+      <tr><td>3:20</td><td>C</td><td>Hardware + risks</td><td>“We wrote the four risks down ourselves”</td></tr>
+      <tr><td>4:25</td><td>C</td><td>The ask</td><td>“Approve a ninety-day pilot, and come back with an answer”</td></tr>
     </tbody>
   </table>
 
-  <div class="grid2" style="margin-top:8px">
+  <div class="grid2" style="margin-top:6px">
     <div class="box">
-      <h4>三個一定要做的動作</h4>
+      <h4>Three things you must do</h4>
       <ul class="clean">
-        <li>撳一次三十秒摘要（數字逐個點亮）</li>
-        <li>拖一次對比器</li>
-        <li>在「風險」停低，主動交底</li>
+        <li>Press the thirty-second summary once (press, then slow scroll)</li>
+        <li>Drag the comparison handle once</li>
+        <li>Slow down on the risks — get them out before they ask</li>
       </ul>
     </div>
     <div class="box">
-      <h4>一個不要做的動作</h4>
+      <h4>One thing not to do</h4>
       <ul class="clean">
-        <li>不要在 demo 期間解釋 CSS 和動畫 —— 一句「這個網站是我們自己寫的」就夠，隨即轉回商業</li>
+        <li>Don't explain the CSS or the animations during the demo. One sentence — “we built the site ourselves” — and straight back to the business</li>
       </ul>
     </div>
   </div>
+
+  <h2 class="sec">Handovers</h2>
+  <table>
+    <thead><tr><th>Where</th><th>Say</th></tr></thead>
+    <tbody>
+      <tr><td>End of 1:55</td><td>“…so doing it as an app isn't the point. I'll hand over to B for the money.”</td></tr>
+      <tr><td>Before 3:20</td><td>“…and that's the market. Whether we can build it, and what could kill it, is C.”</td></tr>
+      <tr><td>Before 4:25</td><td>“…and there are three kill gates, written into the contract. I'll finish.”</td></tr>
+    </tbody>
+  </table>
 </section>
 
-<!-- ======================= Q&A ======================= -->
+<!-- ======================= ENGLISH Q&A ======================= -->
 <section class="sheet">
-  <h2 class="sec">Q&amp;A 準備（12 條難題）</h2>
-  <p class="secnote">答法先講結論，再講理由，最後給數字或出處。每條控制在 30 秒內。</p>
+  <h2 class="sec">Q&amp;A — English</h2>
+  <p class="secnote">Answer in this order: the conclusion, then why, then the number or the source. Under 30 seconds each. You only need to remember the three keywords.</p>
 
   <div class="qa">
-    <h4 class="q">Q1 · 你們怎樣確保 AI 生成的相不會變成「假相片」？</h4>
-    <p class="a">每張 possibility 印的邊框<b>永久印住 POSSIBILITY</b>，而且是機器印出來的，不是 app 畫面。真實那一半永遠先印、永遠是主角。likeness 要逐張逐人 opt-in。<b>任何 Parallel 印都不能當作物證</b> —— 這是產品條件，不是免責條款。</p>
-    <p class="fact">事實基礎：Fujifilm 品牌建基於「相是真的」；我們的 reject criteria 就寫在網站的「風險」一節。</p>
+    <h4 class="q">Q1 · How do you stop the AI images becoming fake photos?</h4>
+    <p class="a en">People will worry about that, so we built three things in. <b>The second print has POSSIBILITY printed on the border, permanently.</b> The real one always prints first. And opt-in is per person, per print, per press. On top of that, <b>no Parallel print can ever be used as evidence of anything.</b> Fujifilm has sold photographs for decades and people believe a photo is real — we're not going to trade that for margin.</p>
+    <p class="fact">On the site: 05 · Risks, items one and two.</p>
   </div>
 
   <div class="qa">
-    <h4 class="q">Q2 · 相紙成本同 AI 成本會不會吃光毛利？</h4>
-    <p class="a">一個 pack：材料 HK$68、AI 生成 HK$18（每個 pack 30 次，每次 HK$0.60），售價 HK$198、淨收入 HK$138.60，<b>毛利 HK$52.60（38%）</b>。毛利比標準線低是<b>刻意</b>的 —— 差額就是用來支付 AI 成本。<b>相紙每張貴 13%，但每個客人多印一倍，所以收入增幅大過成本增幅。</b></p>
-    <p class="fact">Unit economics 全表在網站「完整單位經濟模型 —— 16 行」（可即場展開）。</p>
+    <h4 class="q">Q2 · Do the film and the AI costs eat the margin?</h4>
+    <p class="a en">They do eat about half of it — 38% gross margin, lower than a normal pack. That's on purpose, because we need room to pay for the AI. One pack: material HK$68, AI HK$18 (thirty generations at HK$0.60), sold at HK$198, net HK$138.60, gross profit HK$52.60. <b>But the photo costs 13% more while the customer shoots 50 to 100% more, so revenue grows faster than cost.</b></p>
+    <p class="fact">The full sixteen-line unit economics table opens on the site.</p>
   </div>
 
   <div class="qa">
-    <h4 class="q">Q3 · ¥3bn 產能擴建（2028 年才全面投產）會不會不夠用？</h4>
-    <p class="a">擴建令產能較 FY2026 高約 20%、較 FY2022 高約 70%，2028 年春季全面投產。<b>我們第一期只做香港：第三年 42 萬 packs、148 萬張相紙</b>，佔全球 instax 產能一個很小的百分比。<b>我們不是搶它的貨，是幫它開多一條需求。</b></p>
-    <p class="fact">來源：Fujifilm〈Fujifilm Reinforces Production Facilities for instax Films〉2026-10-20。</p>
+    <h4 class="q">Q3 · Is there enough film capacity? The ¥3bn expansion only opens in 2028.</h4>
+    <p class="a en">Yes, and we're not competing for the same film. After the expansion capacity is about 20% above FY2026. <b>In year three we're doing 420,000 packs — 1.48 million sheets</b> — a small slice of global instax capacity. <b>We're not taking volume away, we're adding a new reason to buy it</b>, which is exactly why they're expanding.</p>
+    <p class="fact">Source: Fujifilm, “Fujifilm Reinforces Production Facilities for instax Films”, 20 Oct 2026.</p>
   </div>
 
   <div class="qa">
-    <h4 class="q">Q4 · 為什麼不直接做手機 App？</h4>
-    <p class="a">因為<b>沒有一個 App 可以印相</b>。手機 AI 做得到「我本來可以」，但做不到「我拿住」。而 Fujifilm 的護城河正是<b>菲林本身</b> —— 藥水、顯影、九十秒。<b>做 App 是跟手機打；做相紙，是用它最強的東西。</b></p>
+    <h4 class="q">Q4 · Why not just make an app?</h4>
+    <p class="a en">Because <b>no app can print</b>. Phone AI gives you “what if”. It can't give you “what if, in my hand”. Building an app is fighting the phone on the phone's ground. Building a film pack uses the thing Fujifilm has been best at for twenty-five years — the emulsion and the ninety seconds.</p>
   </div>
 
   <div class="qa">
-    <h4 class="q">Q5 · 第一年為甚麼要燒 HK$8M？如果這個行為不存在呢？</h4>
-    <p class="a">所以我們<b>先有 residency，再有相機</b>。六星期、HK$1.2M，就測得到「會不會有人願意為另一個可能排隊」。<b>Kill gate 是寫在合約裏的：第 6 個月 repeat 低於 40%，我們自己停。</b></p>
+    <h4 class="q">Q5 · Year one burns HK$8M. What if the behaviour doesn't exist at all?</h4>
+    <p class="a en">Which is why we do the <b>residency before the camera</b>. Six weeks and HK$1.2M tells us whether people will queue for an alternative life. If they won't, we stop — <b>month six, repeat purchase under 40%, we stop ourselves</b>, and that gate is in the contract, not in a slide.</p>
   </div>
 
   <div class="qa">
-    <h4 class="q">Q6 · 三年 HK$626M 收入，裏面有多少是假設？</h4>
-    <p class="a">所有 unit economics、CAC、LTV、AI 成本、人口漏斗<b>都是我們自己的估算，網站內逐個標明「假設」，出處全部列出（16 條）</b>。<b>外部數字（¥200bn、+22.5%、54 間 FOTOMAX 門市、US$289.95 售價）全部是公開資料。</b></p>
+    <h4 class="q">Q6 · Of the HK$626M, how much is estimate?</h4>
+    <p class="a en">We separate it. <b>Every unit economic, CAC, LTV, AI cost and population funnel figure is our own estimate</b>, and each one is labelled as an assumption on the site. <b>Every external number is public</b> — ¥200bn, +22.5%, 54 FOTOMAX stores, the US$289.95 launch price. There are sixteen sources listed, and you can check every one.</p>
   </div>
 </section>
 
 <section class="sheet">
   <div class="qa" style="border-top:0;padding-top:0;margin-top:0">
-    <h4 class="q">Q7 · 現在已經有 Polaroid，也有手機 AI 生成，你們有甚麼不同？</h4>
-    <p class="a">Polaroid Mod 2026 年 10 月推出，TechRadar 的評語是「<b>比 AI 有趣一千倍</b>」—— 但它是<b>模擬、刻意反 AI</b>，它不做「另一個可能」。手機 AI 只在屏幕。而 instax 自己的 UP! 與 Biz 是工具，不是產品。<b>我們是唯一一個用真實菲林做「另一個可能」的方案。</b></p>
+    <h4 class="q">Q7 · Polaroid already exists, and phone AI already exists. What's different?</h4>
+    <p class="a en">Polaroid Mod launched in October. TechRadar's line on it was “<b>a thousand times more fun than AI</b>” — but it's <b>analog and deliberately anti-AI</b>; it doesn't do “another possibility”. Phone AI stays on the screen. And instax's own UP! and Biz are tools, not products. <b>We are the only proposal that makes “another possibility” out of real film.</b></p>
   </div>
 
   <div class="qa">
-    <h4 class="q">Q8 · 有同學可以做出類似的東西嗎？</h4>
-    <p class="a">外殼一定抄得到。抄不到的三樣：<b>Phase 1 的韌體、每季更新的 What-If library、已建立的 residency 社群與 FOTOMAX 關係</b>。但我們真正的護城河不是這些 —— <b>是 Fujifilm 自己的 film simulation 技術，一個做 style pack 的模型要好幾年才做得出來。</b></p>
+    <h4 class="q">Q8 · Could a student build something like this?</h4>
+    <p class="a en">The shell, yes. Three things, no: <b>the phase-one firmware, the What-If library that updates every quarter, and the residency community and channel relationship we've already built.</b> But the real moat isn't those. <b>It's Fujifilm's own film simulation technology</b> — a model that gives each pack its own look takes years to build.</p>
   </div>
 
   <div class="qa">
-    <h4 class="q">Q9 · 私隱和監管呢？</h4>
-    <p class="a">逐人逐張逐次 press opt-in；不用客人相片做訓練；生成模型與客戶資料分開；Parallel 印永久帶 POSSIBILITY 標記。<b>任何 Parallel 印都不能當作物證。</b>這是產品條件，不是免責條款。</p>
+    <h4 class="q">Q9 · What about privacy and regulation?</h4>
+    <p class="a en">Opt-in per person, per print, per press. We don't train on customer photographs. The generation model and customer data stay separate. Every Parallel print carries the POSSIBILITY mark. <b>No Parallel print can be used as evidence of anything.</b> This is a condition of the product, not a disclaimer.</p>
   </div>
 
   <div class="qa">
-    <h4 class="q">Q10 · 為甚麼不直接推全球？</h4>
-    <p class="a">因為<b>Phase 3 才出專用機身</b>。第一期零新硬件、零新相紙尺寸，<b>風險是可控的</b>。而且香港是全球最密集的相片文化市場，<b>residency 在香港做完，六星期就有答案</b>。</p>
+    <h4 class="q">Q10 · Why not launch globally straight away?</h4>
+    <p class="a en">Because <b>the dedicated body doesn't come until phase three</b>. Phase one has no new hardware and no new film size, so <b>the risk is small</b>. And Hong Kong is the densest photo culture in the world — <b>do the residency here and we have an answer in six weeks</b> instead of an estimate.</p>
   </div>
 
   <div class="qa">
-    <h4 class="q">Q11 · 如果 Fujifilm 不接受呢？</h4>
-    <p class="a"><b>第一期只需要它批准一個 firmware mode 加一盒新相紙 SKU。</b>萬一不批，我們六星期後就停手，損失 HK$8M —— 而我們已經有 3,400 個授權登記的名單可以獨立做。</p>
+    <h4 class="q">Q11 · What if Fujifilm says no?</h4>
+    <p class="a en">Phase one only needs them to approve <b>one firmware mode and one new film SKU</b>. It isn't a new product line for them. If they don't, we stop in six weeks having spent HK$8M — and we'll still have 3,400 permissioned sign-ups on a list we can run ourselves.</p>
   </div>
 
   <div class="qa">
-    <h4 class="q">Q12 · 你們想要甚麼？甚麼時候要？</h4>
-    <p class="a"><b>HK$46M，24 個月。</b>今日就想開始一個 <b>90 日的香港 pilot</b>。<b>最遲 30 日內開第一次 residency。</b></p>
+    <h4 class="q">Q12 · What do you want, and when do you want it?</h4>
+    <p class="a en"><b>HK$46 million over 24 months.</b> We want to start a <b>ninety-day Hong Kong pilot now</b>, and we want the first residency to open <b>within 30 days</b>.</p>
   </div>
 </section>
 
-<!-- ======================= 投票 / 禁忌 / 後備 ======================= -->
 <section class="sheet">
-  <h2 class="sec">觀眾投票定位（如主辦方有即場投票）</h2>
+  <h2 class="sec">English cue card</h2>
+  <p class="secnote">Print this and keep it in your hand. Lines only — don't read them out.</p>
+  <div class="cuecard">
+    <p><span class="who">A</span>Exactly one company on earth can print an alternative life — because they own the film.</p>
+    <p><span class="who">A</span>One press, two real instax prints. Same sheet, same chemistry, ninety seconds. The second one says POSSIBILITY.</p>
+    <p><span class="who">A</span>No app can print. A film pack uses the thing they've been best at for 25 years.</p>
+    <p><span class="who">B</span>Film HK$198 (13% more a photo, but they shoot twice as much) · camera HK$2,980 · pass HK$68/mo</p>
+    <p><span class="who">B</span>HK$626M over three years · break-even month 16 · LTV/CAC 2.5× · 2.69M film buyers, buy twice as much</p>
+    <p><span class="who">B</span>Four layers: residency → deposit → FOTOMAX's 54 stores → referrals</p>
+    <p><span class="who">C</span>Phase one: zero new hardware — a firmware mode on the Evo 2. Phase two: the four-position dial.</p>
+    <p><span class="who">C</span>Four risks we wrote ourselves: nobody wants the road not taken / AI won't look real / we'll get copied / privacy</p>
+    <p><span class="who">C</span>Kill gates are in the contract. Month six under 40% repeat, we stop ourselves.</p>
+    <p><span class="who">C</span>We want one small thing: approve a ninety-day pilot, and come back with an answer.</p>
+  </div>
+</section>
+
+<!-- ======================= PART 2 : CHINESE ======================= -->
+<section class="sheet">
+  <div class="part">
+    <h2>第二部分 · 中文後備稿</h2>
+    <p>英文係主稿。呢part係後備同自己讀用，內容同上面一樣，唔需要背。</p>
+  </div>
+
+  <h2 class="sec">90 秒版（中文）</h2>
+  <div class="say">
+    <p><span class="who-in">A</span>多謝各位。Fujifilm 的 Consumer Imaging 上一季升咗 22.5%，但當中幾乎冇一蚊收入係來自新嘢 —— 仍然係一部機、一盒菲林、一張相。</p>
+    <p>而家全世界最 viral 嘅相片行為，就係問 AI「我本來可以點」。Digital Camera World 今年 9 月講得好直白：<b>屏幕上面嘅 AI 圖，代替唔到手上嗰張實物印。</b></p>
+    <p>我哋嘅提案叫 <b>instax Parallel</b> —— <b>一次快門，印兩張真實 instax 相：一張係你影到嗰張，一張係你揀嗰張。</b>同一張相紙、同一種藥水、同样九十秒。</p>
+    <p>商業上好簡單：<b>每個 moment 燒兩張紙，每張相貴 13%，每個客人影多 50–100%。</b>呢個正正就係 Fujifilm 嗰個 ¥3bn 產能擴建要嘅貨。</p>
+    <p><b>HK$46M，24 個月。三年 HK$626M 收入，第 16 個月打和。</b></p>
+    <p><span class="who-in">C</span>第一期零新硬件，一個 firmware mode 加一盒新相紙就得。頭 6 個月只燒 HK$8M，第 6 個月 repeat 低過 40% 我哋自己停。<b>我哋想要嘅其實好簡單：批准我哋喺香港做九十日，六星期後拎住一個答案返嚟。</b></p>
+  </div>
+
+  <h2 class="sec">五分鐘講稿（中文）</h2>
+  <p class="secnote">同英文稿逐段對應。</p>
+
+  <h3 class="beat"><span class="time">0:00</span><span class="who">A</span>開場：先講一個行為</h3>
+  <div class="say">
+    <p><span class="who-in">A</span>多謝各位。喺講產品之前，我想先講一件大家最近都喺做嘅事。</p>
+    <p>過去一年半，最 viral 嘅相片唔係 filter，係人哋問 AI：<b>「如果當初揀咗另一樣會點？」</b>另一個年代、另一個結局、另一段人生。</p>
+    <p>有一句 Digital Camera World 嘅說話，我哋成日掛喺度，成份 proposal 都引用咗：<b>「An AI-generated image on a screen can't replicate that physical print to hold in your hands.」</b></p>
+    <p>所以呢個唔係 AI 夠唔夠好嘅問題，係物理嘅問題。呢啲圖永遠留喺屏幕。而全世界得一家公司做得到將另一段人生印落相紙 —— 因為菲林、藥水、九十秒，全部都喺佢手上。</p>
+  </div>
+
+  <h3 class="beat"><span class="time">0:50</span><span class="who">A</span>讓數字自己講</h3>
+  <div class="say">
+    <p><span class="who-in">A</span>我哋唔想净係用口講數字，所以將佢哋做咗入網站。你一路 scroll，六個數字會依次亮起，每個都由零數上去。</p>
+    <p>呢六個數，就係整份 proposal 嘅骨架：<b>HK$46M 投資額、三年 HK$626M 收入、三年 HK$303M 毛利、第 16 個月打和、第三年 54.8 萬個 pack 買家、每單位相紙收入 +13%。</b></p>
+  </div>
+
+  <h3 class="beat"><span class="time">1:25</span><span class="who">A</span>產品：一次快門，兩張相</h3>
+  <div class="say">
+    <p><span class="who-in">A</span>產品叫 <b>instax Parallel</b>。一部新相機，一款新相紙。撳一次快門，攞到<b>兩張真實 instax 相</b>，標準 54 × 86 mm。</p>
+    <p>第一張係真實發生嘅事。第二張係三個「可能」入面你揀嗰個 —— <b>邊框永久印住 POSSIBILITY</b>。唔係 app 畫面，係印出嚟嘅相。</p>
+    <p>三個決定：一，<b>格式唔變</b>，同你而家買緊嘅 sheet 一模一樣，冇新開模、冇新相紙尺寸。二，<b>三選一</b>，唔係無限生成 —— 封得住 compute 成本，亦令佢變成值得收藏嘅嘢。三，<b>Keep-card</b> —— 一張對摺卡裝住一對印，因為一對可以分開嘅印只係兩張相，卡先令佢變成一件物件。</p>
+  </div>
+
+  <h3 class="beat"><span class="time">1:55</span><span class="who">A</span>點解全世界未有人做過</h3>
+  <div class="say">
+    <p><span class="who-in">A</span>你可能會問：做 App 咪得啦？</p>
+    <p>因為<b>冇一個 App 印到相</b>。手機 AI 做得到「我本來可以」，做唔到「我攞住」。而 Fujifilm 最強嘅一直都唔係 AI，係菲林、藥水、九十秒。</p>
+    <p>我哋做得好克制：<b>用返佢最好嗰樣嘢（印相），加一個新問題（另一個可能）。</b></p>
+  </div>
+
+  <h3 class="beat"><span class="time">2:10</span><span class="who">B</span>交棒 → 商業案</h3>
+  <div class="say">
+    <p><span class="who-in">B</span>多謝 A，錢嘅部分我嚟。</p>
+    <p>三個價錢：<b>相機 HK$2,980、相紙 HK$198、訂閱 HK$68 一個月</b>。</p>
+    <p>相紙要解釋下：一盒 20 張，印成 10 對，每張 HK$9.90，比普通 pack 貴 13%。點解敢貴？因為<b>價升 13%，但客人影多 50–100%</b>。相紙令每個客人多印一倍相，機身同訂閱就係喺呢個習慣上面收錢。</p>
+    <p><b>〔動作〕</b>第一年 HK$20.3M、第二年 HK$130.4M、第三年 HK$475.2M，<b>三年 HK$626M，第三年 EBITDA HK$151M，第 16 個月打和</b>。LTV HK$1,405、CAC HK$560，<b>2.5 倍，4.8 個月回本</b>。</p>
+  </div>
+
+  <h3 class="beat"><span class="time">2:45</span><span class="who">B</span>點樣賣、賣畀邊個</h3>
+  <div class="say">
+    <p><span class="who-in">B</span>四層銷售，每一層都建基於已經存在嘅嘢。</p>
+    <p>第一層 <b>The Life You Didn't Live</b> —— 六星期香港 residency，6,000 人訪、4,200 完成、<b>3,400 個有授權嘅登記</b>、60 篇媒體報道，HK$1.2M。第二層 <b>訂金</b>：首批 6,000 部收 HK$300 可退訂金，<b>HK$1.5M 喺出貨之前入帳</b>。第三層 <b>渠道</b>：FOTOMAX，Fujifilm 自 1968 年起港澳獨家代理，54 間門市、33 萬會員。第四層 <b>推薦</b>：每介紹一位送一對，成本 HK$12，零廣告費。</p>
+    <p>賣畀邊個？<b>我哋唔係搵新客。</b>六個市場有 269 萬活躍買相紙嘅人，我哋要嘅係 <b>Fujifilm 而家已經賣緊相紙嘅客，買多一倍相紙</b>。</p>
+  </div>
+
+  <h3 class="beat"><span class="time">3:20</span><span class="who">C</span>交棒 → 點解做到，同埋有咩風險</h3>
+  <div class="say">
+    <p><span class="who-in">C</span>多謝 B。我接住講決定呢件事係咪真嘅嗰 part —— 做唔做到，同有咩會整死佢。</p>
+    <p>硬件：<b>第一期零新硬件</b>。instax mini Evo 2 本身已經有 4.5 吋觸控屏（2026 年 10 月推出，US$289.95），加一個 Parallel 韌體模式就得。<b>冇開模、冇新相紙尺寸、冇新供應鏈。</b>第二期先出 Parallel 版 Evo 2，加一個四格 What-If 轉盤 —— <b>揀邊個平行世界，變成扭一下手腕，唔係開個 menu</b>。</p>
+    <p>四個風險我哋自己寫咗出嚟，等你哋唔使問：<b>冇人想再見到「冇行嘅路」</b>（所以提示全部向前，Parallel Annual 係一本值得收藏嘅簿）；<b>AI 張出嚟唔似</b>（所以每個 pack 都有自己嘅鏡頭語言同膠片配方，<b>呢層技術 Fujifilm 自己有</b>）；<b>一年後有人抄</b>（外殼抄得倒，韌體、每季嘅 library、已建立嘅社群抄唔倒）；<b>私隱</b>（逐人逐張逐次 opt-in，唔用客人相片做訓練，任何 Parallel 印都唔可以當作物證）。</p>
+    <p><b>我哋寧願少啲收入，都唔會印一張似真非真嘅相出嚟。呢個係我哋自己嘅選擇，唔係寫喺合約度。</b></p>
+  </div>
+
+  <h3 class="beat"><span class="time">4:25</span><span class="who">C</span>收尾：我哋要甚麼</h3>
+  <div class="say">
+    <p><span class="who-in">C</span>總結。我哋要 <b>HK$46M、24 個月</b>，買四樣嘢：<b>一個香港 pilot、一場 residency、一款新相紙、一個訂閱層</b>。</p>
+    <p>頭 6 個月只燒約 HK$8M，而 <b>HK$1.5M 訂金喺出貨之前已經入帳</b>。</p>
+    <p>最重要嗰句：<b>三個叫停閘門 —— 第 6 個月 repeat 低過 40%，我哋自己停；第 12 個月未去到 6,000 部機，我哋自己停。</b>呢個唔係講吓，係寫落合約。</p>
+    <p>所以我哋唔係嚟求資助開一間公司。我哋想要嘅其實好簡單 —— <b>批准我哋喺香港做九十日，六星期之後，拎住一個答案返嚟。</b></p>
+    <p>多謝各位。</p>
+  </div>
+
+  <h2 class="sec">Q&amp;A（中文速記）</h2>
   <table>
-    <thead><tr><th>準則</th><th>我們的定位</th></tr></thead>
+    <thead><tr><th>問題</th><th>關鍵句</th></tr></thead>
     <tbody>
-      <tr><td>原創性</td><td><b>全球沒有任何相機可以一次快門印兩張實體相</b>（but-for 一句）</td></tr>
-      <tr><td>商業潛力</td><td>HK$626M 三年收入、¥3bn 產能擴建要的貨、2.69M 現成客</td></tr>
-      <tr><td>執行</td><td>Phase 1 零新硬件 · HK$46M · 有 kill gate · 有 FOTOMAX 渠道</td></tr>
-      <tr><td>對 Fujifilm</td><td>唯一一個令客戶<b>多印一倍相</b>的產品</td></tr>
+      <tr><td>AI 生成嘅相會唔會變假相片？</td><td>邊框永久印 POSSIBILITY；真實嗰半先印；逐人逐張 opt-in；<b>任何 Parallel 印唔可以當作物證</b></td></tr>
+      <tr><td>成本會唔會食晒毛利？</td><td>會食一半（38%），係刻意；<b>價升 13%、客人影多 50–100%</b>，收入加得比成本快</td></tr>
+      <tr><td>產能夠唔夠？</td><td>第三年 42 萬 packs、148 萬張相紙，只佔全球一小部分；<b>我哋係幫佢開多一條需求</b></td></tr>
+      <tr><td>點解唔做 App？</td><td><b>冇一個 App 印到相</b>；做菲林就係用返佢最強嗰樣嘢</td></tr>
+      <tr><td>如果個行為唔存在？</td><td><b>先 residency 後相機</b>，六星期測到；<b>第 6 個月 repeat 低過 40% 我哋自己停</b></td></tr>
+      <tr><td>幾多係估嘅？</td><td>所有 unit economics、CAC、LTV 係我哋估算並標明「假設」；<b>外部數字全部公開，16 條出處</b></td></tr>
+      <tr><td>同 Polaroid / 手機 AI 有咩分別？</td><td>Polaroid Mod 係模擬、反 AI；手機 AI 停喺屏幕；<b>我哋係唯一用真實菲林做「另一個可能」</b></td></tr>
+      <tr><td>同學抄唔抄到？</td><td>外殼抄到，韌體、每季 library、社群抄唔到；<b>真正壁壘係 Fujifilm 嘅 film simulation 技術</b></td></tr>
+      <tr><td>私隱監管？</td><td>逐人逐張逐次 opt-in；唔用客人相片做訓練；<b>任何 Parallel 印唔可以當作物證</b></td></tr>
+      <tr><td>點解唔推全球？</td><td><b>第三期先出專用機身</b>，第一期風險細；香港做完 residency 六星期就有答案</td></tr>
+      <tr><td>Fujifilm 唔接受？</td><td>第一期只要一個 firmware mode 加一盒新相紙 SKU；<b>停手都仲有 3,400 個授權名單</b></td></tr>
+      <tr><td>想要咩？幾時？</td><td><b>HK$46M / 24 個月</b>；今日開始 90 日 pilot，<b>30 日內開第一次 residency</b></td></tr>
     </tbody>
   </table>
-  <p class="big" style="margin:16px 0 6px">拉票句：「不需要相信 AI 有多神 —— 你只需要相信 Fujifilm 已經有的東西：菲林、藥水、二十五年的相機工藝。<b>我們只是幫它多印一張。</b>」</p>
+
+  <h2 class="sec">中文提示卡</h2>
+  <div class="cuecard">
+    <p><span class="who">A</span>全世界得 Fujifilm 做得到將未發生過嘅事變成實物，因為佢有菲林。</p>
+    <p><span class="who">A</span>一次快門，兩張真實 instax 相。同一張相紙、同一種藥水、九十秒。第二張永久印住 POSSIBILITY。</p>
+    <p><span class="who">A</span>冇一個 App 印到相。做菲林，就係用返佢最強嗰樣嘢。</p>
+    <p><span class="who">B</span>相紙 HK$198（每張貴 13%，但客人影多一倍）· 相機 HK$2,980 · 訂閱 HK$68／mo</p>
+    <p><span class="who">B</span>三年 HK$626M · 第 16 個月打和 · LTV／CAC 2.5× · 269 萬現成客，買多一倍</p>
+    <p><span class="who">B</span>四層：residency → 訂金 → FOTOMAX 54 間門市 → 推薦</p>
+    <p><span class="who">C</span>第一期零新硬件 —— Evo 2 加一個韌體模式。第二期先加四格 What-If 轉盤。</p>
+    <p><span class="who">C</span>四個位我哋自己寫咗出嚟：冇人想見沒走的路 / AI 唔似 / 會被抄 / 私隱</p>
+    <p><span class="who">C</span>Kill gate 寫咗喺合約裏。第 6 個月 repeat 低過 40%，我哋自己停。</p>
+    <p><span class="who">C</span>我哋想要嘅好簡單：批准我哋喺香港做九十日，拎住一個答案返嚟。</p>
+  </div>
+</section>
+
+<!-- ======================= PART 3 : OPS ======================= -->
+<section class="sheet">
+  <h2 class="sec">觀眾投票（如主辦方有即場投票）</h2>
+  <table>
+    <thead><tr><th>準則</th><th>講法</th></tr></thead>
+    <tbody>
+      <tr><td>原創性</td><td><b>全球冇任何相機可以一次快門印兩張實體相</b></td></tr>
+      <tr><td>商業潛力</td><td>HK$626M 三年收入、¥3bn 產能擴建要嘅貨、269 萬現成客</td></tr>
+      <tr><td>執行</td><td>第一期零新硬件 · HK$46M · 有 kill gate · 有 FOTOMAX 渠道</td></tr>
+      <tr><td>對 Fujifilm</td><td>唯一一個令客戶<b>多印一倍相</b>嘅產品</td></tr>
+    </tbody>
+  </table>
+  <p class="big" style="margin:14px 0 6px">拉票句：「唔使相信 AI 有幾神。你只需要相信 Fujifilm 已經有嘅嘢 —— 菲林、藥水、二十五年的相機工藝。<b>我哋只係幫佢多印一張。</b>」</p>
 
   <h2 class="sec">不要講的東西</h2>
   <div class="warn">
     <ul class="clean">
-      <li><b>不要</b>講「我們用 AI 幫你寫了網站」—— 最多一句「網站是我們自己寫的」，隨即轉回商業</li>
-      <li><b>不要</b>講「這個概念很革命性 / 很 disruptive」—— 講「一次快門，兩張相」</li>
-      <li><b>不要</b>承諾「AI 會越來越強」—— 講「格式不變，所以風險是可控的」</li>
-      <li><b>不要</b>講沒有出處的數字（例如「全球有十億人想這樣做」）</li>
-      <li><b>不要</b>同時開兩個視窗同時滾（評審會看不過來）</li>
-      <li><b>不要</b>讀出處清單 —— 評審想問才講</li>
+      <li><b>不要</b>講「我哋用 AI 幫你寫咗網站」—— 最多一句「網站係我哋自己寫嘅」，跟住即刻轉返去商業</li>
+      <li><b>不要</b>講「呢個概念好革命性」—— 講「一次快門，兩張相」</li>
+      <li><b>不要</b>承諾「AI 會越嚟越強」—— 講「格式唔變，所以風險係細嘅」</li>
+      <li><b>不要</b>講冇出處嘅數字（例如「全球有十億人想咁做」）</li>
+      <li><b>不要</b>同時開兩個視窗同時 scroll</li>
+      <li><b>不要</b>讀出處清單 —— 評審想問先講</li>
+      <li><b>不要</b>三人同時講 —— 一個講，另外兩個望住佢</li>
+      <li><b>不要</b>講成段 product spec —— 評審要 spec 會自己撳網站睇</li>
     </ul>
   </div>
 
-  <h2 class="sec">如果出事（後備方案）</h2>
+  <h2 class="sec">如果出事</h2>
   <table>
     <thead><tr><th>情況</th><th>做法</th></tr></thead>
     <tbody>
-      <tr><td>現場 wifi 死</td><td>立即切去手機／另一部機的本地鏡像（提早 screenshot 了 8 屏），口述照樣，<b>不要停</b></td></tr>
-      <tr><td>網站掛了</td><td>讀出 submission description 的 143 字版本（內容一樣，聽眾不會覺得中斷）</td></tr>
-      <tr><td>投影機解析度不夠</td><td>撳 <code>Ctrl + −</code> 縮到 80%，文字反而更清；不要靠行前指着細字</td></tr>
-      <tr><td>demo 拖不動</td><td>用方向鍵或直接說「這個位可以拖」，不要現場 debug</td></tr>
-      <tr><td>時間被壓到 3 分鐘</td><td>只講 Hero → 產品（拖一次對比器）→ 商業案數字 → The Ask，其餘跳過</td></tr>
-      <tr><td>評審想看中文</td><td>現場撳右上角「中文」，整個網站即時變中文；稿照講，但把關鍵句改用中文</td></tr>
+      <tr><td>現場 wifi 死</td><td>即刻切去手機／另一部機嘅本地鏡像（提早 screenshot 咗 8 屏），口述照樣，<b>唔好停</b></td></tr>
+      <tr><td>網站掛咗</td><td>讀出 143 字嘅 project description（內容一樣，聽眾唔會覺得中斷）</td></tr>
+      <tr><td>投影機唔清</td><td>撳 <code>Ctrl + −</code> 縮到 80%，文字反而更清</td></tr>
+      <tr><td>demo 拖唔到</td><td>用方向鍵，或者直接話「呢個位可以拖」，唔好現場 debug</td></tr>
+      <tr><td>時間壓到 3 分鐘</td><td>淨講 Hero → 對比器（拖一次）→ 商業案三個數字 → The Ask</td></tr>
+      <tr><td>評審想睇中文</td><td>撳右上角「中文」，成個網站即時變中文</td></tr>
+      <tr><td>講到一半唔記得</td><td>望住台上備忘表，或者直接話「我哋跳去數字」—— 唔好停頓超過兩秒</td></tr>
+      <tr><td>有人問你唔知嘅嘢</td><td>「嗰個我哋未算過，我哋會後補一份數字畀你」—— <b>唔好估</b></td></tr>
     </tbody>
   </table>
 </section>
 
-<!-- ======================= 提示卡 ======================= -->
 <section class="sheet">
-  <h2 class="sec">一頁紙提示卡</h2>
-  <p class="secnote">可以印出來拿在手上。只寫關鍵句，講的時候不要照讀。</p>
-  <div class="cuecard">
-    <p><span class="who">A</span>全世界只有一間公司有能力把「未發生過的一刻」變成實物 —— 因為只有它有菲林。</p>
-    <p><span class="who">B</span>instax 全部產品線都是影完就完；Fujifilm 自己的 AI 全部都是工具，沒有一個令人多印一張。</p>
-    <p><span class="who">A</span>一次快門，兩張真實 instax 相。同一張相紙、同一種藥水、九十秒。第二張永久印住 POSSIBILITY。</p>
-    <p><span class="who">A</span>第一期零新硬件 —— Evo 2 加一個韌體模式。第二期才加一個四格 What-If 轉盤。</p>
-    <p><span class="who">B</span>相紙 HK$198（每張貴 13%，但客人多印一倍）· 機身 HK$2,980 · 訂閱 HK$68／mo（毛利 94%）</p>
-    <p><span class="who">B</span>三年 HK$626M · 第 16 個月打和 · LTV／CAC 2.5×</p>
-    <p><span class="who">B</span>四層銷售：residency → 訂金 → FOTOMAX 54 間門市 → 推薦</p>
-    <p><span class="who">A</span>四個會整死我們的地方，我們自己寫了出來：沒人想見到沒走的路 / AI 不似 / 會被抄 / 私隱</p>
-    <p><span class="who">A</span>HK$46M、24 個月，買一個香港 pilot、一場 residency、一款新相紙。</p>
-    <p><span class="who">A</span>Kill gate 寫在合約裏。第 6 個月 repeat 低於 40%，我們自己停。</p>
-    <p><span class="who">A</span>我們不是來求資助開公司。我們是想拿一紙批准，去印一些人已經想留下的東西。</p>
-  </div>
-
   <h2 class="sec">交件與賽後</h2>
   <ul class="clean">
     <li>交件：<a href="https://comp.hackbiz.tech/submit">comp.hackbiz.tech/submit</a> → 貼 <a href="https://instax-parallel.vercel.app">https://instax-parallel.vercel.app</a></li>
-    <li>Project description 用 A 版（143 字，見 <code>notes/submission.md</code>）；Team name 建議 <b>Parallel</b>，Project title <b>instax Parallel</b></li>
+    <li>Description 用 A 版（143 字，見 <code>notes/submission.md</code>）；Team name 建議 <b>Parallel</b>，Project title <b>instax Parallel</b>，Student names 記得加埋第三位</li>
     <li><b>賽後撤銷個 GitHub classic PAT</b>（<code>ghp_…</code>，scope 包含 delete_repo）</li>
     <li><b>不要重新 connect Vercel 同 git</b> —— 會再搶走 production alias，網址會 404</li>
   </ul>
+
+  <h2 class="sec">Before you walk on</h2>
+  <div class="box">
+    <h4>十秒自我檢查</h4>
+    <ul class="clean">
+      <li>我知唔知第一句要講咩？—— 「Before I talk about the product, I want to talk about something all of us have been doing.」</li>
+      <li>我記唔記得三個動作？—— 撳三十秒摘要、拖對比器、喺風險停低</li>
+      <li>如果只剩 90 秒？—— 用 90 秒版，唔好即場改</li>
+      <li>我知唔知點交畀下一位？—— 講完一句「I'll hand over to B for the money」就停</li>
+    </ul>
+  </div>
 </section>
 
 </div>
