@@ -10,7 +10,10 @@
 
 ## 硬性規則（不要違反）
 
-1. **純靜態站**：只有 `site/index.html` + `site/styles.css`（+ 必要時少量 `site/app.js`）。
+0. **交付物必須喺 Buildwise**（官方要求）：`https://buildwise.diy/` → Build Mode → Deploy → 公開網址，
+   15:30 交 Projection 網址。詳見 `BUILDWISE.md`。本機 `site/` 係**文案草稿 + 離線備份 + 截圖來源**，
+   唔係交付物（但如果 Buildwise 出事，佢就係後備）。
+1. **本機 `site/` 保持純靜態**：只有 `site/index.html` + `site/styles.css`（+ 必要時少量 `site/app.js`）。
    不用 build step、不用 npm、不用框架、不引用 CDN。現場 Wi‑Fi 不穩，網站必須離線可開。
 2. **素材本地化**：圖形用 CSS/SVG inline 或 `site/assets/` 內的本機檔案；不要 hotlink 外部圖片。
    字體用 system font stack（`-apple-system, "PingFang HK", "Noto Sans HK", sans-serif`）。
