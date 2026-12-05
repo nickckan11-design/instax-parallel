@@ -29,10 +29,12 @@
       if (d < bd) { bd = d; best = s.id; }
     });
     if (best) {
-      var want = zh ? best.replace(/^zh-/, '') : best;
+      /* compare the bare section key on both sides:
+         '#zh-money' -> 'money' and 'zh-money' -> 'money' */
+      function key(s) { return (s || '').replace(/^#/, '').replace(/^zh-/, ''); }
+      var want = key(best);
       navLinks.forEach(function (a) {
-        var href = a.getAttribute('href') || '';
-        if (href.replace(/^#zh-/, '') === '#' + want) a.setAttribute('aria-current', 'true');
+        if (key(a.getAttribute('href')) === want) a.setAttribute('aria-current', 'true');
         else a.removeAttribute('aria-current');
       });
     }

@@ -534,6 +534,9 @@ SCRIPT = """
     });
     try{ localStorage.setItem('insta-parallel-lang', l); }catch(e){}
     btn.setAttribute('aria-label', l==='zh' ? 'Switch to English' : '切换至中文');
+    /* the page height changed: re-run every scroll handler so the reading
+       progress line and the active nav link follow the new layout */
+    try{ window.dispatchEvent(new Event('scroll')); }catch(e){}
   }
 
   var saved='en';

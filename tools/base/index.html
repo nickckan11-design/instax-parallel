@@ -1193,15 +1193,14 @@ footer{border-top:1px solid var(--rule);padding:clamp(44px,6vw,70px) 0 40px;back
     });
     set(50);
   }
-  // ---- sticky nav active state ----
-  var nav=document.querySelector('.nav'), secs=[].slice.call(document.querySelectorAll('main section[id]')), links={};
-  [].slice.call(document.querySelectorAll('.nav__links a')).forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  // ---- sticky nav chrome ----
+  // The active-link underline is driven by motion.js through aria-current,
+  // which is language-aware (EN ids vs zh- ids). Here we only handle the
+  // nav's own bottom hairline.
+  var nav=document.querySelector('.nav');
   var t=null;
   function onScroll(){
     if(nav) nav.style.borderBottomColor=window.scrollY>8?'#DED9CE':'#EDE9E0';
-    var best=null,bd=1e9;
-    secs.forEach(function(s){var d=Math.abs(s.getBoundingClientRect().top-140); if(d<bd){bd=d;best=s.id;}});
-    Object.keys(links).forEach(function(k){links[k].style.borderBottomColor=(k===best)?'#0E6B45':'transparent';});
   }
   window.addEventListener('scroll',function(){if(t)return;t=setTimeout(function(){t=null;onScroll();},80);},{passive:true});
   onScroll();
