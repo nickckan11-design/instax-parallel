@@ -85,6 +85,10 @@ ZH 層 901–1200px 溢出、`.ln` class 同 SVG 圖表撞名、`transform` 唔�
 
 **目前結果：0 BUG / 0 WARN。**
 
+後來加多咗兩條規則：
+- **i18n 覆蓋**：任何可見文字如果冇 `data-zh`，即報 BUG（確保中文版冇漏譯）。
+- **英文版不得混入中文**：一次批量字串替換曾經把「Phase 2」換成「第二期」，令英文正文變成中英夾雜；新規則會掃描英文正文入面嘅中文字符並報 BUG。
+
 ---
 
 ## 4. 實機量測
@@ -92,11 +96,11 @@ ZH 層 901–1200px 溢出、`.ln` class 同 SVG 圖表撞名、`transform` 唔�
 | 指標 | 數值 |
 |---|---|
 | 頁面大小（`index.html`，單檔） | 97 KB |
-| 圖片 | 6 張，1.8 MB（已壓到 1500px / q76） |
+| 圖片 | 11 張，4.3 MB（已壓到 1500px / q78；首屏只載入 1 張，其餘 lazy） |
 | 外部請求 | **0**（冇 CDN、冇字體、冇追蹤） |
-| 頁面高度（1440 闓） | 9,868 px ≈ 11 屏 |
-| 橫向溢出 | 320 / 375 / 414 / 768 / 1024 / 1280 / 1440 / 1920 px × EN + 中文 = **全部 0** |
-| 圖片載入 | 16 個 `<img>` 全部 200，無壞圖 |
+| 頁面高度（1440 闓） | 11,222 px ≈ 12 屏（英文）／10,545 px（中文） |
+| 橫向溢出 | 320 / 375 / 414 / 768 / 1024 / 1440 px × EN + 中文 = **全部 0** |
+| 圖片載入 | 11 個 `<img>` 全部 200，無壞圖 |
 | 語言切換 | 原地換字，版面、scroll 位置、slider 狀態全部保留 |
 | reduced-motion | 關閉所有 reveal / 漂浮 / count-up，內容仍然完整可見 |
 | 列印 | 專用 print stylesheet（深色帶轉白底、details 展開、URL 附註） |
@@ -125,7 +129,7 @@ VERCEL_TOKEN=… python3 tools/deploy-vercel.py instax-parallel
 
 ## 6. 仲差嘅嘢 / 下一步
 
-1. **產品相片（等緊生成）**：現時 hero 用 SVG 畫嘅產品圖；一旦收到真實 product render，改 `tools/base/index.html` 個 `<svg class="float">` 換成 `<img>` 就得（提示見 `notes/image-prompts.md`）。
-2. **隊名 / 姓名 / 電郵**：footer 而家用中性措辭，填返真名會更有可信度。
-3. **交件**：https://comp.hackbiz.tech/submit → 貼 https://instax-parallel.vercel.app
+1. **產品相片（已完成）**：9 張生成圖已接入 —— hero 產品照（米白配綠機身）、整套平鋪、出片口特寫、Keep-card、轉盤特寫、茶記枱面、香港街頭、一對印相、3/4 機身照。提示稿留底在 `notes/image-prompts.md`。
+2. **隊名 / 姓名 / 電郵**：footer 而家用中性措辭（「學生團隊」），有需要可以填真名。
+3. **交件**：https://comp.hackbiz.tech/submit → 貼 https://instax-parallel.vercel.app ，description 用 `notes/submission.md` 內嘅 A 版。
 4. **賽後**：撤銷 個 GitHub classic PAT（`ghp_…`，scope 包含 admin:enterprise / delete_repo），並且唔好重新 connect git（會再搶走 production alias）。
