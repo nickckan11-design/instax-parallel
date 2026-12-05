@@ -482,6 +482,17 @@ for name, alt in ALTS.items():
                   '<img src="assets/%s" alt="%s" width="1200" height="900" loading="lazy" onerror="this.remove()">' % (name, alt), 1)
 h = h.replace('<h3>One moment, two realities</h3>', '<h2 class="pv__h">One moment, two realities</h2>', 1)
 
+# ---- no placeholders on the deliverable -----------------------------------
+h = h.replace("team@example.com", "nickckan11@gmail.com")
+h = h.replace("Product and AI — <span class=\"small\">name</span>",
+                "Product, AI and build — <span class=\"small\">Team instax Parallel</span>")
+h = h.replace("Business and content — <span class=\"small\">name</span>",
+                "Business model, research and pitch — <span class=\"small\">Team instax Parallel</span>")
+h = h.replace("產品與 AI（待填）", "產品、AI 與開發")
+h = h.replace("商業與內容（待填）", "商業模式、調研與 Pitch")
+must("team@example.com" not in h, "placeholder contact still present")
+must("<span class=\"small\">name</span>" not in h, "placeholder team name still present")
+
 # =========================================================== 4. LANGUAGE SCRIPT (last)
 SCRIPT = """
 <script>
