@@ -42,12 +42,14 @@ for href in set(re.findall(r'href="#([^"]+)"', h)):
 # The page holds both languages in one DOM: every piece of visible text must
 # carry a data-zh attribute (or live inside an element that does).
 TRANSLATABLE = re.compile(r"<(p|h1|h2|h3|h4|li|td|th|span|b|strong|em|a|button|figcaption|summary|label|option)\b[^>]*>([^<]{2,})")
+# the visible page only: ignore inline scripts and styles
+_visible = re.sub(r"<(script|style)\b.*?</\1>", " ", h, flags=re.S)
 BRAND = {"instax Parallel", "EN", "中文", "instax", "FUJIFILM", "Fujifilm",
          "FUJIFILM Holdings", "Digital Camera World", "TechRadar", "FOTOMAX (CHKP, HKEX 1123)",
          "instax mini Evo 2", "instax Link 3 + UP!", "instax Biz", "Parallel Pack", "Parallel Pass",
          "Parallel Edition Evo 2", "instax", "Parallel"}
 missing = 0
-for m in TRANSLATABLE.finditer(h):
+for m in TRANSLATABLE.finditer(_visible):
     tag, text = m.group(1), m.group(2).strip()
     if not text:
         continue
@@ -63,7 +65,7 @@ for m in TRANSLATABLE.finditer(h):
     if "data-zh=" in tagtext:
         continue
     # is it inside a data-zh ancestor?  (look back for the nearest open tag)
-    before = h[:m.start()]
+    before = _visible[:m.start()]
     open_tags = re.findall(r"<(/?)([a-z0-9]+)[^>]*>", before)
     depth = collections.Counter()
     covered = False

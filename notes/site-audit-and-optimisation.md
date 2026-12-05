@@ -133,3 +133,45 @@ VERCEL_TOKEN=… python3 tools/deploy-vercel.py instax-parallel
 2. **隊名 / 姓名 / 電郵**：footer 而家用中性措辭（「學生團隊」），有需要可以填真名。
 3. **交件**：https://comp.hackbiz.tech/submit → 貼 https://instax-parallel.vercel.app ，description 用 `notes/submission.md` 內嘅 A 版。
 4. **賽後**：撤銷 個 GitHub classic PAT（`ghp_…`，scope 包含 admin:enterprise / delete_repo），並且唔好重新 connect git（會再搶走 production alias）。
+
+---
+
+## 7. 第三輪升級：大型 AI 產品官網感（2026-12-05 晚）
+
+### 7.1 視覺
+
+| 改動 | 效果 |
+|---|---|
+| **Hero 改成深色發光舞台** | 底色 `#100E0A` + 四層緩慢漂移嘅 radial aurora（30s）+ SVG 膠片顆粒 + 淡格線 + 跟游標嘅光暈（420px circle，跟 pointer 移動） |
+| **標題漸變字** | 「Two realities.」用 220% 漸變 + 11s sheen 動畫（`@supports background-clip:text` 包住，唔支援就退回純色） |
+| **浮動藥丸導航** | 桌面版 nav 由 full-width bar 改成 `position:fixed` 嘅深色玻璃藥丸（圓角 999px、blur 18px、內陰影），閱讀進度線藏喺藥丸底部 |
+| **逐字揭示** | 每個章節標題按原空白分段拆成詞／中文字，進場時逐個由下往上浮現（中文 24ms/字、上限 640ms；英文 14ms/詞、上限 460ms） |
+| **圖片揭幕** | 每張相片由 `clip-path: inset(0 0 100% 0)` + scale(1.07) 揭開 |
+| **卡片游標光** | 每張卡 `.card/.persona/.step/.risk` 都有跟游標嘅 radial gradient（`--mx/--my`） |
+| **磁吸按鈕** | `.btn` 跟游標位移（水平 0.14、垂直 0.22 倍），離開自動復位 |
+| **Hero 視差** | 產品圖隨 scroll 慢速下沉（最多 70px） |
+| **Bento 排版** | 「點樣賣：四層」由 4 等分改成 4+2 / 2+4 不對稱 bento |
+| **其他** | 段落標籤綠線自己畫出、details 嘅「+」打開時旋轉、未載入嘅相片用紙色底（唔會出現白洞） |
+
+### 7.2 呢一輪捉到嘅 bug
+
+1. **逐字揭示抽走咗空格** —— `Five revenue lines` 變成 `Fiverevenuelines`（word span 之間冇空白節點）。修：每個詞 span 之後補返一個真實空格。
+2. **中文標題嘅標點被吞** —— tokenizer 冇匹配全形標點，「手機可以給你…，但沒有…」變成「手機可以給你…但沒有…」。修：重寫 tokenizer —— 先按原本空白分段，中文段逐字拆但**標點黏喺前一個字**，再按原本分段用單空格接回。**語句一個字都唔會改**（審查腳本已加規則核對）。
+3. **Bento 第一張卡變成巨大空卡** —— `grid-auto-rows:1fr` + `span 2` 令佢撐到兩行高。修：改用 6 欄、4+2 / 2+4 排列。
+4. **Hero 上面有一條淺色邊** —— fixed 導航之上露出 body 底色。修：桌面版 nav 改 `position:fixed`，hero 補 `padding-top`。
+5. **審查腳本自己出錯** —— i18n 掃描改用「去掉 script/style 後嘅可見頁面」，但深度計算仲用原始 HTML，offset 對唔上，令 5 條出處來源誤報。修：兩邊都用同一份可見頁面。
+
+### 7.3 審查規則（而家共 15 條）
+
+結構（id 唯一、標籤配平、死錨點）、**i18n 覆蓋（每段文字都要有中文版）**、**英文正文不得混入中文**、圖片（本地、存在、有 alt、有尺寸）、a11y（lang、skip link、reduced-motion、button type、svg role）、**動效 specificity（隱藏狀態一定要有更高 specificity 嘅 reveal）**、內容（過期字串、關鍵數字）、離線（零外部請求）、對比度（讀真實 token）。
+
+**結果：0 BUG / 0 WARN。**
+
+### 7.4 實機覆核
+
+- 7 個闓度（320 → 1920）× 2 種語言：**橫向溢出全部 0**
+- 11 張相片全部 200，無壞圖
+- 逐字揭示後，每個標題嘅 `textContent` 與原文**逐字相同**（中文 0 差異）
+- `prefers-reduced-motion: reduce`：所有 reveal 關閉、0 個隱藏元素、hero 可見
+- 鍵盤：`focus-visible` 2px 描邊正常
+- Console：0 錯誤、0 警告

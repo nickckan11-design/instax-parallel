@@ -47,6 +47,7 @@
     try { localStorage.setItem('insta-parallel-lang', l); } catch (e) {}
     if (btn) btn.setAttribute('aria-label', l === 'zh' ? 'Switch to English' : '切换至中文');
     if (typeof window.__applyPair === 'function') window.__applyPair();
+    if (typeof window.__splitWords === 'function') window.__splitWords();
     /* layout changed: re-run every scroll-dependent handler */
     try { window.dispatchEvent(new Event('scroll')); } catch (e) {}
   }
@@ -149,7 +150,90 @@
   }
 
   /* ------------------------------------------------------------------
-     4. SCROLL REVEALS + COUNT-UPS
+     4. WORD-BY-WORD HEADING REVEAL
+     ------------------------------------------------------------------ */
+  /* A heading is split into its original whitespace-separated segments.
+     A segment that contains Chinese characters is broken into single
+     characters (punctuation stays attached to the character before it);
+     every other segment stays whole. The segments are re-joined with the
+     original single spaces, so the wording never changes. */
+  var CJK_ANY = /[\u3000-\u303f\u4e00-\u9fff\uff00-\uffef]/;
+  var CJK_PUNCT = /^[\u3000-\u303f\uff00-\uffef\u2018\u2019\u201c\u201d\u00b7]$/;
+  function segmentTokens(seg) {
+    var out = [];
+    var chars = Array.from(seg);
+    var cur = '';
+    for (var i = 0; i < chars.length; i++) {
+      var ch = chars[i];
+      if (CJK_PUNCT.test(ch) && cur) { cur += ch; }
+      else { if (cur) out.push(cur); cur = ch; }
+    }
+    if (cur) out.push(cur);
+    return out;
+  }
+  var wordHeads = [].slice.call(document.querySelectorAll('[data-wsplit]'));
+  function splitWords() {
+    for (var i = 0; i < wordHeads.length; i++) {
+      var el = wordHeads[i];
+      if (el.children.length) continue;              /* never split rich content */
+      var text = (el.textContent || '').replace(/[\u3000]+/g, ' ').replace(/\s+/g, ' ').trim();
+      if (!text) continue;
+      var cjk = CJK_ANY.test(text);
+      var step = cjk ? 24 : 14;
+      var cap = cjk ? 640 : 460;
+      var segs = text.split(' ');
+      var html = '';
+      var idx = 0;
+      for (var s = 0; s < segs.length; s++) {
+        if (!segs[s]) continue;
+        var toks = CJK_ANY.test(segs[s]) ? segmentTokens(segs[s]) : [segs[s]];
+        for (var j = 0; j < toks.length; j++) {
+          var d = Math.min(cap, idx * step);
+          idx++;
+          html += '<span class="w" style="--d:' + d + 'ms">' + toks[j] + '</span>';
+        }
+        if (s < segs.length - 1) html += ' ';
+      }
+      el.innerHTML = html;
+    }
+  }
+  splitWords();
+  window.__splitWords = splitWords;
+
+  /* ------------------------------------------------------------------
+     5. CURSOR LIGHT — the hero and every card
+     ------------------------------------------------------------------ */
+  function spotlight(el) {
+    if (!el) return;
+    el.addEventListener('pointermove', function (e) {
+      var r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+      el.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+    });
+  }
+  spotlight(document.querySelector('.hero'));
+  var lit = [].slice.call(document.querySelectorAll('.card,.persona,.step,.risk'));
+  for (var l = 0; l < lit.length; l++) spotlight(lit[l]);
+
+  /* ------------------------------------------------------------------
+     6. MAGNETIC BUTTONS
+     ------------------------------------------------------------------ */
+  var magnets = [].slice.call(document.querySelectorAll('.btn'));
+  for (var m = 0; m < magnets.length; m++) {
+    (function (b) {
+      b.addEventListener('pointermove', function (e) {
+        if (reduce) return;
+        var r = b.getBoundingClientRect();
+        var dx = (e.clientX - r.left - r.width / 2) * 0.14;
+        var dy = (e.clientY - r.top - r.height / 2) * 0.22;
+        b.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px)';
+      });
+      b.addEventListener('pointerleave', function () { b.style.transform = ''; });
+    })(magnets[m]);
+  }
+
+  /* ------------------------------------------------------------------
+     7. SCROLL REVEALS + COUNT-UPS
      ------------------------------------------------------------------ */
   var reveals = document.querySelectorAll('.rev');
   if ('IntersectionObserver' in window) {
@@ -209,6 +293,13 @@
     var doc = document.documentElement;
     var max = doc.scrollHeight - window.innerHeight;
     if (prog) prog.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ')';
+
+    /* the product drifts a little slower than the page */
+    var art = document.querySelector('.stage__art');
+    if (art) {
+      var dy = Math.min(70, window.scrollY * 0.055);
+      art.style.transform = 'translate3d(0,' + dy.toFixed(1) + 'px,0)';
+    }
 
     var best = null, bd = 1e9;
     for (var i = 0; i < secs.length; i++) {
