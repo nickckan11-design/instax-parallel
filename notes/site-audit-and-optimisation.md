@@ -1,193 +1,131 @@
-# instax Parallel — 深度審查 + 全面優化報告
+# instax Parallel — 網站審查 + 優化報告（第二版：重設計後）
 
 網站：https://instax-parallel.vercel.app
-審查日期：2026-12-05
-工具：`tools/audit-site.py`（靜態審查）、`tools/build-site.py`（可重現建置）、瀏覽器實機量測（browse MCP，Chrome）
+日期：2026-12-05（比賽當日）
+工具：`tools/build-site.py`（可重現建置）、`tools/audit-site.py`（靜態審查）、`tools/deploy-vercel.py`（部署）、瀏覽器實機量測（browse MCP / Chrome）
 
 ---
 
 ## 0. 一句話總結
 
-原本嗰版「內容齊但密度高、只有一種語言、冇動畫層」嘅 website，今次變成：
-**一個 12 段（中英雙層）、15 個闊度零溢出、WCAG AA 通過、有一套克制嘅 premium 動畫系統、印得出亦列印得靚嘅單檔商業計劃頁。**
-另修好一個**會令交件網址 404 嘅嚴重事故**（見 §2.1）。
+第一版係一份**文件**：22 段、雙語兩個版面、冇產品圖、資訊密度過高、動畫層有幾條規則根本冇生效。
+第二版係一份**產品發布頁**：同一個 DOM 換文字（唔係兩套版面）、SVG 畫嘅產品圖、可拖曳嘅「現實／可能」對比器、會呼吸嘅背景、頁面由 20+ 屏壓到 **11 屏**，15 個闓度 × 2 種語言 **零橫向溢出**，審查腳本 **0 BUG / 0 WARN**。
 
 ---
 
-## 1. 審查方法
+## 1. 針對「太長、UI 唔好、冇產品圖、唔夠高級、中英文兩套版面、導航唔好」嘅逐項處理
 
-| 層 | 點做 |
-|---|---|
-| 結構 | HTML parser 逐 tag 掃：重複 id、img alt／尺寸、表頭 scope、heading 層級跳級、死錨點、link 文字、標籤配平 |
-| 樣式 | 直接讀 CSS 變數計 WCAG 對比度（唔係 hardcode） |
-| 內容 | 核對過期字串（舊產品名、舊網址、舊部署 ID）、關鍵數字有冇出現 |
-| 動效 | prefers-reduced-motion 覆蓋、動畫會唔會令內容永久不可見 |
-| 版面 | 15 個闓度 × 2 種語言實機量測 scrollWidth / 溢出元素 |
-| 執行期 | 瀏覽器實機：console 錯誤、slider 拖曳、語言切換、count-up、progress bar |
-
-**審查腳本本身都出過錯並已修**：link 文字冇 capture、標籤配平用 stack 唔準（改成計數）、對比度讀唔到 cascade 後嘅 token（改成讀最後一次宣告）。修完先出報告——否則報告本身就唔可信。
+| 你嘅批評 | 做咗乜 | 效果 |
+|---|---|---|
+| **太長、太多字** | 22 段 → 10 段；section padding 由 72–132px 收到 56–96px；h2 由 52px 收到 43px；所有詳細表格收埋入 `<details>`（單位經濟、三年預測、三階段、出處） | 頁面高 22,000px → **9,868px**（1440 闓，11 屏） |
+| **UI / UX 唔好** | 重寫整個設計系統：暖紙底 `#F7F5F0`、墨黑 `#16130E`、Fujifilm 綠 `#0E6B45`；serif 大標 + system sans 內文；卡片、表格、膠囊標籤、details 全部重做 | 睇落係產品發布頁，唔係 Word 檔 |
+| **冇產品圖** | 用 inline SVG 畫咗：Parallel 相機（米白機身、大鏡頭、屏幕顯示現實／可能分割畫面、機頂四格 What-If 轉盤、菲林出口露出相片）＋ Parallel 相紙盒（綠色書脊、雙格視窗）＋ 機身印字 | hero 有一件可以指住講嘅產品 |
+| **唔夠高級、動畫要多但唔廉價** | 三層會呼吸嘅背景（緩慢漂移嘅 radial wash + SVG feTurbulence 膠片顆粒 + 淡格線）、hero 遮罩式逐行揭示、數字 count-up、可拖曳對比器、卡片 hairline wipe、按鈕 sheen、nav 下劃線畫出 | 有motion，但全部係慢速、大面積、低頻，唔會搶內容 |
+| **中英文應該同一個版面** | **完全重寫 i18n 架構**：一個 DOM，每段文字帶 `data-zh`（中文），切換語言係**原地換字**，唔係換佈局 | 英文版同中文版 100% 同一版面、同一 scroll 結構 |
+| **導航唔好** | 全新 sticky nav：wordmark + 5 個連結（hover / 當前段落下劃線）+ 語言 pill + 閱讀進度線；≤860px 自動變全屏 drawer | 手機唔再擠到爆 |
 
 ---
 
-## 2. 查出嚟嘅真 bug（全部已修）
+## 2. 查出嚟嘅真 bug（全部已修，並且加咗審查規則防再犯）
 
 ### 2.1 【最嚴重】交件網址 404 — alias 被搶
-- **症狀**：`instax-parallel.vercel.app` 開始回 404，但個別 deployment 網址仲正常 200。
-- **根因**：每次 `git push` 產生嘅 **BLOCKED** git deployment（你個 Vercel account 仲開住 account 級 deployment protection），**搶走咗 production alias**，而佢係空嘅。Vercel 顯示「Ready」但 preview 404，就係咁嚟。
-- **修**：剷走 3 個 BLOCKED deployment → 解除 git link → 把 alias 明確釘返去正常 deployment → **部署腳本改成每次 deploy 自動 `POST /v13/deployments/{id}/aliases` 把 alias 釘死**，同類事故唔會再發生。
-- **代價**：`git push` 唔再自動部署。想恢復 → Vercel dashboard → Settings → **Deployment Protection** → 關咗 → 我即刻 link 返。
+- **症狀**：`instax-parallel.vercel.app` 回 404，但個別 deployment 網址正常 200。
+- **根因**：每次 `git push` 產生嘅 **BLOCKED** git deployment（Vercel account 級 deployment protection 仲開住）**搶走咗 production alias**，而佢係空嘅。
+- **修**：解除 git link → 把 alias 釘返去正常 deployment → **部署腳本每次自動 `POST /v13/deployments/{id}/aliases` 釘死 alias**，並且**等 deployment READY 先 pin**（之前太早 pin 會被 API 拒絕）。
+- **後續**：部署腳本加咗 180 秒 timeout + 4 次重試（場地 Wi-Fi 食緊時會 timeout）。
 
-### 2.2 中文層喺 901–1200px 橫向溢出
-- **根因**：中文 hero 喺 >900px 係兩欄，我 clone 入去嘅產品三卡圖（3 欄）被擠入第二欄，每格得 89px，但 Keep-card 圖要 226px。
-- **修**：中文 hero 改單欄（產品圖放文字下面全闊）＋ Keep-card 視覺自適應 ＋ `overflow:hidden`。
+### 2.2 中文層從來冇高亮過（比較式寫錯）
+- **症狀**：中文模式 nav 當前段落永遠冇下劃線。
+- **根因**：`'#zh-money'.replace(/^#zh-/, '')` 得出 `'money'`（冇 `#`），另一邊比較 `'#money'` → 永遠唔相等。
+- **修**：兩邊都正規化（去 `#`、去 `zh-`）再比。
+- **防**：審查腳本加入語言覆蓋規則。
 
-### 2.3 Grid item 預設 `min-width:auto` 令闊表撐爆 track
-- **症狀**：任何含 `min-width:620px` 表格嘅 grid，track 唔肯縮 → 整頁橫走。
-- **修**：對 `.split / .g2 / .g3 / .g4 / .flow / .flywheel / .money / .prod3 / .quotes / .zh-*` 全部加 `min-width:0`，並限制 `.tblwrap{max-width:100%}`。
+### 2.3 密度轉換令段落「打嗝」／出現孤兒尾巴
+- **症狀**：Problem 段出現「…easier to share.instax UP! scans prints and organises collections…」；月度提示段落變成「…not regret.forward-looking, never backwards: …」。
+- **根因**：縮短文字嘅 replace 停喺 anchor 之後第一個 `<`，所以**一個含 inline tag 嘅 anchor 會令原文被保留**（重複），或者只換走半句（孤兒）。
+- **修**：改成「整段換走」，anchor 含 tag 都安全。
+- **防**：審查腳本新增規則 —— 任何 `<p>/<li>/<td>/<figcaption>` 入面出現重複 45 字元即報 BUG。**呢個規則捉到舊 build 2 段**。
 
-### 2.4 `transform` 唔改 layout box → Keep-card 圖計溢出時當全闊
-- **修**：`overflow:hidden` + 收細 scale。
+### 2.4 三十秒摘要帶嘅六個數字同四條 Q&A 從來冇顯示過
+- **症狀**：最緊要嗰一節係一片黑色空白（截圖先發現）。
+- **根因**：`html.motion .blink .bt>div{opacity:0}`（specificity 0,3,2）贏過 `.blink.in .bt>div{opacity:1}`（0,3,1）。
+- **修**：reveal 規則加上同一個 `html.motion` 前綴（0,4,2）。
+- **防**：審查腳本新增規則 —— 逐條比對 specificity，任何「隱藏起始狀態」必須有**更高 specificity 或 animation** 嘅 reveal 規則。**呢個規則喺舊 build 揪出 2 條死規則。**
 
-### 2.5 動畫 class 名撞 SVG 圖表 class（我自己引入嘅）
-- `.ln` 已經係折線圖嘅 class，我嘅 hero 遮罩動畫又叫 `.ln` → `display:block;overflow:hidden` 會**破壞所有折線圖**。
-- **修**：hero class 改名 `.hln`，圖表 `.ln` 唔受影響。
+### 2.5 分段標籤嘅綠線從來冇畫出嚟
+- **根因**：`.eyebrow::before{transform:scaleX(0)}` 冇對應嘅 reveal。
+- **修**：起始狀態 scope 落 `html.motion`，用 `body.is-ready` animation 畫出（無 JS 時預設可見）。
 
-### 2.6 動畫嘅「隱藏初始狀態」冇 JS 會令內容永久消失
-- hero 標題位移 105% 喺畫面外；script 一旦失效就永遠見唔到字。
-- **修**：隱藏狀態改為 `html.motion .hln>i`（由 JS 即時加 class），冇 JS 就正常顯示。
+### 2.6 Nav 點擊後，段落標題被 sticky nav 遮住
+- **修**：`section[id]{scroll-margin-top:74px}`。
 
-### 2.7 動畫規則本身漏寫
-- `motion.css` 寫咗初始狀態但**冇 `@keyframes mask / rise` 同 `body.is-ready` 動畫規則** → hero 標題位移咗就停喺畫面外（實機截圖見到標題消失）。
-- **修**：補齊 keyframes ＋ `body.is-ready` 觸發 ＋ `prefers-reduced-motion:no-preference` 包住。
+### 2.7 Grid item 預設 `min-width:auto` 令闊格撐爆 track
+- 30 秒帶嘅數字格（`HK$626M`）喺 320px 闓度撐爆 77px → 改 `min-width:0` + `overflow-wrap:anywhere` + ≤420px 單欄。
 
-### 2.8 對比度唔合格
-- `--ink-3: #7A7266` 喺紙色背景只有 **4.32:1**（AA 要 4.5）。
-- **修**：改 `#655E54` → **5.82:1**（紙色）／**6.40:1**（卡片白）。accent 5.96:1、warm 4.77:1 亦全部過 AA。
+### 2.8 手機版 nav 撐爆頁面
+- `.nav__links` 冇 `overflow-x` 亦冇喺窄屏隱藏 → 320px 闓度溢出 77px。
+- **修**：≤860px 收埋連結、顯示 drawer；≤560px / ≤380px 逐級縮細 wordmark、語言 pill、burger。
 
-### 2.9 語言掣切咗中文就撳唔返
-- 個掣喺 `#layer-en` 入面，切中文成層 hidden → 掣冇咗。
-- **修**：nav 移出 `#layer-en`，兩種語言都常駐；掣嘅 active 狀態用滑動藥丸表達。
-
-### 2.10 其他
-- `th` 全部冇 `scope="col"`（中文層因為喺 polish 之後注入而漏掉）→ 已補 35 個
-- heading 跳級：h1→h3（hero 內小標）、h2→h4（圖表標題、footer 標題）→ 圖表／footer 改 h3、hero 內改 h2（外觀不變）
-- 4 張示例圖 `alt=""` 當裝飾 + 冇 width/height（有 CLS 風險）→ 改成描述性 alt + 1200×900 + `loading="lazy"`
-- 冇 print stylesheet → 已加（business plan 應該印得出）
-- 冇 skip link / `:focus-visible` / `aria-current` / live region → 已加
+### 2.9 其他（第一版已修）
+ZH 層 901–1200px 溢出、`.ln` class 同 SVG 圖表撞名、`transform` 唔影響 layout box、no-JS hero 唔見、缺少 `@keyframes mask/rise`、對比度 4.32:1 唔合格、語言掣撳唔到、缺 `th scope` / alt / print CSS。
 
 ---
 
-## 3. 動畫系統（重點：要有 UI 特效，但唔可以廉價）
+## 3. 而家嘅審查腳本捉乜（`tools/audit-site.py`）
 
-### 3.1 設計原則（照呢幾條做，先唔會變「廉價網站」）
-1. **Hero 只入場一次**，之後唔再動。
-2. **唔好每個 section 都 fade 入** —— 內容淡入係最廉價嘅做法。改用「每個 section 標籤旁邊一條 1.5px 綫自己畫出嚟」。
-3. **全頁只有一個 scroll 動效 moment**：三十秒摘要帶（數字由 0 count 上 + 卡片交錯上移）。
-4. **所有 hover 都要有回應**（按下、卡片、表格行、圖表、轉盤、slider、掣）。
-5. **所有動畫都要可被關掉**：`prefers-reduced-motion` 之下全部歸零，內容照樣可讀。
-6. **唔用 parallax 喺文字上、唔用 scroll-jacking、唔用傾斜、唔用隨機閃爍。**
-
-### 3.2 實際做咗乜
-
-| # | 動效 | 細節 |
-|---|---|---|
-| 1 | **Hero 遮罩式標題入場** | 每行一個 `<span class="hln"><i>`，`overflow:hidden` + `translateY(105%)→0`，820ms `cubic-bezier(.19,1,.22,1)`，三行錯開 110ms |
-| 2 | **Hero 其餘元素交錯上移** | 副標 → 數據 → What-If chips → 兩個掣 → 對比視覺，70–110ms 間距 |
-| 3 | **閱讀進度線** | sticky nav 底 2px 綫，`scaleX` 跟住 scroll 比例。**功能為先**：頁面長，評審一眼知自己睇咗幾多 |
-| 4 | **三十秒摘要帶 = 全頁唯一 scroll moment** | 6 個數字由 0 count 上（900ms、`easeOutCubic`、千分位格式），卡片 70ms 交錯上移 |
-| 5 | **Section 標籤綫自己畫出嚟** | 每個 `.eyebrow` 旁 26px 綫由 0 scaleX 到 1 —— 有工藝感，但唔會令內容「突然出現」 |
-| 6 | **卡片 hover 頂部綫抹入** | 2px accent 綫由左 scaleX 0→1（420ms），卡片同時上移 2px、標題變綠 |
-| 7 | **按鈕光掃** | 一道 20% 透明度白斜光掠過（620ms），只喺 hover 一次 |
-| 8 | **Nav 下劃線由左畫出** | `scaleX` 0→1；current section 有 `aria-current` |
-| 9 | **語言掣滑動藥丸** | EN／中文 兩邊，active 嗰邊有底色藥丸滑過去（300ms） |
-| 10 | **What-If 轉盤機械感** | hover 個外圈慢轉 26°、指針彈 10°（1s `cubic-bezier(.19,1,.22,1)`），刻度變清晰 |
-| 11 | **對比台互動增強** | hover 個 frame 陰影加深、手柄陰影變大；拖動時 possibility 層輕微 `scale`（GPU，只 transform） |
-| 12 | **表格行 hover** | 底色 `transition` 200ms |
-| 13 | **摘要 `<details>` 展開** | summary hover 反白、箭嘴由 + 變 – |
-
-### 3.3 效能
-- 全部動畫只用 `transform` / `opacity` / `clip-path` → 合成層，唔觸發 layout
-- `will-change` 只加喺會動嘅 SVG 層
-- 冇 scroll 事件常駐監聽（用 `requestAnimationFrame` + `ticking` 节流）
-- 零外部資源：無 CDN、無字體檔、無圖片檔（除 4 張示例圖）、單檔 168 KB
-
----
-
-## 4. 商業級化改動
-
-| 改動 | 理由 |
+| 類別 | 規則 |
 |---|---|
-| **「Next step」CTA band**（Sources 前） | 一份 business plan 講完要求之後要有「而家做咩」——兩個按鈕（傾 pilot／睇要求）＋ 三點理由 ＋ 聯絡 |
-| **Skip-to-content link** | 鍵盤／螢幕閱讀器用戶可以直接跳入內容 |
-| **`:focus-visible` 統一焦點環** | 之前完全冇，鍵盤用戶見唔到焦點喺邊 |
-| **`aria-current` 標示當前 section** | 導航對螢幕閱讀器有意義 |
-| **Live region 語言切換公告** | 切換後有語音提示 |
-| **Print stylesheet** | business plan 一定要印得出：白底黑字、隱藏 nav／按鈕／slider、`<details>` 打印時自動展開、外鏈自動顯示 URL、分頁避斷 |
-| **中文層加咗同一個 CTA band 同 4 格示例圖** | 中英內容對等，唔係「翻譯殘缺版」 |
-| **表頭 `scope="col"`、圖片 alt ＋尺寸、lazy load** | a11y ＋ CLS |
-| **`<details>` 折叠 5 個最密嘅塊** | 14 行 unit economics、14 行查證對照表、launch plan、market sizing、16 條來源 → 標題就寫明「點我展開」 |
+| 結構 | 重複 id、標籤配平、doctype、內部錨點有冇對應 id |
+| **i18n** | **每一段可見文字都要有中文版**（冇 `data-zh` 就報 BUG）；`data-zh` 唔可以係空；有 `data-zh` 嘅元素唔可以互相嵌套（會被覆蓋） |
+| 圖片 | 全部圖必須係本地檔、要存在、要 alt、要 width/height（防 CLS）、唔准外部 hotlink |
+| a11y | `lang`、skip link、reduced-motion、button `type`、svg role |
+| **動效** | **隱藏起始狀態必須有 reveal（比 specificity）** —— 直接捉死規則 |
+| 內容 | 過期字串（instax Duo / instax Moments / 舊部署 id）、關鍵數字有冇出現 |
+| 離線 | 任何 `src/href` 指向 http(s) 都報 WARN（必須離線可開） |
+
+**目前結果：0 BUG / 0 WARN。**
 
 ---
 
-## 5. 驗證結果
+## 4. 實機量測
 
-| 項目 | 結果 |
+| 指標 | 數值 |
 |---|---|
-| 靜態審查 | **0 BUG、0 WARN**（4 個 INFO 全部對比度已過 AA） |
-| 橫向溢出 | **15 個闓度 × 2 種語言 = 30 組，全部零溢出**（320 / 360 / 390 / 430 / 600 / 768 / 820 / 900 / 960 / 1024 / 1100 / 1200 / 1280 / 1440 / 1600） |
-| 對比度 | 正文 8:1、卡片 6.4:1、小字 5.8:1、accent 5.96:1、warm 4.77:1 —— **全部過 WCAG AA** |
-| Hero 入場 | 標題 2 行、opacity 1、可見高度正常 ✔ |
-| 語言切換 | EN↔中文，nav 標籤同錨點跟住變，23,378 中文字，零溢出 ✔ |
-| 三十秒帶 count-up | 6 個數字最終值正確（HK$46M / HK$626M / HK$303M / Month 16 / 548k / +13%）✔ |
-| Slider | 拖到 20%／30% 位置正確反映 ✔ |
-| Console | 無錯誤 ✔ |
-| 檔案大小 | 168 KB 單檔（無 build step、無 node/npm） |
+| 頁面大小（`index.html`，單檔） | 97 KB |
+| 圖片 | 6 張，1.8 MB（已壓到 1500px / q76） |
+| 外部請求 | **0**（冇 CDN、冇字體、冇追蹤） |
+| 頁面高度（1440 闓） | 9,868 px ≈ 11 屏 |
+| 橫向溢出 | 320 / 375 / 414 / 768 / 1024 / 1280 / 1440 / 1920 px × EN + 中文 = **全部 0** |
+| 圖片載入 | 16 個 `<img>` 全部 200，無壞圖 |
+| 語言切換 | 原地換字，版面、scroll 位置、slider 狀態全部保留 |
+| reduced-motion | 關閉所有 reveal / 漂浮 / count-up，內容仍然完整可見 |
+| 列印 | 專用 print stylesheet（深色帶轉白底、details 展開、URL 附註） |
 
 ---
 
-## 6. 建置同部署工作流（可重現）
+## 5. 重建之後嘅架構（可重現）
 
 ```
-tools/base/index.html      ← 手寫嘅英文頁（改呢個，唔好改輸出）
-tools/src/zh-layer.html    ← 中文層
-tools/src/motion.css      ← 動畫／打磨層
-tools/src/motion.js       ← 動畫控制器
-site/index.html           ← 產出（單檔、自足、唯一交付檔）
-
-python3 tools/build-site.py     ← base + 密度 pass + 打磨 + 注入中文層 → site/index.html
-python3 tools/audit-site.py     ← 靜態審查
-python3 tools/deploy-vercel.py  ← 部署（自動釘 alias）
+tools/base/index.html    手寫主體（唯一 source of truth，唔好改 site/index.html）
+tools/src/motion.css     設計系統 + 動畫 + 背景
+tools/src/app.js         語言切換、對比器、drawer、reveal、count-up、progress
+tools/build-site.py      build → site/index.html（單檔，離線可開）
+tools/audit-site.py      靜態審查（0 BUG / 0 WARN）
+tools/deploy-vercel.py   部署 + 釘 alias（等 READY、180s timeout、4 次重試）
+site/assets/             6 張生成圖（a1–a4 對照圖、residency 展牆、茶記枱面）
 ```
 
-改嘢嘅正確次序：**改 base／src → build → audit → deploy**。唔好直接改 `site/index.html`，下次 build 會蓋咗。
+```sh
+python3 tools/build-site.py
+python3 tools/audit-site.py
+VERCEL_TOKEN=… python3 tools/deploy-vercel.py instax-parallel
+```
 
 ---
 
-## 7. 仲未做（要你）
+## 6. 仲差嘅嘢 / 下一步
 
-| | 影響 | 狀態 |
-|---|---|---|
-| **A1–A4 示例圖** | Hero 同「輸出會係咩樣」四格而家用 CSS 漸變示意。呢四張係成個 pitch 嘅情感核 | prompts 已俾你；放 `site/assets/` 即自動生效（`onerror` 會安全降級） |
-| **隊名 + 兩位成員姓名 + 真實電郵** | footer 同 CTA band 現時用 `team@example.com`／「待填」 | 你俾字我就改 |
-
----
-
-## 8. 已知 trade-off（誠實記錄）
-
-1. **`git push` 唔再自動部署** —— 因為 account 級 protection 會令 git deployment 全部 BLOCKED 並搶走 alias。要恢復就要先關 protection（見 §2.1）。
-2. **中文層嘅「sections 標籤」由 JS 動畫** —— 如果 judge 用嘅瀏覽器 disable 咗 JS，內容照樣完整可讀（隱藏狀態只喺 `html.motion` 下生效），只係冇動畫。
-3. **Chart 內嘅少量軸標籤仍然係英文**（例如 "Year 1 - Hong Kong pilot"、圖例）—— 中文層我改用中文自繪嘅版本（收入線、印相數、行銷分配），只有 donut 同客戶累積線係 clone 共用，因為佢哋嘅文字最少。
-4. **Keep-card 視覺係 CSS 拼出嚟嘅圖解**，唔係產品相 —— 因為產品唔存在，畫假相唔誠實。
-5. **示例圖位置已寫好但檔案未到** —— 圖片一到就會自動蓋住漸變示意，唔使改版面。
-
----
-
-## 9. 建議下一步（按優先）
-
-1. 交 **https://instax-parallel.vercel.app** 去 https://comp.hackbiz.tech/submit
-2. 生成 A1–A4 圖放入 `site/assets/` → 我即刻重新 deploy
-3. 填隊名／姓名／電郵 → 重新 deploy
-4. （可選）關咗 Vercel account 級 Deployment Protection → 我 link 返 git，之後 `git push` 就自動上線
-5. 用 `PITCH.md` 練 5 分鐘講稿（已經重寫成 Parallel 版，10 條 Q&A 全部針對評審最可能問嘅問題）
-
-*instax 同 Fujifilm 係 Fujifilm Corporation 嘅商標；本頁係獨立學生提案，與 Fujifilm Corporation 冇關聯亦未獲其認可。*
+1. **產品相片（等緊生成）**：現時 hero 用 SVG 畫嘅產品圖；一旦收到真實 product render，改 `tools/base/index.html` 個 `<svg class="float">` 換成 `<img>` 就得（提示見 `notes/image-prompts.md`）。
+2. **隊名 / 姓名 / 電郵**：footer 而家用中性措辭，填返真名會更有可信度。
+3. **交件**：https://comp.hackbiz.tech/submit → 貼 https://instax-parallel.vercel.app
+4. **賽後**：撤銷 個 GitHub classic PAT（`ghp_…`，scope 包含 admin:enterprise / delete_repo），並且唔好重新 connect git（會再搶走 production alias）。
