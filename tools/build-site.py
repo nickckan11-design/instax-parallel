@@ -370,12 +370,117 @@ CSS_LANG += """
 """
 h = h.replace(".split{display:grid", CSS_LANG + "\n.split{display:grid", 1)
 
-# =========================================================== 3. INJECT ZH LAYER
+# =========================================================== 3b. POLISH
+# skip link + live region
+h = h.replace('<body data-lang="en">',
+              '<body data-lang="en">\n<a class="skip" href="#main">Skip to content</a>'
+              '<p class="live" id="langStatus" role="status" aria-live="polite"></p>', 1)
+h = h.replace("<main>", '<main id="main">', 1)
+
+# reading-progress element inside the nav
+h = h.replace("</nav>", '<div class="nav__prog" aria-hidden="true"></div>\n</nav>', 1)
+
+# language toggle: two labels, the pill replaces the slash
+h = h.replace('<span class="langbtn__sep">/</span>', '', 1)
+must('<span class="langbtn__sep">' not in h, "language separator span not removed")
+
+# hero: masked line reveal + staggered entrance
+h = h.replace(
+    "<h1>One moment.<br><em>Two realities.</em></h1>",
+    '<h1><span class="hln"><i style="--d:120ms">One moment.</i></span>'
+    '<span class="hln"><i style="--d:230ms"><em>Two realities.</em></i></span></h1>', 1)
+for cls, d in [("hero__sub", "420ms"), ("hero__proof", "500ms"), ("chips", "580ms"),
+                ("hero__cta", "660ms"), ("pv\"", "700ms")]:
+    h = h.replace('class="%s' % cls, 'class="rise %s' % cls, 1)
+    h = h.replace('class="rise %s"' % cls, 'class="rise %s" style="--d:%s"' % (cls, d), 1)
+
+# dial: mechanical hooks
+h = h.replace('<circle cx="120" cy="120" r="100" fill="#fff" stroke="#DED9CE"/>',
+              '<circle class="d-ring" cx="120" cy="120" r="100" fill="#fff" stroke="#DED9CE"/>', 1)
+h = h.replace('<line x1="120" y1="118" x2="120" y2="46" stroke="#C0402A" stroke-width="3" stroke-linecap="round"/>',
+              '<line class="d-ptr" x1="120" y1="118" x2="120" y2="46" stroke="#C0402A" stroke-width="3" stroke-linecap="round"/>', 1)
+h = h.replace('<g stroke="#DED9CE" stroke-width="1.5">', '<g class="d-tick" stroke="#DED9CE" stroke-width="1.5">', 1)
+
+# images: real alt text + intrinsic size (no layout shift)
+ALTS = {
+    "a1-graduation.png": "Example output: the same young woman at her graduation in 2026, and the same woman ten years later holding a clapperboard on a film set.",
+    "a2-hk-street.png": "Example output: one Hong Kong street corner in 2026 with neon signage and a tram, and the same corner in 2126 as a planted, solar-canopied block.",
+    "a3-parallel-wedding.png": "Example output: two friends laughing over milk tea in a Hong Kong cafe, and the same two friends walking out of a small church as a couple.",
+    "a4-reunion.png": "Example output: the same family in the same Hong Kong flat in 1998 and in 2026, the children now grown with children of their own.",
+}
+for name, alt in ALTS.items():
+    h = h.replace('<img src="assets/%s" alt="" onerror="this.remove()">' % name,
+                  '<img src="assets/%s" alt="%s" width="1200" height="900" loading="lazy" onerror="this.remove()">' % (name, alt), 1)
+
+# tables: scope on headers
+h = re.sub(r"<th class=\"num\">", '<th class="num" scope="col">', h)
+h = re.sub(r"<th>", '<th scope="col">', h)
+
+# the one scroll moment: the thirty-second band counts its numbers up
+COUNTS = [("HK$46M", "46", "HK$", "M"), ("HK$626M", "626", "HK$", "M"),
+          ("HK$303M", "303", "HK$", "M"), ("Month 16", "16", "Month ", ""),
+          ("548k", "548", "", "k"), ("+13%", "13", "+", "%")]
+for final, num, pre, suf in COUNTS:
+    h = h.replace('<div class="v">%s</div>' % final,
+                  '<div class="v" data-count="%s" data-prefix="%s" data-suffix="%s" data-count-final="%s">%s</div>'
+                  % (num, pre, suf, final, final), 1)
+
+# commercial close: a CTA band before the footer
+CTA = """
+<!-- ============ NEXT STEP ============ -->
+<section class="cta">
+  <div class="wrap cta__in">
+    <div>
+      <p class="eyebrow">Next step</p>
+      <h2>Approve a 90-day Hong Kong pilot.</h2>
+      <p class="lede">HK$46m over 24 months: 6,000 cameras, 42,000 packs, HK$5.2m of go-to-market. Reviewed at month six on pack repeat rate and generation acceptance rate, before the Year 2 budget is committed.</p>
+      <ul class="cta__list">
+        <li>A new consumable SKU, a new service and a new mode on an existing camera - no new tooling in Phase 1.</li>
+        <li>Only about HK$8m is burned in the first six months, and HK$1.5m of camera deposits arrive before anything ships.</li>
+        <li>Every figure is sourced or labelled an assumption. Section 10 lists all sixteen sources.</li>
+      </ul>
+    </div>
+    <div class="cta__act">
+      <a class="btn" href="mailto:team@example.com?subject=instax%20Parallel%20pilot">Discuss the pilot</a>
+      <a class="btn btn--ghost" href="#ask">See what we are asking for</a>
+      <p class="small">FUJIFILM Consumer Imaging &middot; Genesis HackBiz 2026, CityUHK &middot; team@example.com</p>
+    </div>
+  </div>
+</section>
+"""
+i = h.find("<footer")
+if i > 0:
+    h = h[:i] + CTA + "\n" + h[i:]
+
+# inject the motion layer
+MCSS = open(os.path.join(ROOT, "tools", "src", "motion.css"), encoding="utf-8").read()
+MJS = open(os.path.join(ROOT, "tools", "src", "motion.js"), encoding="utf-8").read()
+h = h.replace("</style>", MCSS + "\n</style>", 1)
+h = h.replace("</body>", "<script>\n" + MJS + "\n</script>\n</body>", 1)
+
+# the skip link must follow the language
+h = h.replace("""  var links=[].slice.call(document.querySelectorAll('.nav__links a'));""",
+              """  var links=[].slice.call(document.querySelectorAll('.nav__links a'));
+  var skip=document.querySelector('.skip');""", 1)
+h = h.replace("""    btn.setAttribute('aria-label', l==='zh' ? 'Switch to English' : '切换至中文');""",
+              """    btn.setAttribute('aria-label', l==='zh' ? 'Switch to English' : '切换至中文');
+    if(skip) skip.setAttribute('href', l==='zh' ? '#zh-main' : '#main');""", 1)
+
+# =========================================================== 4. INJECT ZH LAYER
 zh = open(ZHF, encoding="utf-8").read()
 S, E = "<!--ZH_LAYER_START-->", "<!--ZH_LAYER_END-->"
 s, e = h.find(S), h.find(E)
 must(s > 0 and e > s, "markers")
 h = h[:s + len(S)] + "\n" + zh + "\n" + h[e:]
+
+# ---- post-injection pass: the Chinese layer needs the same fixes -------------
+h = re.sub(r"<th class=\"num\">", '<th class="num" scope="col">', h)
+h = re.sub(r"<th>", '<th scope="col">', h)
+h = h.replace("<h4>", "<h3>").replace("</h4>", "</h3>")
+for name, alt in ALTS.items():
+    h = h.replace('<img src="assets/%s" alt="" onerror="this.remove()">' % name,
+                  '<img src="assets/%s" alt="%s" width="1200" height="900" loading="lazy" onerror="this.remove()">' % (name, alt), 1)
+h = h.replace('<h3>One moment, two realities</h3>', '<h2 class="pv__h">One moment, two realities</h2>', 1)
 
 # =========================================================== 4. LANGUAGE SCRIPT (last)
 SCRIPT = """

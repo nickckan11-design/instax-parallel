@@ -1,0 +1,157 @@
+/* ===================================================================
+   instax Parallel — motion & polish layer
+   Rules: one hero entrance, hover micro-motion on every interactive
+   element, exactly ONE scroll moment (the thirty-second band), a
+   functional reading-progress line. Nothing fades in on scroll.
+   Everything below is disabled under prefers-reduced-motion.
+   =================================================================== */
+
+/* ---------- tokens: contrast fix (--ink-3 was 4.32:1 on paper) ---------- */
+:root{--ink-3:#655E54;}
+
+/* ---------- heading-level repairs: same look, correct levels ---------- */
+.chart h3{font-size:15px;font-weight:700;margin-bottom:2px}
+.foot h3{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:0 0 12px}
+.pv__side h2{font-size:19px;font-weight:600;line-height:1.28;letter-spacing:-.01em;margin:0 0 8px}
+.zh .chart h3{font-size:15px;font-weight:700;margin-bottom:2px}
+
+/* ---------- focus + skip link ---------- */
+a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
+  outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:-9999px;top:8px;z-index:200;background:var(--ink);color:var(--paper);
+  padding:12px 20px;font-size:14px;font-weight:650;text-decoration:none;border-radius:2px}
+.skip:focus{left:12px}
+.live{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---------- 1. reading progress (functional) ---------- */
+.nav{position:sticky}
+.nav__prog{position:absolute;left:0;bottom:0;height:2px;width:100%;transform:scaleX(0);transform-origin:0 50%;
+  background:linear-gradient(90deg,var(--accent),#7FC39B);pointer-events:none}
+
+/* ---------- 2. masked line reveal (hero only) ----------
+   NOTE: do not name this .ln - the SVG line charts already use .ln.
+   The hidden start state is scoped to html.motion, which JS adds. If the script
+   fails, the headline is fully visible instead of permanently off-screen. */
+.hln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.06em}
+.hln>i{display:block;font-style:inherit}
+html.motion .hln>i{transform:translateY(105%)}
+html.motion .rise{opacity:0}
+@keyframes mask{to{transform:translateY(0)}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){
+  body.is-ready .hln>i{animation:mask .82s cubic-bezier(.19,1,.22,1) forwards;animation-delay:calc(var(--d,0)*1ms)}
+  body.is-ready .rise{animation:rise .68s cubic-bezier(.22,.61,.36,1) forwards;animation-delay:calc(var(--d,0)*1ms)}
+}
+
+/* ---------- 3. section label rule draws itself ---------- */
+.eyebrow{position:relative;display:inline-block;padding-left:36px}
+.eyebrow::before{content:"";position:absolute;left:0;top:50%;width:26px;height:1.5px;background:var(--accent);
+  transform:scaleX(0);transform-origin:0 50%}
+
+/* ---------- 4. button sheen (one pass) ---------- */
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn::after{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(105deg,transparent 36%,rgba(255,255,255,.20) 50%,transparent 64%);
+  transform:translateX(-130%);transition:transform .62s cubic-bezier(.19,1,.22,1)}
+.btn:hover::after{transform:translateX(130%)}
+
+/* ---------- 5. nav underline draws ---------- */
+.nav__links a{position:relative;border-bottom:1.5px solid transparent}
+.nav__links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--accent);
+  transform:scaleX(0);transform-origin:0 50%;transition:transform .34s cubic-bezier(.19,1,.22,1)}
+.nav__links a:hover::after,.nav__links a[aria-current="true"]::after{transform:scaleX(1)}
+.nav__links a[aria-current="true"]{color:var(--ink)}
+
+/* ---------- 6. language toggle: sliding pill ---------- */
+.langbtn{position:relative;overflow:hidden;min-height:40px;padding:5px 10px;gap:0}
+.langbtn>span{position:relative;z-index:1;padding:0 8px;transition:color .24s ease}
+.langbtn::before{content:"";position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);
+  background:var(--accent-soft);border-radius:999px;transition:transform .3s cubic-bezier(.19,1,.22,1)}
+body[data-lang="zh"] .langbtn::before{transform:translateX(100%)}
+body[data-lang="zh"] .langbtn .langbtn__zh{color:var(--accent)}
+
+/* ---------- 7. cards: accent hairline wipes in ---------- */
+.card,.zh-card,.persona,.stat,.zh-tile,.risk,.zh-q-item{position:relative}
+.card::after,.zh-card::after,.persona::after,.stat::after,.zh-tile::after{content:"";position:absolute;left:0;top:0;
+  height:2px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;
+  transition:transform .42s cubic-bezier(.19,1,.22,1)}
+.card:hover::after,.zh-card:hover::after,.persona:hover::after,.stat:hover::after,.zh-tile:hover::after{transform:scaleX(1)}
+.card:hover .card h3,.zh-card:hover h3{color:var(--accent)}
+
+/* ---------- 8. tables ---------- */
+.tblwrap tbody tr{transition:background .2s ease}
+.tblwrap tbody tr:hover{background:#FBF9F5}
+details>summary{transition:background .2s ease,color .2s ease}
+details>summary:hover{background:#FBF9F5;color:var(--ink)}
+
+/* ---------- 9. the dial: mechanical response ---------- */
+.dial .d-ring{transform-origin:120px 120px;transition:transform 1s cubic-bezier(.19,1,.22,1)}
+.dial .d-ptr{transition:transform .55s cubic-bezier(.19,1,.22,1)}
+.dial:hover .d-ring{transform:rotate(26deg)}
+.dial:hover .d-ptr{transform:rotate(10deg)}
+.dial .d-tick{opacity:.45;transition:opacity .4s ease}
+.dial:hover .d-tick{opacity:1}
+
+/* ---------- 10. the comparison stage ---------- */
+.pv__stage{transition:box-shadow .3s ease}
+.pv__stage:hover{box-shadow:0 3px 10px rgba(20,18,14,.10)}
+.pv__b{will-change:transform}
+.pv__grip{transition:box-shadow .25s ease,transform .25s ease}
+.pv__stage:hover .pv__grip{box-shadow:0 3px 10px rgba(20,18,14,.28)}
+
+/* ---------- 11. the thirty-second band: the one scroll moment ---------- */
+html.motion .blink .bt>div{opacity:0;transform:translateY(10px)}
+html.motion .blink .qa li{opacity:0;transform:translateY(8px)}
+.blink .bt>div,.blink .qa li{transition:none}
+.blink.in .bt>div{opacity:1;transform:none;transition:opacity .55s cubic-bezier(.19,1,.22,1) var(--d,0ms),transform .55s cubic-bezier(.19,1,.22,1) var(--d,0ms)}
+.blink.in .qa li{opacity:1;transform:none;transition:opacity .5s ease var(--d,0ms),transform .5s ease var(--d,0ms)}
+.blink .bt>div:nth-child(1){--d:0ms}.blink .bt>div:nth-child(2){--d:70ms}
+.blink .bt>div:nth-child(3){--d:140ms}.blink .bt>div:nth-child(4){--d:210ms}
+.blink .bt>div:nth-child(5){--d:280ms}.blink .bt>div:nth-child(6){--d:350ms}
+.blink .qa li:nth-child(1){--d:300ms}.blink .qa li:nth-child(2){--d:370ms}
+.blink .qa li:nth-child(3){--d:440ms}.blink .qa li:nth-child(4){--d:510ms}
+
+/* ---------- 12. CTA band ---------- */
+.cta{background:#EFEBE2;border-top:1px solid var(--rule)}
+.cta__in{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(24px,4vw,54px);align-items:center;
+  padding:clamp(38px,5.5vw,68px) 0}
+@media (max-width:820px){.cta__in{grid-template-columns:1fr}}
+.cta h2{margin-bottom:10px}
+.cta .lede{margin:0}
+.cta__act{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+@media (max-width:820px){.cta__act{align-items:stretch}}
+.cta__list{list-style:none;padding:0;margin:16px 0 0;font-size:14.5px;color:var(--ink-2)}
+.cta__list li{padding-left:20px;position:relative;margin-bottom:5px}
+.cta__list li:before{content:"";position:absolute;left:0;top:9px;width:8px;height:1.5px;background:var(--accent)}
+
+/* ---------- 13. print (a business plan should print) ---------- */
+@media print{
+  :root{--paper:#fff;--paper-2:#fff;--ink:#000;--ink-2:#222;--ink-3:#555;--rule:#bbb;--rule-2:#ddd}
+  body{background:#fff;font-size:10.5pt;line-height:1.45}
+  .nav,.langbtn,.skip,.live,.cta,.pv__grip,.hero__cta,.blink__in .qa li:before,.duo__grip{display:none !important}
+  #layer-zh{display:none !important}
+  #layer-en[hidden]{display:block !important}
+  #layer-en>nav{display:none !important}
+  .wrap{max-width:none;padding:0}
+  section{padding:14pt 0;border-top:1px solid #ccc;break-inside:auto}
+  section>*{break-inside:avoid}
+  .chart,.card,.persona,.stat,.risk,.tblwrap{break-inside:avoid;box-shadow:none}
+  .blink{background:#fff !important;color:#000 !important}
+  .blink h2,.blink .qa li b{color:#000 !important}
+  .blink .bt>div{border:1px solid #bbb !important}
+  .blink .bt .v,.blink .bt .l,.blink .sub,.blink .qa li{color:#222 !important}
+  .blink .qa li{border-bottom-color:#ddd !important}
+  .hln>i,.blink .bt>div,.blink .qa li,.rise{transform:none !important;opacity:1 !important}
+  .eyebrow::before{transform:scaleX(1) !important}
+  a[href^="http"]::after{content:" (" attr(href) ")";font-size:7.5pt;color:#666}
+  .hero{padding-top:0}
+}
+
+/* ---------- 14. reduced motion: everything off ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;scroll-behavior:auto !important}
+  .hln>i,.blink .bt>div,.blink .qa li,.rise{opacity:1 !important;transform:none !important}
+  .eyebrow::before{transform:scaleX(1) !important}
+  .pv__row,.duo__row{animation:none !important}
+}

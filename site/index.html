@@ -418,14 +418,173 @@ body[data-lang="zh"] .langbtn__zh{color:var(--accent)}
 .dial{display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,2.6vw,34px);align-items:center;background:var(--paper-2);border:1px solid var(--rule);padding:24px}
 @media (max-width:720px){.dial{grid-template-columns:1fr}}
 .dial svg{width:min(230px,62vw);height:auto;margin:0 auto}
+/* ===================================================================
+   instax Parallel — motion & polish layer
+   Rules: one hero entrance, hover micro-motion on every interactive
+   element, exactly ONE scroll moment (the thirty-second band), a
+   functional reading-progress line. Nothing fades in on scroll.
+   Everything below is disabled under prefers-reduced-motion.
+   =================================================================== */
+
+/* ---------- tokens: contrast fix (--ink-3 was 4.32:1 on paper) ---------- */
+:root{--ink-3:#655E54;}
+
+/* ---------- heading-level repairs: same look, correct levels ---------- */
+.chart h3{font-size:15px;font-weight:700;margin-bottom:2px}
+.foot h3{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:0 0 12px}
+.pv__side h2{font-size:19px;font-weight:600;line-height:1.28;letter-spacing:-.01em;margin:0 0 8px}
+.zh .chart h3{font-size:15px;font-weight:700;margin-bottom:2px}
+
+/* ---------- focus + skip link ---------- */
+a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
+  outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:-9999px;top:8px;z-index:200;background:var(--ink);color:var(--paper);
+  padding:12px 20px;font-size:14px;font-weight:650;text-decoration:none;border-radius:2px}
+.skip:focus{left:12px}
+.live{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---------- 1. reading progress (functional) ---------- */
+.nav{position:sticky}
+.nav__prog{position:absolute;left:0;bottom:0;height:2px;width:100%;transform:scaleX(0);transform-origin:0 50%;
+  background:linear-gradient(90deg,var(--accent),#7FC39B);pointer-events:none}
+
+/* ---------- 2. masked line reveal (hero only) ----------
+   NOTE: do not name this .ln - the SVG line charts already use .ln.
+   The hidden start state is scoped to html.motion, which JS adds. If the script
+   fails, the headline is fully visible instead of permanently off-screen. */
+.hln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.06em}
+.hln>i{display:block;font-style:inherit}
+html.motion .hln>i{transform:translateY(105%)}
+html.motion .rise{opacity:0}
+@keyframes mask{to{transform:translateY(0)}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){
+  body.is-ready .hln>i{animation:mask .82s cubic-bezier(.19,1,.22,1) forwards;animation-delay:calc(var(--d,0)*1ms)}
+  body.is-ready .rise{animation:rise .68s cubic-bezier(.22,.61,.36,1) forwards;animation-delay:calc(var(--d,0)*1ms)}
+}
+
+/* ---------- 3. section label rule draws itself ---------- */
+.eyebrow{position:relative;display:inline-block;padding-left:36px}
+.eyebrow::before{content:"";position:absolute;left:0;top:50%;width:26px;height:1.5px;background:var(--accent);
+  transform:scaleX(0);transform-origin:0 50%}
+
+/* ---------- 4. button sheen (one pass) ---------- */
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn::after{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(105deg,transparent 36%,rgba(255,255,255,.20) 50%,transparent 64%);
+  transform:translateX(-130%);transition:transform .62s cubic-bezier(.19,1,.22,1)}
+.btn:hover::after{transform:translateX(130%)}
+
+/* ---------- 5. nav underline draws ---------- */
+.nav__links a{position:relative;border-bottom:1.5px solid transparent}
+.nav__links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--accent);
+  transform:scaleX(0);transform-origin:0 50%;transition:transform .34s cubic-bezier(.19,1,.22,1)}
+.nav__links a:hover::after,.nav__links a[aria-current="true"]::after{transform:scaleX(1)}
+.nav__links a[aria-current="true"]{color:var(--ink)}
+
+/* ---------- 6. language toggle: sliding pill ---------- */
+.langbtn{position:relative;overflow:hidden;min-height:40px;padding:5px 10px;gap:0}
+.langbtn>span{position:relative;z-index:1;padding:0 8px;transition:color .24s ease}
+.langbtn::before{content:"";position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);
+  background:var(--accent-soft);border-radius:999px;transition:transform .3s cubic-bezier(.19,1,.22,1)}
+body[data-lang="zh"] .langbtn::before{transform:translateX(100%)}
+body[data-lang="zh"] .langbtn .langbtn__zh{color:var(--accent)}
+
+/* ---------- 7. cards: accent hairline wipes in ---------- */
+.card,.zh-card,.persona,.stat,.zh-tile,.risk,.zh-q-item{position:relative}
+.card::after,.zh-card::after,.persona::after,.stat::after,.zh-tile::after{content:"";position:absolute;left:0;top:0;
+  height:2px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;
+  transition:transform .42s cubic-bezier(.19,1,.22,1)}
+.card:hover::after,.zh-card:hover::after,.persona:hover::after,.stat:hover::after,.zh-tile:hover::after{transform:scaleX(1)}
+.card:hover .card h3,.zh-card:hover h3{color:var(--accent)}
+
+/* ---------- 8. tables ---------- */
+.tblwrap tbody tr{transition:background .2s ease}
+.tblwrap tbody tr:hover{background:#FBF9F5}
+details>summary{transition:background .2s ease,color .2s ease}
+details>summary:hover{background:#FBF9F5;color:var(--ink)}
+
+/* ---------- 9. the dial: mechanical response ---------- */
+.dial .d-ring{transform-origin:120px 120px;transition:transform 1s cubic-bezier(.19,1,.22,1)}
+.dial .d-ptr{transition:transform .55s cubic-bezier(.19,1,.22,1)}
+.dial:hover .d-ring{transform:rotate(26deg)}
+.dial:hover .d-ptr{transform:rotate(10deg)}
+.dial .d-tick{opacity:.45;transition:opacity .4s ease}
+.dial:hover .d-tick{opacity:1}
+
+/* ---------- 10. the comparison stage ---------- */
+.pv__stage{transition:box-shadow .3s ease}
+.pv__stage:hover{box-shadow:0 3px 10px rgba(20,18,14,.10)}
+.pv__b{will-change:transform}
+.pv__grip{transition:box-shadow .25s ease,transform .25s ease}
+.pv__stage:hover .pv__grip{box-shadow:0 3px 10px rgba(20,18,14,.28)}
+
+/* ---------- 11. the thirty-second band: the one scroll moment ---------- */
+html.motion .blink .bt>div{opacity:0;transform:translateY(10px)}
+html.motion .blink .qa li{opacity:0;transform:translateY(8px)}
+.blink .bt>div,.blink .qa li{transition:none}
+.blink.in .bt>div{opacity:1;transform:none;transition:opacity .55s cubic-bezier(.19,1,.22,1) var(--d,0ms),transform .55s cubic-bezier(.19,1,.22,1) var(--d,0ms)}
+.blink.in .qa li{opacity:1;transform:none;transition:opacity .5s ease var(--d,0ms),transform .5s ease var(--d,0ms)}
+.blink .bt>div:nth-child(1){--d:0ms}.blink .bt>div:nth-child(2){--d:70ms}
+.blink .bt>div:nth-child(3){--d:140ms}.blink .bt>div:nth-child(4){--d:210ms}
+.blink .bt>div:nth-child(5){--d:280ms}.blink .bt>div:nth-child(6){--d:350ms}
+.blink .qa li:nth-child(1){--d:300ms}.blink .qa li:nth-child(2){--d:370ms}
+.blink .qa li:nth-child(3){--d:440ms}.blink .qa li:nth-child(4){--d:510ms}
+
+/* ---------- 12. CTA band ---------- */
+.cta{background:#EFEBE2;border-top:1px solid var(--rule)}
+.cta__in{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(24px,4vw,54px);align-items:center;
+  padding:clamp(38px,5.5vw,68px) 0}
+@media (max-width:820px){.cta__in{grid-template-columns:1fr}}
+.cta h2{margin-bottom:10px}
+.cta .lede{margin:0}
+.cta__act{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+@media (max-width:820px){.cta__act{align-items:stretch}}
+.cta__list{list-style:none;padding:0;margin:16px 0 0;font-size:14.5px;color:var(--ink-2)}
+.cta__list li{padding-left:20px;position:relative;margin-bottom:5px}
+.cta__list li:before{content:"";position:absolute;left:0;top:9px;width:8px;height:1.5px;background:var(--accent)}
+
+/* ---------- 13. print (a business plan should print) ---------- */
+@media print{
+  :root{--paper:#fff;--paper-2:#fff;--ink:#000;--ink-2:#222;--ink-3:#555;--rule:#bbb;--rule-2:#ddd}
+  body{background:#fff;font-size:10.5pt;line-height:1.45}
+  .nav,.langbtn,.skip,.live,.cta,.pv__grip,.hero__cta,.blink__in .qa li:before,.duo__grip{display:none !important}
+  #layer-zh{display:none !important}
+  #layer-en[hidden]{display:block !important}
+  #layer-en>nav{display:none !important}
+  .wrap{max-width:none;padding:0}
+  section{padding:14pt 0;border-top:1px solid #ccc;break-inside:auto}
+  section>*{break-inside:avoid}
+  .chart,.card,.persona,.stat,.risk,.tblwrap{break-inside:avoid;box-shadow:none}
+  .blink{background:#fff !important;color:#000 !important}
+  .blink h2,.blink .qa li b{color:#000 !important}
+  .blink .bt>div{border:1px solid #bbb !important}
+  .blink .bt .v,.blink .bt .l,.blink .sub,.blink .qa li{color:#222 !important}
+  .blink .qa li{border-bottom-color:#ddd !important}
+  .hln>i,.blink .bt>div,.blink .qa li,.rise{transform:none !important;opacity:1 !important}
+  .eyebrow::before{transform:scaleX(1) !important}
+  a[href^="http"]::after{content:" (" attr(href) ")";font-size:7.5pt;color:#666}
+  .hero{padding-top:0}
+}
+
+/* ---------- 14. reduced motion: everything off ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;scroll-behavior:auto !important}
+  .hln>i,.blink .bt>div,.blink .qa li,.rise{opacity:1 !important;transform:none !important}
+  .eyebrow::before{transform:scaleX(1) !important}
+  .pv__row,.duo__row{animation:none !important}
+}
+
 </style>
 </head>
 <body data-lang="en">
+<a class="skip" href="#main">Skip to content</a><p class="live" id="langStatus" role="status" aria-live="polite"></p>
 
 <nav class="nav">
   <div class="wrap nav__in">
     <a class="nav__mark" href="#top">instax Parallel</a>
-    <button class="langbtn" id="langBtn" type="button" aria-label="Switch language"><span class="langbtn__on">EN</span><span class="langbtn__sep">/</span><span class="langbtn__zh">中文</span></button>
+    <button class="langbtn" id="langBtn" type="button" aria-label="Switch language"><span class="langbtn__on">EN</span><span class="langbtn__zh">中文</span></button>
     <div class="nav__links">
       <a href="#problem" data-zh-href="#zh-problem" data-zh-text="問題">Problem</a>
       <a href="#opportunity" data-zh-href="#zh-opportunity" data-zh-text="機會">Opportunity</a>
@@ -439,6 +598,7 @@ body[data-lang="zh"] .langbtn__zh{color:var(--accent)}
       <a href="#ask" data-zh-href="#zh-ask" data-zh-text="需求">Ask</a>
     </div>
   </div>
+<div class="nav__prog" aria-hidden="true"></div>
 </nav>
 
 <div id="layer-en">
@@ -448,20 +608,20 @@ body[data-lang="zh"] .langbtn__zh{color:var(--accent)}
   <div class="wrap hero__grid">
     <div>
       <p class="eyebrow">Instax Next · Business plan for the CEO of Fujifilm</p>
-      <h1>One moment.<br><em>Two realities.</em></h1>
-      <p class="hero__sub">instax Parallel is a new instax camera and a new film pack that print the photograph you took — and the photograph that almost happened. Both on real instax film. Both in ninety seconds.</p>
-      <p class="hero__proof"><b>200 billion yen</b> of instax sales in FY2025, a fifth record year in a row, and Consumer Imaging grew <b>+22.5%</b> in Q2 FY2026. The trend to see your own future is already viral on screens. Fujifilm is the only company that can put it in your hand.</p>
-      <div class="chips">
+      <h1><span class="hln"><i style="--d:120ms">One moment.</i></span><span class="hln"><i style="--d:230ms"><em>Two realities.</em></i></span></h1>
+      <p class="rise hero__sub" style="--d:420ms">instax Parallel is a new instax camera and a new film pack that print the photograph you took — and the photograph that almost happened. Both on real instax film. Both in ninety seconds.</p>
+      <p class="rise hero__proof" style="--d:500ms"><b>200 billion yen</b> of instax sales in FY2025, a fifth record year in a row, and Consumer Imaging grew <b>+22.5%</b> in Q2 FY2026. The trend to see your own future is already viral on screens. Fujifilm is the only company that can put it in your hand.</p>
+      <div class="rise chips" style="--d:580ms">
         <span class="chip"><b>WHAT IF</b>this had happened in 2050?</span>
         <span class="chip"><b>WHAT IF</b>we had met as children?</span>
         <span class="chip"><b>WHAT IF</b>I had taken the other job?</span>
       </div>
-      <div class="hero__cta">
+      <div class="rise hero__cta" style="--d:660ms">
         <a class="btn" href="#product">See the product</a>
         <a class="btn btn--ghost" href="#money">See the business case</a>
       </div>
     </div>
-    <div class="pv" id="pv">
+    <div class="rise pv" id="pv">
       <div class="pv__stage" id="pvStage" tabindex="0" role="slider" aria-label="Compare the reality photograph with the possibility photograph" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
         <div class="pv__frame">
           <div class="pv__layer pv__a"></div>
@@ -473,7 +633,7 @@ body[data-lang="zh"] .langbtn__zh{color:var(--accent)}
       </div>
       <div class="pv__side">
         <span class="pv__hint">Drag to compare</span>
-        <h3>One moment, two realities</h3>
+        <h2 class="pv__h">One moment, two realities</h2>
         <p>The reality is the one you keep. The possibility is the one you did not. On the product these are two separate 54 &times; 86&nbsp;mm instax prints, held together by a Parallel Keep-card — because a pair you can separate is just two photographs.</p>
         <p class="small">Illustrative. Real output is generated in a Fujifilm film simulation and printed with the same grain and colour response as the reality, so it carries the same imperfections a real print does.</p>
       </div>
@@ -487,12 +647,12 @@ body[data-lang="zh"] .langbtn__zh{color:var(--accent)}
     <p class="sub">If you read one section, read this one. Everything below is the detail behind these six numbers and four answers.</p>
     <div class="blink__in">
       <div class="bt">
-        <div><div class="v">HK$46M</div><div class="l">the ask, over 24 months</div></div>
-        <div><div class="v">HK$626M</div><div class="l">three-year cumulative revenue</div></div>
-        <div><div class="v">HK$303M</div><div class="l">three-year cumulative gross profit</div></div>
-        <div><div class="v">Month 16</div><div class="l">cash break-even</div></div>
-        <div><div class="v">548k</div><div class="l">Parallel pack buyers by Year 3</div></div>
-        <div><div class="v">+13%</div><div class="l">revenue per unit of film, and 50-100% more film per buyer</div></div>
+        <div><div class="v" data-count="46" data-prefix="HK$" data-suffix="M" data-count-final="HK$46M">HK$46M</div><div class="l">the ask, over 24 months</div></div>
+        <div><div class="v" data-count="626" data-prefix="HK$" data-suffix="M" data-count-final="HK$626M">HK$626M</div><div class="l">three-year cumulative revenue</div></div>
+        <div><div class="v" data-count="303" data-prefix="HK$" data-suffix="M" data-count-final="HK$303M">HK$303M</div><div class="l">three-year cumulative gross profit</div></div>
+        <div><div class="v" data-count="16" data-prefix="Month " data-suffix="" data-count-final="Month 16">Month 16</div><div class="l">cash break-even</div></div>
+        <div><div class="v" data-count="548" data-prefix="" data-suffix="k" data-count-final="548k">548k</div><div class="l">Parallel pack buyers by Year 3</div></div>
+        <div><div class="v" data-count="13" data-prefix="+" data-suffix="%" data-count-final="+13%">+13%</div><div class="l">revenue per unit of film, and 50-100% more film per buyer</div></div>
       </div>
       <ul class="qa">
         <li><b>What is it?</b> A new instax camera and film pack that print the photograph you took and the one that almost happened - two real instax prints from one press.</li>
@@ -505,7 +665,7 @@ body[data-lang="zh"] .langbtn__zh{color:var(--accent)}
 </section>
 
 
-<main>
+<main id="main">
 
 <!-- ============ 1 PROBLEM ============ -->
 <section id="problem">
@@ -598,16 +758,16 @@ body[data-lang="zh"] .langbtn__zh{color:var(--accent)}
 
     <div id="vis-dial" class="dial" style="margin-top:clamp(22px,3vw,34px)">
       <svg id="ch-prints" viewBox="0 0 240 240" role="img" aria-label="Diagram of the What-If dial: a rotary control with four labelled positions, Place, Time, Life and Reunion.">
-        <circle cx="120" cy="120" r="100" fill="#fff" stroke="#DED9CE"/>
+        <circle class="d-ring" cx="120" cy="120" r="100" fill="#fff" stroke="#DED9CE"/>
         <circle cx="120" cy="120" r="62" fill="#E8F1EB" stroke="#C6DCCF"/>
-        <g stroke="#DED9CE" stroke-width="1.5"><line x1="120" y1="20" x2="120" y2="38"/><line x1="220" y1="120" x2="202" y2="120"/><line x1="120" y1="220" x2="120" y2="202"/><line x1="20" y1="120" x2="38" y2="120"/></g>
+        <g class="d-tick" stroke="#DED9CE" stroke-width="1.5"><line x1="120" y1="20" x2="120" y2="38"/><line x1="220" y1="120" x2="202" y2="120"/><line x1="120" y1="220" x2="120" y2="202"/><line x1="20" y1="120" x2="38" y2="120"/></g>
         <text x="120" y="13" text-anchor="middle" class="dlabel" style="font-weight:700;letter-spacing:.12em;fill:#C0402A">PLACE</text>
         <text x="228" y="124" text-anchor="end" class="dlabel" style="font-weight:700;letter-spacing:.12em">TIME</text>
         <text x="120" y="238" text-anchor="middle" class="dlabel" style="font-weight:700;letter-spacing:.12em">LIFE</text>
         <text x="12" y="124" class="dlabel" style="font-weight:700;letter-spacing:.12em">REUNION</text>
         <text x="120" y="147" text-anchor="middle" class="dlabel" style="fill:#4B453C">WHAT IF</text>
         <text x="120" y="160" text-anchor="middle" class="dlabel" style="fill:#4B453C">DIAL</text>
-        <line x1="120" y1="118" x2="120" y2="46" stroke="#C0402A" stroke-width="3" stroke-linecap="round"/>
+        <line class="d-ptr" x1="120" y1="118" x2="120" y2="46" stroke="#C0402A" stroke-width="3" stroke-linecap="round"/>
         <circle cx="120" cy="120" r="5.5" fill="#15120E"/>
       </svg>
       <div>
@@ -620,10 +780,10 @@ body[data-lang="zh"] .langbtn__zh{color:var(--accent)}
     <h3 style="margin:clamp(30px,4vw,50px) 0 6px">What the output looks like</h3>
     <p class="small" style="margin-bottom:16px;max-width:70ch">Four examples from the What-If library. Each is a matched pair: the photograph that happened on top, the parallel you chose underneath, printed on real instax film in the same Fujifilm film simulation.</p>
     <div class="ex">
-      <div class="ex__c"><div class="ex__img"><img src="assets/a1-graduation.png" alt="" onerror="this.remove()"></div><div class="ex__t"><div class="ex__q">Dream pack</div><p class="ex__p">What if I had taken the other job? The same face, the same light, two lives.</p></div></div>
-      <div class="ex__c"><div class="ex__img"><img src="assets/a2-hk-street.png" alt="" onerror="this.remove()"></div><div class="ex__t"><div class="ex__q">City Memory pack</div><p class="ex__p">What if this place had never changed? No likeness needed — the place is the subject.</p></div></div>
-      <div class="ex__c"><div class="ex__img"><img src="assets/a3-parallel-wedding.png" alt="" onerror="this.remove()"></div><div class="ex__t"><div class="ex__q">Time pack</div><p class="ex__p">What if we lived in another universe? Same two people, a different ending.</p></div></div>
-      <div class="ex__c"><div class="ex__img"><img src="assets/a4-reunion.png" alt="" onerror="this.remove()"></div><div class="ex__t"><div class="ex__q">Reunion pack</div><p class="ex__p">What if we had met as children? The most shareable print in the range.</p></div></div>
+      <div class="ex__c"><div class="ex__img"><img src="assets/a1-graduation.png" alt="Example output: the same young woman at her graduation in 2026, and the same woman ten years later holding a clapperboard on a film set." width="1200" height="900" loading="lazy" onerror="this.remove()"></div><div class="ex__t"><div class="ex__q">Dream pack</div><p class="ex__p">What if I had taken the other job? The same face, the same light, two lives.</p></div></div>
+      <div class="ex__c"><div class="ex__img"><img src="assets/a2-hk-street.png" alt="Example output: one Hong Kong street corner in 2026 with neon signage and a tram, and the same corner in 2126 as a planted, solar-canopied block." width="1200" height="900" loading="lazy" onerror="this.remove()"></div><div class="ex__t"><div class="ex__q">City Memory pack</div><p class="ex__p">What if this place had never changed? No likeness needed — the place is the subject.</p></div></div>
+      <div class="ex__c"><div class="ex__img"><img src="assets/a3-parallel-wedding.png" alt="Example output: two friends laughing over milk tea in a Hong Kong cafe, and the same two friends walking out of a small church as a couple." width="1200" height="900" loading="lazy" onerror="this.remove()"></div><div class="ex__t"><div class="ex__q">Time pack</div><p class="ex__p">What if we lived in another universe? Same two people, a different ending.</p></div></div>
+      <div class="ex__c"><div class="ex__img"><img src="assets/a4-reunion.png" alt="Example output: the same family in the same Hong Kong flat in 1998 and in 2026, the children now grown with children of their own." width="1200" height="900" loading="lazy" onerror="this.remove()"></div><div class="ex__t"><div class="ex__q">Reunion pack</div><p class="ex__p">What if we had met as children? The most shareable print in the range.</p></div></div>
     </div>
 
     <div class="split" style="margin-top:clamp(30px,4vw,52px)">
@@ -631,7 +791,7 @@ body[data-lang="zh"] .langbtn__zh{color:var(--accent)}
         <h3>The What-If library, in two families</h3>
         <div class="tblwrap" style="margin-top:16px">
           <table style="min-width:520px">
-            <thead><tr><th>Family</th><th>Packs</th><th>Why it matters</th></tr></thead>
+            <thead><tr><th scope="col">Family</th><th scope="col">Packs</th><th scope="col">Why it matters</th></tr></thead>
             <tbody>
               <tr><td><strong>Place</strong><br><span class="small">ships first</span></td><td>City Memory, Time</td><td>Re-imagine the <em>place</em>, not the person. No likeness is needed, so no consent surface, and nothing leaves the device except the frame itself. Lowest technical risk, highest shareability — and it is the pack that makes a Hong Kong street into a story.</td></tr>
               <tr><td><strong>Life</strong><br><span class="small">ships in the same pilot</span></td><td>Dream, Reunion</td><td>Put the people in the picture into the parallel: yourself in 2050, people from two different decades in the same photograph. Needs likeness, so it needs explicit per-shot and per-person consent. This is the most shareable print in the range, so it is in the pilot too — PLACE simply de-risks it.</td></tr>
@@ -644,7 +804,7 @@ body[data-lang="zh"] .langbtn__zh{color:var(--accent)}
         <h3>Film Simulation packs — the tier only Fujifilm can make</h3>
         <div class="tblwrap" style="margin-top:16px">
           <table style="min-width:420px">
-            <thead><tr><th>Pack</th><th>What it does</th></tr></thead>
+            <thead><tr><th scope="col">Pack</th><th scope="col">What it does</th></tr></thead>
             <tbody>
               <tr><td><strong>Classic Chrome</strong></td><td>The possibility rendered in Fujifilm's nostalgic colour science</td></tr>
               <tr><td><strong>Acros</strong></td><td>A monochrome parallel, and the first black-and-white instax film in years</td></tr>
@@ -674,7 +834,7 @@ body[data-lang="zh"] .langbtn__zh{color:var(--accent)}
     <h3 style="margin:clamp(30px,4vw,50px) 0 16px">What already exists, and where Parallel sits</h3>
     <div class="tblwrap">
       <table>
-        <thead><tr><th>Incumbent</th><th>What they do</th><th>Where Parallel is different</th></tr></thead>
+        <thead><tr><th scope="col">Incumbent</th><th scope="col">What they do</th><th scope="col">Where Parallel is different</th></tr></thead>
         <tbody>
           <tr><td><strong>Phone AI image generators</strong></td><td>Produce unlimited "what if" images on a screen</td><td>Parallel is the only version you can hold, and the only one that develops in ninety seconds</td></tr>
           <tr><td><strong>Polaroid Mod</strong><br><span class="small">October 2026, US$169.99</span></td><td>Four analog creative shooting modes, explicitly anti-AI</td><td>Parallel takes the opposite lane and owns it: the camera that prints what did not happen</td></tr>
@@ -722,7 +882,7 @@ body[data-lang="zh"] .langbtn__zh{color:var(--accent)}
         <h3>The customer argument, in Hong Kong dollars</h3>
         <div class="tblwrap" style="margin-top:16px">
           <table style="min-width:520px">
-            <thead><tr><th>&nbsp;</th><th class="num">Standard pack</th><th class="num">Parallel Pack</th></tr></thead>
+            <thead><tr><th scope="col">&nbsp;</th><th class="num" scope="col">Standard pack</th><th class="num" scope="col">Parallel Pack</th></tr></thead>
             <tbody>
               <tr><td>Price</td><td class="num">HK$88</td><td class="num">HK$198</td></tr>
               <tr><td>Photographs</td><td class="num">10</td><td class="num">20</td></tr>
@@ -786,7 +946,7 @@ body[data-lang="zh"] .langbtn__zh{color:var(--accent)}
     </div>
 
     <div class="chart" style="margin-bottom:clamp(22px,3vw,34px)">
-      <h4>Year 1 marketing — HK$5.2m</h4>
+      <h3>Year 1 marketing — HK$5.2m</h3>
       <p class="cap">A new behaviour needs a room before it needs a banner.</p>
       <svg id="ch-revenue" viewBox="0 0 640 300" role="img" aria-label="Horizontal bar chart of Year 1 marketing budget: creator and UGC partnerships HK$1.6 million, retail demonstration and FOTOMAX pilots HK$1.4 million, The Life You Didn't Live residency HK$1.2 million, performance digital and social HK$1.0 million.">
         <text class="dlabel" x="0" y="22">Creator and UGC partnerships</text>
@@ -818,7 +978,7 @@ body[data-lang="zh"] .langbtn__zh{color:var(--accent)}
         <p class="lede" style="margin:10px 0 18px">The subscription is not the product. It is the cheapest possible way to keep buying film.</p>
         <div class="tblwrap">
           <table style="min-width:460px">
-            <thead><tr><th>Per subscriber per year</th><th class="num">Today</th><th class="num">Parallel Pass</th></tr></thead>
+            <thead><tr><th scope="col">Per subscriber per year</th><th class="num" scope="col">Today</th><th class="num" scope="col">Parallel Pass</th></tr></thead>
             <tbody>
               <tr><td>Film spend</td><td class="num">HK$352</td><td class="num">HK$950</td></tr>
               <tr><td>Photographs printed</td><td class="num">40</td><td class="num">96</td></tr>
@@ -853,7 +1013,7 @@ body[data-lang="zh"] .langbtn__zh{color:var(--accent)}
 
     <div class="g2" style="margin-bottom:clamp(22px,3vw,34px)">
       <div class="chart">
-        <h4>Prints per active instax buyer per year</h4>
+        <h3>Prints per active instax buyer per year</h3>
         <p class="cap">The same customer prints more, because the second print is the one they talk about.</p>
         <svg id="ch-mix" viewBox="0 0 640 300" role="img" aria-label="Bar chart: prints per active instax buyer per year, 40 today, 60 in Parallel Year 1, 80 in Parallel Year 3.">
           <line class="gridl" x1="70" y1="40" x2="600" y2="40"/><line class="gridl" x1="70" y1="110" x2="600" y2="110"/><line class="gridl" x1="70" y1="180" x2="600" y2="180"/>
@@ -878,7 +1038,7 @@ body[data-lang="zh"] .langbtn__zh{color:var(--accent)}
         <p class="tnote">Each Parallel moment consumes two sheets, so a Parallel buyer burns twice the film for the same number of moments — and film capacity is the constraint Fujifilm is spending ¥3bn to relieve.</p>
       </div>
       <div class="chart">
-        <h4>Total revenue, Year 1 to Year 3</h4>
+        <h3>Total revenue, Year 1 to Year 3</h3>
         <p class="cap">Cameras, Parallel packs and the Parallel Pass.</p>
         <svg id="ch-customers" viewBox="0 0 640 300" role="img" aria-label="Line chart of total revenue rising from HK$20.3 million in Year 1 to HK$130.4 million in Year 2 and HK$475.2 million in Year 3.">
           <line class="gridl" x1="70" y1="110" x2="600" y2="110"/><line class="gridl" x1="70" y1="180" x2="600" y2="180"/>
@@ -899,7 +1059,7 @@ body[data-lang="zh"] .langbtn__zh{color:var(--accent)}
 
     <div class="g2" style="margin-bottom:clamp(22px,3vw,34px)">
       <div class="chart">
-        <h4>Year 3 revenue mix</h4>
+        <h3>Year 3 revenue mix</h3>
         <p class="cap">HK$475.2m</p>
         <svg id="ch-marketing" viewBox="0 0 640 300" role="img" aria-label="Donut chart of Year 3 revenue: Parallel film packs HK$209.6 million, cameras HK$154.4 million, Parallel Pass HK$111.3 million.">
           <g transform="translate(180,150)">
@@ -922,7 +1082,7 @@ body[data-lang="zh"] .langbtn__zh{color:var(--accent)}
         </svg>
       </div>
       <div class="chart">
-        <h4>Cumulative customers</h4>
+        <h3>Cumulative customers</h3>
         <p class="cap">Cameras sold, Parallel pack buyers, Parallel Pass subscribers.</p>
         <svg id="ch-timeline" viewBox="0 0 640 300" role="img" aria-label="Line chart of cumulative customers by Year 3: 106,000 cameras sold, 494,000 Parallel pack buyers, 210,800 Parallel Pass subscribers.">
           <line class="gridl" x1="70" y1="110" x2="600" y2="110"/><line class="gridl" x1="70" y1="180" x2="600" y2="180"/>
@@ -953,7 +1113,7 @@ body[data-lang="zh"] .langbtn__zh{color:var(--accent)}
     <h3 style="margin:clamp(24px,3vw,38px) 0 16px">Unit economics</h3>
     <details><summary>Full unit economics — 14 lines</summary><div class="tblwrap">
       <table>
-        <thead><tr><th>Item</th><th class="num">Value</th><th>Note</th></tr></thead>
+        <thead><tr><th scope="col">Item</th><th class="num" scope="col">Value</th><th scope="col">Note</th></tr></thead>
         <tbody>
           <tr><td>Parallel camera, retail</td><td class="num">HK$2,980</td><td>A Parallel edition of instax mini Evo 2, launched October 2026 with a 4.5-inch LCD touchscreen at US$289.95, plus a dedicated What-If dial</td></tr>
           <tr><td>Net revenue to Fujifilm</td><td class="num">HK$2,086</td><td><span class="assump">Assumption</span> about 30% trade and distribution margin to reach Hong Kong retail</td></tr>
@@ -977,7 +1137,7 @@ body[data-lang="zh"] .langbtn__zh{color:var(--accent)}
     <h3 style="margin:clamp(24px,3vw,38px) 0 16px">The forecast</h3>
     <div class="tblwrap">
       <table>
-        <thead><tr><th>&nbsp;</th><th class="num">Year 1</th><th class="num">Year 2</th><th class="num">Year 3</th></tr></thead>
+        <thead><tr><th scope="col">&nbsp;</th><th class="num" scope="col">Year 1</th><th class="num" scope="col">Year 2</th><th class="num" scope="col">Year 3</th></tr></thead>
         <tbody>
           <tr><td>Markets</td><td class="num">Hong Kong</td><td class="num">+ Singapore, Taiwan</td><td class="num">+ Malaysia, Philippines, Vietnam</td></tr>
           <tr><td>Parallel cameras sold</td><td class="num">6,000</td><td class="num">26,000</td><td class="num">74,000</td></tr>
@@ -1028,7 +1188,7 @@ body[data-lang="zh"] .langbtn__zh{color:var(--accent)}
     <h3 style="margin:clamp(24px,3vw,38px) 0 16px">Launch plan</h3>
     <details><summary>Launch plan detail — channel by channel</summary><div class="tblwrap">
       <table>
-        <thead><tr><th>Phase</th><th>Question it answers</th><th>Timing</th><th>Channel</th><th class="num">Target</th></tr></thead>
+        <thead><tr><th scope="col">Phase</th><th scope="col">Question it answers</th><th scope="col">Timing</th><th scope="col">Channel</th><th class="num" scope="col">Target</th></tr></thead>
         <tbody>
           <tr><td><strong>Phase 1</strong><br>Hong Kong pilot</td><td>Does this behaviour exist?</td><td>Months 1–12</td><td>The Life You Didn't Live residency, the FUJIFILM HOUSE OF PHOTOGRAPHY at The Mills, five partner retail chains, twelve event pilots through instax Biz, FOTOMAX corporate accounts</td><td class="num">6,000 cameras<br>42,000 packs</td></tr>
           <tr><td><strong>Phase 2</strong><br>HK rollout, Singapore, Taiwan</td><td>Does it scale?</td><td>Months 13–24</td><td>FOTOMAX's 54-store network, Fortress and AV Life, brand-led direct, the Parallel Pass as the subscription entry point, Parallel edition of the Evo 2 ships</td><td class="num">26,000 cameras<br>357,000 packs</td></tr>
@@ -1088,7 +1248,7 @@ body[data-lang="zh"] .langbtn__zh{color:var(--accent)}
     <h3 style="margin:clamp(28px,4vw,48px) 0 16px">Market sizing, bottom up</h3>
     <details><summary>Market sizing detail — six markets</summary><div class="tblwrap">
       <table>
-        <thead><tr><th>Market</th><th class="num">Population aged 18–34</th><th class="num">Estimated instax usage rate</th><th class="num">Active instax film buyers per year</th></tr></thead>
+        <thead><tr><th scope="col">Market</th><th class="num" scope="col">Population aged 18–34</th><th class="num" scope="col">Estimated instax usage rate</th><th class="num" scope="col">Active instax film buyers per year</th></tr></thead>
         <tbody>
           <tr><td>Hong Kong</td><td class="num">1.90m</td><td class="num">22%</td><td class="num">236,000</td></tr>
           <tr><td>Singapore</td><td class="num">1.50m</td><td class="num">25%</td><td class="num">225,000</td></tr>
@@ -1168,7 +1328,7 @@ body[data-lang="zh"] .langbtn__zh{color:var(--accent)}
         <p class="lede" style="margin-top:14px">It is a new consumable SKU, a subscription layer and a film business — and it can be proven in one market for HK$46m.</p>
         <div class="tblwrap" style="margin-top:26px">
           <table style="min-width:440px">
-            <thead><tr><th>Use of funds</th><th class="num">Amount</th></tr></thead>
+            <thead><tr><th scope="col">Use of funds</th><th class="num" scope="col">Amount</th></tr></thead>
             <tbody>
               <tr><td>Product development — Parallel generation pipeline and the art-directed What-If library, instax UP! and instax Biz integration, camera firmware and the What-If dial, the Parallel Annual service, the Parallel pack and border design</td><td class="num">HK$22m</td></tr>
               <tr><td>Go-to-market — the six-week residency at HK$1.2m, Year 1 Hong Kong pilot and Year 2 regional expansion</td><td class="num">HK$18m</td></tr>
@@ -1225,7 +1385,7 @@ body[data-lang="zh"] .langbtn__zh{color:var(--accent)}
     <h3 style="margin:clamp(30px,4vw,50px) 0 16px">What is sourced, and what is our assumption</h3>
     <details><summary>Every claim, and where it comes from — 14 lines</summary><div class="tblwrap">
       <table>
-        <thead><tr><th>Claim used in this plan</th><th>Status</th><th>Source</th></tr></thead>
+        <thead><tr><th scope="col">Claim used in this plan</th><th scope="col">Status</th><th scope="col">Source</th></tr></thead>
         <tbody>
           <tr><td>Consumer Imaging revenue ¥85.3bn → ¥104.5bn, +22.5%, in Q2 FY2026</td><td><strong>Sourced</strong></td><td>FUJIFILM Holdings results for the half year ended 30 September 2026, 9 Nov 2026</td></tr>
           <tr><td>instax sales ¥200bn in FY2025, a fifth record year</td><td><strong>Sourced</strong></td><td>Fujifilm FY2025 results and the October 2026 capacity announcement</td></tr>
@@ -1282,7 +1442,7 @@ body[data-lang="zh"] .langbtn__zh{color:var(--accent)}
 
 <!--ZH_LAYER_START-->
 <div id="layer-zh" hidden>
-<div class="zh">
+<main id="zh-main" class="zh">
 
   <!-- ============ HERO ============ -->
   <section style="border-top:0">
@@ -1390,6 +1550,15 @@ body[data-lang="zh"] .langbtn__zh{color:var(--accent)}
       </div>
     </div>
     <div data-clone="vis-dial" style="margin-top:26px"></div>
+
+    <h3 style="margin:clamp(28px,4vw,46px) 0 6px;font-family:var(--sans)">輸出會係咩樣</h3>
+    <p class="zh-note" style="margin:0 0 16px;max-width:70ch">四張示例，全部係「一對相」：上面係發生咗嘅，下面係你揀嘅另一個現實，同一套 Fujifilm film simulation 印出嚟。</p>
+    <div class="zh-tiles" style="grid-template-columns:repeat(4,1fr)">
+      <div class="zh-tile" style="padding:0;overflow:hidden"><img src="assets/a1-graduation.png" alt="示例輸出：同一位女仔 2026 年畢業，與十年後喺片場做導演嘅同一個人。" width="1200" height="900" loading="lazy" onerror="this.remove()" style="width:100%;height:auto;aspect-ratio:4/3;object-fit:cover"><div style="padding:14px 16px 16px"><div class="l" style="font-size:12.5px;font-weight:700">Dream pack</div><div class="s" style="font-size:12px;color:var(--ink-3);margin-top:4px">如果我揀咗另一份工？</div></div></div>
+      <div class="zh-tile" style="padding:0;overflow:hidden"><img src="assets/a2-hk-street.png" alt="示例輸出：同一個香港街角 2026 年同 2126 年。" width="1200" height="900" loading="lazy" onerror="this.remove()" style="width:100%;height:auto;aspect-ratio:4/3;object-fit:cover"><div style="padding:14px 16px 16px"><div class="l" style="font-size:12.5px;font-weight:700">City Memory pack</div><div class="s" style="font-size:12px;color:var(--ink-3);margin-top:4px">如果呢度從來冇變過？</div></div></div>
+      <div class="zh-tile" style="padding:0;overflow:hidden"><img src="assets/a3-parallel-wedding.png" alt="示例輸出：同一對朋友喺咖啡室，同另一個宇宙的婚禮。" width="1200" height="900" loading="lazy" onerror="this.remove()" style="width:100%;height:auto;aspect-ratio:4/3;object-fit:cover"><div style="padding:14px 16px 16px"><div class="l" style="font-size:12.5px;font-weight:700">Time pack</div><div class="s" style="font-size:12px;color:var(--ink-3);margin-top:4px">如果我哋住喺另一個宇宙？</div></div></div>
+      <div class="zh-tile" style="padding:0;overflow:hidden"><img src="assets/a4-reunion.png" alt="示例輸出：同一個家庭 1998 年同 2026 年，喺同一個單位。" width="1200" height="900" loading="lazy" onerror="this.remove()" style="width:100%;height:auto;aspect-ratio:4/3;object-fit:cover"><div style="padding:14px 16px 16px"><div class="l" style="font-size:12.5px;font-weight:700">Reunion pack</div><div class="s" style="font-size:12px;color:var(--ink-3);margin-top:4px">如果我哋細個就認識？</div></div></div>
+    </div>
     <div class="zh-call zh-call--warm" style="margin-top:26px">
       <p><b>我哋劃嘅界線 —— 而家寫喺第一頁，唔係喺細則入面。</b>我哋唔生成「真相」：現實嗰半永遠先印、永远係主角；每張 possibility 印嘅邊位永久印住 POSSIBILITY；唔生成任何未經該次 press、該人 opt-in 嘅 likeness；唔用用戶相片訓練；任何 Parallel 印都唔可以當證據。<b>Fujifilm 個品牌建基於「相係真」，所以呢個係產品條件，唔係免責條款。</b></p>
     </div>
@@ -1414,7 +1583,7 @@ body[data-lang="zh"] .langbtn__zh{color:var(--accent)}
         <h3>用香港錢講嘅客戶理由</h3>
         <div class="tblwrap" style="margin-top:12px">
           <table style="min-width:460px">
-            <thead><tr><th>&nbsp;</th><th class="num">普通 pack</th><th class="num">Parallel Pack</th></tr></thead>
+            <thead><tr><th scope="col">&nbsp;</th><th class="num" scope="col">普通 pack</th><th class="num" scope="col">Parallel Pack</th></tr></thead>
             <tbody>
               <tr><td>售價</td><td class="num">HK$88</td><td class="num">HK$198</td></tr>
               <tr><td>相片數量</td><td class="num">10</td><td class="num">20</td></tr>
@@ -1481,7 +1650,7 @@ body[data-lang="zh"] .langbtn__zh{color:var(--accent)}
     <p class="zh-lede">Parallel 唔係「包裝成產品嘅訂閱」。佢係一款貴 13% 嘅新耗材 SKU，而且令每個客燒多一倍相紙 —— 而相紙產能，正正就係 Fujifilm 整個生意嘅樽頸。</p>
 
     <div class="chart" style="margin-top:24px">
-      <h4>每位活躍 instax 買家每年印幾多張相</h4>
+      <h3>每位活躍 instax 買家每年印幾多張相</h3>
       <p class="cap">同一個客印得更多，因為第二張先係佢會講嘅嗰張。</p>
       <svg viewBox="0 0 640 300" role="img" aria-label="柱狀圖：每位活躍 instax 買家每年印相數，現時 40 張，Parallel 第一年 60 張，第三年 80 張。">
         <line class="gridl" x1="70" y1="40" x2="600" y2="40"/><line class="gridl" x1="70" y1="110" x2="600" y2="110"/><line class="gridl" x1="70" y1="180" x2="600" y2="180"/>
@@ -1506,7 +1675,7 @@ body[data-lang="zh"] .langbtn__zh{color:var(--accent)}
     </div>
 
     <div class="chart" style="margin-top:18px">
-      <h4>三年收入</h4>
+      <h3>三年收入</h3>
       <p class="cap">相機、Parallel packs 同 Parallel Pass。</p>
       <svg viewBox="0 0 640 300" role="img" aria-label="折線圖：收入由第一年 HK$20.3 百萬升到第二年 HK$130.4 百萬、第三年 HK$475.2 百萬。">
         <line class="gridl" x1="70" y1="110" x2="600" y2="110"/><line class="gridl" x1="70" y1="180" x2="600" y2="180"/>
@@ -1526,7 +1695,7 @@ body[data-lang="zh"] .langbtn__zh{color:var(--accent)}
 
     <div class="zh-two" style="margin-top:18px">
       <div class="chart">
-        <h4>第三年收入構成</h4>
+        <h3>第三年收入構成</h3>
         <p class="cap">HK$475.2m</p>
         <div data-clone="ch-mix"></div>
         <ul class="zh-list" style="margin-top:10px">
@@ -1536,7 +1705,7 @@ body[data-lang="zh"] .langbtn__zh{color:var(--accent)}
         </ul>
       </div>
       <div class="chart">
-        <h4>累積客戶</h4>
+        <h3>累積客戶</h3>
         <p class="cap">賣出嘅相機、Parallel pack 買家、Parallel Pass 訂閱者。</p>
         <div data-clone="ch-customers"></div>
         <ul class="zh-list" style="margin-top:10px">
@@ -1548,7 +1717,7 @@ body[data-lang="zh"] .langbtn__zh{color:var(--accent)}
     </div>
 
     <div class="chart" style="margin-top:18px">
-      <h4>第一年行銷分配 —— HK$5.2M</h4>
+      <h3>第一年行銷分配 —— HK$5.2M</h3>
       <p class="cap">一個新行為需要一間房，多過一個 banner。</p>
       <svg viewBox="0 0 640 300" role="img" aria-label="橫向柱狀圖：第一年行銷預算，創作者與 UGC 合作 HK$1.6 百萬、零售體驗與 FOTOMAX 試點 HK$1.4 百萬、The Life You Didn't Live residency HK$1.2 百萬、成效型數碼與社交 HK$1.0 百萬。">
         <text class="dlabel" x="0" y="22">創作者與 UGC 合作</text>
@@ -1570,7 +1739,7 @@ body[data-lang="zh"] .langbtn__zh{color:var(--accent)}
     <h3 style="margin:34px 0 14px;font-family:var(--sans)">三年預測</h3>
     <div class="tblwrap">
       <table>
-        <thead><tr><th>&nbsp;</th><th class="num">第一年</th><th class="num">第二年</th><th class="num">第三年</th></tr></thead>
+        <thead><tr><th scope="col">&nbsp;</th><th class="num" scope="col">第一年</th><th class="num" scope="col">第二年</th><th class="num" scope="col">第三年</th></tr></thead>
         <tbody>
           <tr><td>市場</td><td class="num">香港</td><td class="num">加新加坡、台灣</td><td class="num">加馬來西亞、菲律賓、越南</td></tr>
           <tr><td>賣出 Parallel 相機</td><td class="num">6,000</td><td class="num">26,000</td><td class="num">74,000</td></tr>
@@ -1643,7 +1812,7 @@ body[data-lang="zh"] .langbtn__zh{color:var(--accent)}
         <p style="margin-top:14px">佢唔係一個軟件項目。佢係一款新耗材 SKU、一條訂閱線同一門相紙生意 —— 而且可以用 HK$46M 喺一個市場證明。</p>
         <div class="tblwrap" style="margin-top:20px">
           <table style="min-width:420px">
-            <thead><tr><th>資金用途</th><th class="num">金額</th></tr></thead>
+            <thead><tr><th scope="col">資金用途</th><th class="num" scope="col">金額</th></tr></thead>
             <tbody>
               <tr><td>產品開發 —— Parallel 生成 pipeline 同 art-directed What-If library、instax UP! 同 instax Biz 整合、相機韌體同 What-If 轉盤、Parallel Annual 服務、Parallel pack 同邊框設計</td><td class="num">HK$22m</td></tr>
               <tr><td>上市 —— 六星期 residency（HK$1.2m）、第一年香港 pilot、第二年區域擴張</td><td class="num">HK$18m</td></tr>
@@ -1708,6 +1877,27 @@ body[data-lang="zh"] .langbtn__zh{color:var(--accent)}
     <p class="zh-note" style="margin-top:20px">除咗上面列出嘅，所有數字都喺正文標明「假設」。金額除特別註明外一律為港幣。兌換率：¥18 = HK$1。</p>
   </section>
 
+  <!-- ============ 下一步 ============ -->
+  <section class="cta">
+    <div class="cta__in" style="padding:clamp(38px,5.5vw,68px) 0">
+      <div>
+        <p class="eyebrow">下一步</p>
+        <h2>批准一個 90 日香港 pilot。</h2>
+        <p class="zh-lede">HK$46M／24 個月：6,000 部機、42,000 packs、HK$5.2M 上市開支。第 6 個月 review pack repeat rate 同生成接受率，然後先決定第二年預算。</p>
+        <ul class="cta__list">
+          <li>一款新耗材 SKU、一條新服務同一個現有機嘅新 mode —— Phase 1 零新開模。</li>
+          <li>頭 6 個月只 burn 約 HK$8M，而且 HK$1.5M 訂金喺出貨之前入帳。</li>
+          <li>每個數字都有出處，或者標明「假設」—— 16 條來源列喺第 10 節。</li>
+        </ul>
+      </div>
+      <div class="cta__act">
+        <a class="btn" href="mailto:team@example.com?subject=instax%20Parallel%20pilot">傾一傾個 pilot</a>
+        <a class="btn btn--ghost" href="#zh-ask">睇我哋要咩</a>
+        <p class="small">FUJIFILM Consumer Imaging · Genesis HackBiz 2026, CityUHK · team@example.com</p>
+      </div>
+    </div>
+  </section>
+
   <div class="zh-foot">
     <div class="zh">
       <p><b>instax Parallel</b> —— 一刻。兩個現實。給 Fujifilm CEO 嘅商業計劃。</p>
@@ -1716,21 +1906,43 @@ body[data-lang="zh"] .langbtn__zh{color:var(--accent)}
     </div>
   </div>
 
-</div>
+</main>
 </div>
 
 <!--ZH_LAYER_END-->
 </main>
 
+
+<!-- ============ NEXT STEP ============ -->
+<section class="cta">
+  <div class="wrap cta__in">
+    <div>
+      <p class="eyebrow">Next step</p>
+      <h2>Approve a 90-day Hong Kong pilot.</h2>
+      <p class="lede">HK$46m over 24 months: 6,000 cameras, 42,000 packs, HK$5.2m of go-to-market. Reviewed at month six on pack repeat rate and generation acceptance rate, before the Year 2 budget is committed.</p>
+      <ul class="cta__list">
+        <li>A new consumable SKU, a new service and a new mode on an existing camera - no new tooling in Phase 1.</li>
+        <li>Only about HK$8m is burned in the first six months, and HK$1.5m of camera deposits arrive before anything ships.</li>
+        <li>Every figure is sourced or labelled an assumption. Section 10 lists all sixteen sources.</li>
+      </ul>
+    </div>
+    <div class="cta__act">
+      <a class="btn" href="mailto:team@example.com?subject=instax%20Parallel%20pilot">Discuss the pilot</a>
+      <a class="btn btn--ghost" href="#ask">See what we are asking for</a>
+      <p class="small">FUJIFILM Consumer Imaging &middot; Genesis HackBiz 2026, CityUHK &middot; team@example.com</p>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="wrap">
     <div class="foot">
       <div>
-        <h4>instax Parallel</h4>
+        <h3>instax Parallel</h3>
         <p>One moment. Two realities. A business plan for the CEO of Fujifilm — one press, two real instax photographs, and the life you did not live.</p>
       </div>
       <div>
-        <h4>Team</h4>
+        <h3>Team</h3>
         <ul>
           <li>Product and AI — <span class="small">name</span></li>
           <li>Business and content — <span class="small">name</span></li>
@@ -1738,7 +1950,7 @@ body[data-lang="zh"] .langbtn__zh{color:var(--accent)}
         </ul>
       </div>
       <div>
-        <h4>Contact</h4>
+        <h3>Contact</h3>
         <ul>
           <li><a href="mailto:team@example.com">team@example.com</a></li>
           <li>Built with AI, shipped on time</li>
@@ -1797,6 +2009,125 @@ body[data-lang="zh"] .langbtn__zh{color:var(--accent)}
   window.addEventListener('scroll',function(){if(t)return;t=setTimeout(function(){t=null;onScroll();},80);},{passive:true});
   onScroll();
 })();
+</script>
+<script>
+/* ===================================================================
+   instax Parallel — motion controller
+   One hero entrance, one scroll moment (the thirty-second band),
+   a reading-progress line, live-region announcements, print handling.
+   =================================================================== */
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* mark the document as motion-capable BEFORE anything paints, so the CSS
+     hidden start states only apply when the script is actually running */
+  if (!reduce) document.documentElement.classList.add('motion');
+
+  /* ---------- reading progress ---------- */
+  var prog = document.querySelector('.nav__prog');
+  var secs = [].slice.call(document.querySelectorAll('#layer-en > main section[id], #layer-en > section[id]'));
+  var navLinks = [].slice.call(document.querySelectorAll('.nav__links a'));
+
+  function onScroll() {
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    if (prog) prog.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ')';
+
+    /* current section in the nav (English layer only) */
+    if (document.body.getAttribute('data-lang') === 'en') {
+      var best = null, bd = 1e9;
+      secs.forEach(function (s) {
+        var d = Math.abs(s.getBoundingClientRect().top - 150);
+        if (d < bd) { bd = d; best = s.id; }
+      });
+      navLinks.forEach(function (a) {
+        if (a.getAttribute('href') === '#' + best) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+    }
+  }
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () { onScroll(); ticking = false; });
+  }, { passive: true });
+  onScroll();
+
+  /* ---------- the one scroll moment: the thirty-second band ---------- */
+  var band = document.getElementById('seconds');
+  function revealBand() { if (band) { band.classList.add('in'); countUp(band); } }
+  if (band && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        revealBand();
+        io.disconnect();
+      });
+    }, { threshold: 0.2 });
+    io.observe(band);
+    /* safety net: never leave the summary band invisible */
+    setTimeout(revealBand, 2600);
+  } else {
+    revealBand();
+  }
+
+  /* ---------- number count-up (one time) ---------- */
+  function countUp(scope) {
+    var nodes = [].slice.call(scope.querySelectorAll('[data-count]'));
+    if (!nodes.length) return;
+    if (reduce) { nodes.forEach(function (n) { n.textContent = n.getAttribute('data-count-final') || n.textContent; }); return; }
+    nodes.forEach(function (n) {
+      var to = parseFloat(n.getAttribute('data-count'));
+      var pre = n.getAttribute('data-prefix') || '';
+      var suf = n.getAttribute('data-suffix') || '';
+      var dec = (n.getAttribute('data-count').split('.')[1] || '').length;
+      var t0 = null, dur = 900;
+      function step(ts) {
+        if (!t0) t0 = ts;
+        var p = Math.min(1, (ts - t0) / dur);
+        var e = 1 - Math.pow(1 - p, 3);
+        var v = to * e;
+        n.textContent = pre + (dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-US')) + suf;
+        if (p < 1) requestAnimationFrame(step);
+        else n.textContent = n.getAttribute('data-count-final') || (pre + to + suf);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+
+  /* ---------- hero entrance (once, on load) ---------- */
+  function ready() {
+    document.body.classList.add('is-ready');
+    document.body.classList.add('is-loaded');
+  }
+  if (document.readyState === 'complete') requestAnimationFrame(ready);
+  else window.addEventListener('load', function () { requestAnimationFrame(ready); });
+
+  /* ---------- print: open every collapsed block, restore after ---------- */
+  var wasOpen = [];
+  window.addEventListener('beforeprint', function () {
+    wasOpen = [].slice.call(document.querySelectorAll('details')).map(function (d) {
+      var o = d.open; if (!o) d.open = true; return [d, o];
+    });
+  });
+  window.addEventListener('afterprint', function () {
+    wasOpen.forEach(function (p) { p[0].open = p[1]; });
+    wasOpen = [];
+  });
+
+  /* ---------- announce the language switch ---------- */
+  var status = document.getElementById('langStatus');
+  var btn = document.getElementById('langBtn');
+  if (btn && status) {
+    btn.addEventListener('click', function () {
+      var zh = document.body.getAttribute('data-lang') === 'zh';
+      setTimeout(function () {
+        status.textContent = zh ? 'Site language: English' : '網站語言：中文';
+      }, 60);
+    });
+  }
+})();
+
 </script>
 
 <script>
