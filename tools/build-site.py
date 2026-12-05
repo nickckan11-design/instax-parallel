@@ -13,7 +13,7 @@ import os, re, shutil
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = os.path.join(ROOT, "tools", "base", "index.html")
-ZHF = os.path.join(ROOT, "site", "_zh-layer.html")
+ZHF = os.path.join(ROOT, "tools", "src", "zh-layer.html")
 OUT = os.path.join(ROOT, "site", "index.html")
 log = []
 
