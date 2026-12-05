@@ -146,7 +146,7 @@ em{font-style:italic}
    5. hero — the launch stage (dark, luminous, alive)
    =================================================================== */
 .hero{position:relative;overflow:hidden;background:#100E0A;color:var(--paper);
-  padding:clamp(34px,4.4vw,62px) 0 clamp(40px,5vw,74px);border-top:0}
+  padding:clamp(34px,4.4vw,62px) 0 clamp(28px,3.4vw,48px);border-top:0}
 .hero__aurora{position:absolute;inset:-28%;z-index:0;pointer-events:none;
   background:
     radial-gradient(40% 36% at 20% 16%,rgba(14,107,69,.62),transparent 63%),
@@ -239,6 +239,18 @@ em{font-style:italic}
 .band .qa li:before{content:counter(q);position:absolute;left:0;top:14px;width:24px;height:24px;border-radius:50%;
   border:1px solid rgba(247,245,240,.34);display:flex;align-items:center;justify-content:center;
   font-family:var(--serif);font-size:12px;color:var(--accent-2)}
+
+
+/* the scroll cue: a light travelling along a hairline */
+.scrollcue{display:flex;align-items:center;gap:14px;margin-top:clamp(20px,2.6vw,32px);
+  font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#7C756A}
+.scrollcue i{position:relative;display:block;width:58px;height:1px;overflow:hidden;
+  background:rgba(247,245,240,.20)}
+.scrollcue i::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,#8FD1AE,transparent);
+  animation:sweep 3s var(--ease) infinite}
+@keyframes sweep{0%{transform:translateX(-100%)}55%,100%{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){.scrollcue i::after{animation:none;opacity:.6}}
 
 /* ===================================================================
    7. generic blocks
@@ -555,11 +567,11 @@ body.menu-open .drawer{opacity:1;visibility:visible;transform:none}
 /* ===================================================================
    14. the thirty seconds, told by scrolling
    =================================================================== */
-.scrolly{position:relative;height:250vh;padding:0;border-top:0;overflow:visible}
+.scrolly{position:relative;height:250vh;padding:0;border-top:1px solid rgba(247,245,240,.07);overflow:visible}
 .scrolly::before{display:none}
 .scrolly__track{position:relative;height:100%}
-.scrolly__sticky{position:sticky;top:80px;height:calc(100vh - 96px);display:flex;align-items:center;
-  isolation:isolate}
+.scrolly__sticky{position:sticky;top:78px;height:calc(100vh - 92px);display:flex;align-items:flex-start;
+  isolation:isolate;padding-top:clamp(10px,1.6vw,20px)}
 .scrolly__panel{width:100%;position:relative;z-index:1}
 .scrolly .band h2{font-size:clamp(24px,2.9vw,36px);margin-bottom:6px}
 .scrolly .sub{margin-top:8px;font-size:14px}
@@ -575,7 +587,7 @@ body.menu-open .drawer{opacity:1;visibility:visible;transform:none}
   max-width:100%;
   background:radial-gradient(66% 84% at 78% 4%,rgba(14,107,69,.34),transparent 62%),
              radial-gradient(52% 62% at 6% 100%,rgba(127,195,155,.15),transparent 66%)}
-.scrolly__rail{height:2px;border-radius:2px;background:rgba(247,245,240,.13);margin:20px 0 26px;overflow:hidden}
+.scrolly__rail{height:2px;border-radius:2px;background:rgba(247,245,240,.13);margin:0 0 22px;overflow:hidden}
 .scrolly__rail i{display:block;height:100%;transform:scaleX(0);transform-origin:0 50%;
   background:linear-gradient(90deg,#8FD1AE,#C9E6D6)}
 /* the numbers and the answers stay dim until the scroll reaches them */
@@ -694,13 +706,17 @@ body.menu-open .drawer{opacity:1;visibility:visible;transform:none}
         </div>
         </div>
       </div>
-    </div>
 
     <div class="strip rise" data-d="5">
       <div><div class="v" data-count="46" data-prefix="HK$" data-suffix="M" data-count-final="HK$46M">HK$46M</div><div class="l" data-zh="24 個月的投資額">the ask, over 24 months</div></div>
       <div><div class="v" data-count="626" data-prefix="HK$" data-suffix="M" data-count-final="HK$626M">HK$626M</div><div class="l" data-zh="三年累計收入">three-year cumulative revenue</div></div>
       <div><div class="v" data-count="16" data-prefix="Month " data-suffix="" data-count-final="Month 16">Month 16</div><div class="l" data-zh="現金打和">cash break-even</div></div>
       <div><div class="v" data-count="548" data-prefix="" data-suffix="k" data-count-final="548k">548k</div><div class="l" data-zh="第三年 Parallel 相紙買家">Parallel pack buyers by Year 3</div></div>
+    </div>
+
+    <div class="scrollcue rise" data-d="6">
+      <i aria-hidden="true"></i>
+      <span data-zh="向下捲動 · 三十秒摘要">Scroll · the thirty-second version</span>
     </div>
   </div>
 </section>
@@ -710,10 +726,10 @@ body.menu-open .drawer{opacity:1;visibility:visible;transform:none}
   <div class="scrolly__track">
   <div class="wrap scrolly__sticky">
    <div class="scrolly__panel">
+    <div class="scrolly__rail" aria-hidden="true"><i></i></div>
     <p class="eyebrow rev" style="color:var(--accent-2)" data-zh="00 · 摘要">00 — Summary</p>
     <h2 class="rev" data-d="1" data-zh="三十秒摘要" data-wsplit>The proposal in thirty seconds</h2>
     <p class="sub rev" data-d="1" data-zh="如果只讀一節，讀這節。下面的每個數字、每條答案都有出處。">If you read one section, read this one. Every number and every answer below has a source.</p>
-    <div class="scrolly__rail" aria-hidden="true"><i></i></div>
     <div class="band__grid">
       <div class="bt rev" data-d="1">
         <div data-step="0"><div class="v" data-count="46" data-prefix="HK$" data-suffix="M" data-count-final="HK$46M">HK$46M</div><div class="l" data-zh="24 個月的投資額">the ask, over 24 months</div></div>
